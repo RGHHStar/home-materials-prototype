@@ -2,7 +2,7 @@
 <html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Understand and compare home materials for health, sustainability, performance, and cost in Canada." />
     <title>EverDwell | Home Material Guide</title>
     <link rel="stylesheet" href="styles.css" />
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="auth.css" />
     <link rel="stylesheet" href="feedback.css" />
     <link rel="stylesheet" href="agent-ui.css" />
+    <link rel="stylesheet" href="responsive.css" />
   </head>
   <body>
     <header class="site-header">
@@ -33,11 +34,52 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
           <span data-auth-copy="signIn">Sign in</span>
         </button>
+        <button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </header>
 
+    <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+      <div class="mobile-menu-heading"><h2 id="mobile-menu-title">Explore EverDwell</h2><button id="mobile-menu-close" type="button" aria-label="Close navigation">×</button></div>
+      <nav aria-label="Main navigation" data-i18n-aria-label="mainNavLabel">
+        <button type="button" data-route="home"><span data-mobile-copy="home">Home</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="assessment"><span data-i18n="navAssessment">Home assessment</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="build"><span data-i18n="navBuild">Material Explorer</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="house"><span data-i18n="navHouse">Build a home</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="home" data-mobile-section="home-learning-title"><span data-i18n="homeLearningEyebrow">Learning</span><span aria-hidden="true">↗</span></button>
+        <button type="button" data-route="feedback"><span data-feedback-copy="open">Share your feedback</span><span aria-hidden="true">↗</span></button>
+      </nav>
+    </dialog>
+
     <main id="app" tabindex="-1">
       <section class="view home-view home-editorial active" data-view="home">
+        <section class="mobile-home" aria-labelledby="mobile-home-title">
+          <div class="mobile-home-hero">
+            <img src="assets/passive-house.jpg" alt="" />
+            <div class="mobile-home-copy">
+              <span class="mobile-eyebrow" data-mobile-copy="eyebrow">A lighter footprint starts at home</span>
+              <h2 id="mobile-home-title" data-mobile-copy="heroTitle">Better choices.&#10;Better homes.</h2>
+              <p data-mobile-copy="heroDescription">Discover what your home is made of — and what you can do better.</p>
+              <button type="button" data-route="assessment" class="mobile-hero-cta"><span data-mobile-copy="heroAction">Check my home</span><span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div class="mobile-tools-heading"><span class="mobile-eyebrow" data-mobile-copy="toolsEyebrow">Your next step</span><h2 data-mobile-copy="toolsTitle">Make it your own.</h2></div>
+          <div class="mobile-tools-grid">
+            <button type="button" data-route="assessment" class="mobile-tool">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg><span data-mobile-copy="checkTitle">Home check</span><small data-mobile-copy="checkDescription">Understand your impact</small><b aria-hidden="true">↗</b>
+            </button>
+            <button type="button" data-route="build" class="mobile-tool">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span data-mobile-copy="materialsTitle">Materials</span><small data-mobile-copy="materialsDescription">Compare your options</small><b aria-hidden="true">↗</b>
+            </button>
+            <button type="button" data-route="house" class="mobile-tool">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg><span data-mobile-copy="designTitle">Home design</span><small data-mobile-copy="designDescription">Bring your choices together</small><b aria-hidden="true">↗</b>
+            </button>
+            <button type="button" data-route="home" data-mobile-section="home-learning-title" class="mobile-tool">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span data-mobile-copy="learnTitle">Learn</span><small data-mobile-copy="learnDescription">Small reads. Bigger ideas.</small><b aria-hidden="true">↗</b>
+            </button>
+          </div>
+        </section>
         <section class="home-intro" aria-labelledby="home-intro-title">
           <div class="home-intro-layout">
             <h2 id="home-intro-title"><span>Rethinking the</span> <span>Way</span> <span>We Live</span></h2>
@@ -448,6 +490,12 @@
       </div>
     </aside>
 
+    <nav class="mobile-bottom-nav" aria-label="Quick navigation" id="mobile-bottom-nav">
+      <button type="button" data-route="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg><span data-mobile-copy="home">Home</span></button>
+      <button type="button" data-route="build"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span data-mobile-copy="explore">Explore</span></button>
+      <button type="button" data-route="house"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg><span data-mobile-copy="design">Design</span></button>
+      <button type="button" data-route="assessment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v16h14V5h-4M9 3h6v4H9zM8 14l3 3 5-6"/></svg><span data-mobile-copy="check">Check</span></button>
+    </nav>
     <script src="auth-config.js"></script>
     <script src="auth.js"></script>
     <script src="feedback.js"></script>
@@ -456,5 +504,6 @@
     <script src="home-manifesto.js"></script>
     <script src="app.js"></script>
     <script src="agent-bridge.js"></script>
+    <script src="responsive.js"></script>
   </body>
 </html>

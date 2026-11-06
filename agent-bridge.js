@@ -166,7 +166,7 @@
   }
   function openPanel(open) {
     panel.hidden=!open;launcher.hidden=open;launcher.setAttribute("aria-expanded",String(open));
-    if (open) {updateView();input.focus();}
+    if (open) {updateView();(matchMedia('(pointer: coarse)').matches ? close : input).focus({preventScroll:true});}
     else launcher.focus();
   }
   async function submitQuestion() {
