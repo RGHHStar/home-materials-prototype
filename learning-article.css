@@ -1,4 +1,12 @@
 /* All article styles are scoped. Existing home sections retain their layout. */
+#indoor-air-content .indoor-air-variation { font-size: 13px; line-height: 1.6; color: #53655b; margin: 18px 0 0; }
+.indoor-air-pathway { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; list-style: none; padding: 0; margin: 30px 0; }
+.indoor-air-pathway li { position: relative; padding: 20px 12px; background: #e1e8da; border-top: 2px solid #246b59; font-size: 17px; line-height: 1.5; text-align: center; }
+.indoor-air-pathway li:not(:last-child)::after { content: '→'; position: absolute; left: 100%; width: 28px; top: calc(50% - 13px); color: #246b59; }
+@media (max-width: 650px) {
+  .indoor-air-pathway { grid-template-columns: 1fr; }
+  .indoor-air-pathway li:not(:last-child)::after { content: '↓'; left: calc(50% - 14px); top: 100%; height: 28px; }
+}
 .learning-article-view { max-width: 1150px; margin-inline: auto; }
 .learning-story { color: #233c33; padding-block: 30px 60px; }
 .learning-story-header { max-width: 910px; margin: 0 auto 52px; border-bottom: 1px solid #cbd5cd; padding-bottom: 32px; }

@@ -163,9 +163,9 @@
             <button type="button" class="home-article-row" data-route="carbon-article">
               <span>01</span><strong data-i18n="homeArticleOne">Why do buildings produce so much CO₂?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true">→</b>
             </button>
-            <div class="home-article-row muted">
-              <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeComingSoon">Coming soon</i>
-            </div>
+            <button type="button" class="home-article-row" data-route="indoor-air">
+              <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true">↗</b>
+            </button>
             <div class="home-article-row muted">
               <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeComingSoon">Coming soon</i>
             </div>
@@ -388,6 +388,10 @@
         <button class="back-link" type="button" data-route="home" data-i18n="backHome">← Back to home</button>
         <article id="carbon-article-content" class="learning-story" aria-labelledby="carbon-article-title"></article>
       </section>
+      <section class="view inner-view learning-article-view" data-view="indoor-air">
+        <button type="button" class="back-link" data-route="home" data-i18n="backHome">← Back to home</button>
+        <article id="indoor-air-content" class="learning-story" aria-labelledby="indoor-air-title" lang="en"></article>
+      </section>
       <section class="view inner-view learning-article-view" data-view="sustainable-housing">
         <button class="back-link" type="button" data-route="home" data-i18n="backHome">← Back to home</button>
         <article id="sustainable-housing-content" class="learning-story" aria-labelledby="sustainable-housing-title"></article>
@@ -501,6 +505,7 @@
     <script src="feedback.js"></script>
     <script src="learning-article.js"></script>
     <script src="carbon-article.js"></script>
+    <script src="indoor-air-article.js"></script>
     <script src="home-manifesto.js"></script>
     <script src="app.js"></script>
     <script src="agent-bridge.js"></script>
