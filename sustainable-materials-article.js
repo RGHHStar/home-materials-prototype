@@ -15,12 +15,12 @@ function sustainableMaterialsDestinations(title, subtitle, caption) {
 
 function sustainableMaterialsValue(title, subtitle, caption) {
   const options = [
-    ['Keep in service', 'Continue using a suitable existing component', '<path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/>'],
-    ['Repair a component', 'Replace the worn part rather than the whole assembly', '<path d="M14 3a6 6 0 0 0-7 8L2 16a3 3 0 0 0 4 4l5-5a6 6 0 0 0 8-7l-4 4-4-4 3-5Z"/>'],
-    ['Reuse an assembly', 'Recover a component for another suitable application', '<path d="M4 3h10v18H4zM10 12h1M16 8h6m-3-3 3 3-3 3M22 16h-6m3-3-3 3 3 3"/>'],
-    ['Recover the material', 'Process the material through an available recovery route', '<path d="M20 9a8 8 0 0 0-14-4L3 8m0-5v5h5M4 15a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/>']
+    ['Keep in service', 'Continue using a suitable existing component', '<path class="value-icon-soft" d="M16 31 36 14l20 17v28H16Z"/><path class="value-icon-solid" d="M11 30 36 9l25 21-5 6-20-17-20 17Z"/><rect class="value-icon-paper" x="23" y="35" width="10" height="11" rx="2"/><path class="value-icon-solid" d="M40 39h10v20H40Z"/><circle class="value-icon-accent" cx="57" cy="56" r="12"/><path class="value-icon-check" d="m51 56 4 4 8-9"/>'],
+    ['Repair a component', 'Replace the worn part rather than the whole assembly', '<rect class="value-icon-soft" x="12" y="17" width="38" height="43" rx="5"/><path d="M21 28h20M21 36h13M21 44h8"/><path class="value-icon-solid" d="M54 11a13 13 0 0 0-15 17L22 45a6 6 0 0 0 9 9l17-17a13 13 0 0 0 16-16L53 31l-8-8Z"/><circle class="value-icon-paper" cx="27" cy="49" r="2.5"/><circle class="value-icon-accent" cx="58" cy="56" r="7"/>'],
+    ['Reuse an assembly', 'Recover a component for another suitable application', '<rect class="value-icon-soft" x="10" y="12" width="30" height="49" rx="3"/><path class="value-icon-solid" d="m16 18 18 4v34l-18 4Z"/><circle class="value-icon-paper" cx="29" cy="40" r="2"/><path class="value-icon-accent" d="M44 23h12v-7l13 12-13 12v-7H44Z"/><path d="M62 46v8a7 7 0 0 1-7 7H44m5-5-5 5 5 5"/>'],
+    ['Recover the material', 'Process the material through an available recovery route', '<path class="value-icon-soft" d="m36 23 13 7v16l-13 7-13-7V30Z"/><path d="m23 30 13 8 13-8M36 38v15"/><path class="value-icon-solid" d="M13 28A25 25 0 0 1 54 14l5-5v18H41l7-7a17 17 0 0 0-28 10Z"/><path class="value-icon-accent" d="M59 44A25 25 0 0 1 18 58l-5 5V45h18l-7 7a17 17 0 0 0 28-10Z"/>']
   ];
-  return `<figure class="learning-figure"><header><span class="learning-chart-number">02</span><div><h3>${carbonEscape(title)}</h3></div></header><ol class="materials-value-options">${options.map(([label, description, icon]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg><h4>${label}</h4><p>${description}</p></li>`).join('')}</ol><figcaption>${indoorAirInline(caption)}</figcaption></figure>`;
+  return `<figure class="learning-figure"><header><span class="learning-chart-number">02</span><div><h3>${carbonEscape(title)}</h3></div></header><ol class="materials-value-options">${options.map(([label, description, icon]) => `<li><svg viewBox="0 0 72 72" aria-hidden="true">${icon}</svg><h4>${label}</h4><p>${description}</p></li>`).join('')}</ol><figcaption>${indoorAirInline(caption)}</figcaption></figure>`;
 }
 function renderSustainableMaterialsArticle(lang) {
   const blocks = sustainableMaterialsMarkdown.trim().split(/\r?\n\s*\r?\n/);
