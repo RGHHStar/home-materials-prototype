@@ -31,7 +31,7 @@ fs.mkdirSync(output, {recursive:true});
         assert(urls.every(url => hrefs.includes(url)), 'All original citations remain linked');
         assert((await article.innerText()).includes('Standard deviation: 22 µg/m³'));
         assert(!(await article.innerText()).includes('**'));
-        assert.equal(await page.locator('.home-article-row.muted').count(), 1);
+        assert.equal(await page.locator('.home-article-row[data-route=\"indoor-air\"].muted').count(), 0);
         for (const language of ['en', 'fr']) {
           await page.locator(`[data-lang="${language}"]`).click();
           assert.equal(await article.getAttribute('lang'), 'en');

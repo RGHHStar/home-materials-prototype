@@ -1,4 +1,21 @@
 /* All article styles are scoped. Existing home sections retain their layout. */
+.materials-bars { padding: 24px 48px 12px 0; }
+.materials-bar-row { margin-bottom: 20px; }
+.materials-bar-name { font-size: 15px; line-height: 1.4; margin-bottom: 7px; }
+.materials-bar-plot { position: relative; height: 26px; border-left: 1px solid #748878; background: repeating-linear-gradient(to right, #cbd5cd80 0 1px, transparent 1px 14.285714%); }
+.materials-bar { height: 100%; background: #246b59; }
+.materials-bar.landfill { background: #a36c49; }
+.materials-bar-value { position: absolute; top: 0; padding-left: 7px; font-size: 13px; line-height: 26px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.materials-axis { position: relative; height: 24px; border-top: 1px solid #748878; margin-top: 8px; }
+.materials-axis span { position: absolute; transform: translateX(-50%); font-size: 11px; padding-top: 3px; }
+.materials-axis span:first-child { transform: none; }
+#sustainable-materials-content .materials-axis-unit { font-size: 12px; color: #53655b; margin: 5px 0 0; }
+.materials-value-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); list-style: none; padding: 0; gap: 26px; margin: 28px 0; }
+.materials-value-options li { border-top: 1px solid #cbd5cd; padding-top: 20px; }
+.materials-value-options svg { width: 36px; height: 36px; stroke: #246b59; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.materials-value-options h4 { font-size: 18px; line-height: 1.4; margin: 12px 0 8px; }
+#sustainable-materials-content .materials-value-options p { font-size: 15px; line-height: 1.6; margin: 0; }
+@media (max-width: 480px) { .materials-value-options { grid-template-columns: 1fr; gap: 22px; } }
 #indoor-air-content .indoor-air-variation { font-size: 13px; line-height: 1.6; color: #53655b; margin: 18px 0 0; }
 .indoor-air-pathway { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; list-style: none; padding: 0; margin: 30px 0; }
 .indoor-air-pathway li { position: relative; padding: 20px 12px; background: #e1e8da; border-top: 2px solid #246b59; font-size: 17px; line-height: 1.5; text-align: center; }

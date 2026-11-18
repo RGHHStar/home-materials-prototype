@@ -166,9 +166,9 @@
             <button type="button" class="home-article-row" data-route="indoor-air">
               <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true">↗</b>
             </button>
-            <div class="home-article-row muted">
-              <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeComingSoon">Coming soon</i>
-            </div>
+            <button type="button" class="home-article-row" data-route="sustainable-materials">
+              <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true">↗</b>
+            </button>
             <button type="button" class="home-article-row" data-route="sustainable-housing">
               <span>04</span><strong data-i18n="homeArticleFour">Why is sustainable housing important?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true">→</b>
             </button>
@@ -392,6 +392,10 @@
         <button type="button" class="back-link" data-route="home" data-i18n="backHome">← Back to home</button>
         <article id="indoor-air-content" class="learning-story" aria-labelledby="indoor-air-title" lang="en"></article>
       </section>
+      <section class="view inner-view learning-article-view" data-view="sustainable-materials">
+        <button type="button" class="back-link" data-route="home" data-i18n="backHome">← Back to home</button>
+        <article id="sustainable-materials-content" class="learning-story" aria-labelledby="sustainable-materials-title" lang="en"></article>
+      </section>
       <section class="view inner-view learning-article-view" data-view="sustainable-housing">
         <button class="back-link" type="button" data-route="home" data-i18n="backHome">← Back to home</button>
         <article id="sustainable-housing-content" class="learning-story" aria-labelledby="sustainable-housing-title"></article>
@@ -506,6 +510,7 @@
     <script src="learning-article.js"></script>
     <script src="carbon-article.js"></script>
     <script src="indoor-air-article.js"></script>
+    <script src="sustainable-materials-article.js"></script>
     <script src="home-manifesto.js"></script>
     <script src="app.js"></script>
     <script src="agent-bridge.js"></script>
