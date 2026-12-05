@@ -16,14 +16,14 @@
 
   const translations = {
     en: {
-      launcher:"Ask EverDwell",title:"EverDwell Advisor",connected:"Cloudflare AI response",ready:"AI ready · catalogue fallback",guide:"Catalogue guidance mode",loading:"Connecting…",
+      launcher:"Ask EverDwell",title:"EverDwell Advisor",connected:"Cloudflare AI response",ready:"Ask a question to start",guide:"Catalogue reference · not AI",fallback:"AI unavailable · reference only",loading:"Connecting…",
       greeting:"Your home, better informed.",intro:"Compare building materials, explore greener options and get advice based on your current home design.",
       suggestions:["Compare cellulose and mineral wool", "Low-VOC paint options", "Best sustainable roofing", "Improve my current design"],
       placeholder:"Ask about your home or materials…",thinking:"Reviewing your question…",offline:"The advisor could not connect. Your question is still in the input; please try again.",you:"You",guideHint:"Catalogue guidance, not live AI. Questions and selected materials are processed by this site; chat is kept only in this tab. Reference scores and prices need professional verification.",limit:"This conversation has reached 30 questions. Clear it to start again.",
       hint:"AI mode: Cloudflare processes your question, short chat history, selected materials and assessment summary. This site does not save chat. Do not include personal details. Verify professional advice.",reset:"Clear conversation",dismiss:"Close AI advisor",send:"Send question",hello:"Hi! Ask me anything about sustainable-home materials.",
     },
     fr: {
-      launcher:"Demander à EverDwell",title:"Conseiller EverDwell",connected:"Réponse de Cloudflare AI",ready:"IA prête · catalogue en secours",guide:"Guide du catalogue",loading:"Connexion…",
+      launcher:"Demander à EverDwell",title:"Conseiller EverDwell",connected:"Réponse de Cloudflare AI",ready:"Posez une question pour commencer",guide:"Référence du catalogue · sans IA",fallback:"IA indisponible · référence seulement",loading:"Connexion…",
       greeting:"Mieux connaître votre maison.",intro:"Comparez les matériaux, explorez des options écologiques et obtenez des conseils adaptés à votre projet.",
       suggestions:["Comparer la cellulose et la laine minérale", "Peintures à faible COV", "Une toiture plus durable", "Améliorer ma conception actuelle"],
       placeholder:"Question sur la maison ou les matériaux…",thinking:"J'examine votre question…",offline:"Le conseiller ne peut pas se connecter. Votre question reste dans le champ ; réessayez.",you:"Vous",guideHint:"Guide du catalogue, sans IA en ligne. Ce site traite vos questions et choix de matériaux ; la conversation reste dans cet onglet. Vérifiez les scores et prix auprès de professionnels.",limit:"Cette conversation a atteint 30 questions. Effacez-la pour recommencer.",
@@ -91,7 +91,7 @@
     close.setAttribute("aria-label",c.dismiss);
     clear.setAttribute("aria-label",c.reset);
     send.setAttribute("aria-label",c.send);
-    status.textContent = connected ? (powered && serverMode === "ai" ? c.connected : powered && serverMode === "ready" ? c.ready : c.guide) : c.loading;
+    status.textContent = connected ? (powered && serverMode === "ai" ? c.connected : powered && serverMode === "ready" ? c.ready : serverMode === "fallback" ? c.fallback : c.guide) : c.loading;
     note.textContent = localFile ? c.localOnly : powered ? c.hint : c.guideHint;
     input.setAttribute("aria-label", c.placeholder);
     const suggestions = document.getElementById("ed-agent-suggestions");

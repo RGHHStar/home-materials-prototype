@@ -3,8 +3,8 @@ import {windowSupplement} from './supplements.mjs';
 import {resolveQuestion} from './conversation.mjs';
 
 // Fixed, documented Cloudflare-hosted model. No paid-provider fallback.
-export const MODEL = '@cf/meta/llama-3.1-8b-instruct-fp8';
-export const MAX_OUTPUT_TOKENS = 192;
+export const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+export const MAX_OUTPUT_TOKENS = 320;
 const INPUT_BYTES = 12000;
 export const configured = env => typeof env.AI?.run === 'function' &&
   env.AI_FREE_TIER_CONFIRMED === 'true' && typeof env.ADVISOR_RATE_SALT === 'string' &&
@@ -88,11 +88,30 @@ async function rememberFailure(env,error,now) {
   await db.prepare("INSERT INTO advisor_cf_state(id,until_at) VALUES('cooldown',?) ON CONFLICT(id) DO UPDATE SET until_at=MAX(until_at,excluded.until_at)").bind(now+seconds).run();
 }
 
-export function guideFallback(question,context) {
+// Public, bounded diagnostics only: never return provider messages, prompts or secrets.
+export function failureReason(error) {
+  const detail=String(error?.code||'')+' '+String(error?.message||'');
+  if(error?.status===410||/\b5028\b|model.*deprecated|\b3042\b|invalid model/i.test(detail))return 'model_unavailable';
+  if(/\b3036\b|daily free allocation|daily.*neurons/i.test(detail))return 'quota_exhausted';
+  if(error?.status===429||/\b3040\b|capacity temporarily|rate limit/i.test(detail))return 'temporarily_busy';
+  if(/^(answer_length|unsupported_expansion|unsupported_name|unsupported_absolute|invalid_sources|answer_policy)$/.test(error?.message||''))return 'response_check';
+  if(error?.message==='timeout')return 'timeout';
+  return 'service_unavailable';
+}
+export function guideFallback(question,context,reason='service_unavailable') {
   const fr=context.language==='fr';
-  return {mode:'fallback',aiAvailable:true,answer:(fr
-    ?'Réponse du catalogue :\n\n'
-    :'Catalogue guidance:\n\n')+briefGuide(referenceAnswer(question,context))};
+  const notices={
+    model_unavailable:fr?'Le modèle IA est indisponible.':'The AI model is unavailable.',
+    quota_exhausted:fr?'Le quota IA quotidien est épuisé.':'The daily AI allowance has been used.',
+    temporarily_busy:fr?'Le service IA est momentanément occupé.':'The AI service is temporarily busy.',
+    usage_limit:fr?'Une limite de requêtes ou un délai temporaire empêche cette réponse IA. Réessayez plus tard.':'A request limit or temporary cooldown prevented this AI response. Please try again later.',
+    response_check:fr?'La réponse IA n’a pas passé la vérification des sources.':'The AI response did not pass the source check.',
+    timeout:fr?'Le service IA a mis trop de temps à répondre.':'The AI service took too long to respond.',
+    service_unavailable:fr?'Le service IA est momentanément indisponible.':'The AI service is temporarily unavailable.'
+  };
+  return {mode:'fallback',aiAvailable:true,reason,answer:(notices[reason]||notices.service_unavailable)+(fr
+    ?' Voici une référence du catalogue, pas une réponse IA :\n\n'
+    :' Here is a catalogue reference, not an AI answer:\n\n')+briefGuide(referenceAnswer(question,context))};
 }
 function briefGuide(answer) {
   const words=answer.trim().split(/\s+/);
@@ -128,7 +147,7 @@ export async function answerWithWorkersAI(request,env,body,{timeoutMs=20000,now=
   let timer;
   try {
     const messages=buildMessages(question,body.history,context);
-    if(!await reserveUsage(request,env,body.requestId,now))return guideFallback(guideQuestion,context);
+    if(!await reserveUsage(request,env,body.requestId,now))return guideFallback(guideQuestion,context,'usage_limit');
     // One invocation per reservation. A timed-out call is never retried automatically.
     const result=await Promise.race([
       env.AI.run(MODEL,{messages,max_tokens:MAX_OUTPUT_TOKENS,temperature:0.3,stream:false}),
@@ -144,6 +163,6 @@ export async function answerWithWorkersAI(request,env,body,{timeoutMs=20000,now=
     return {answer:validated,sources,mode:'ai',aiAvailable:true};
   } catch(error) {
     try{await rememberFailure(env,error,now);}catch{/* Fail closed to catalogue if shared storage fails. */}
-    return guideFallback(guideQuestion,context);
+    return guideFallback(guideQuestion,context,failureReason(error));
   } finally {clearTimeout(timer);}
 }

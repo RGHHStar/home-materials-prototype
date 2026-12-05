@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
-import {answerWithWorkersAI,buildMessages,configured,cooldownSeconds,MODEL,MAX_OUTPUT_TOKENS,reserveUsage,validateGroundedAnswer} from '../functions/_advisor/workers-ai.mjs';
+import {answerWithWorkersAI,buildMessages,configured,cooldownSeconds,failureReason,MODEL,MAX_OUTPUT_TOKENS,reserveUsage,validateGroundedAnswer} from '../functions/_advisor/workers-ai.mjs';
 import {onRequest} from '../functions/api/advisor.js';
 
 function setup(t,run=async()=>({response:'Cellulose and mineral wool have different moisture and installation requirements. [1]'})){
@@ -111,7 +111,18 @@ test('short answers cite only supplied website entries; unsupported answers admi
   assert.throws(()=>validateGroundedAnswer('Unknown source. [99]',messages,'en'),/invalid_sources/);
   assert.throws(()=>validateGroundedAnswer('word '.repeat(101)+'[1]',messages,'en'),/answer_length/);
   assert.match(validateGroundedAnswer('INSUFFICIENT',messages,'en'),/does not contain enough/);
-  assert.equal(MAX_OUTPUT_TOKENS,192);
+  assert.equal(MAX_OUTPUT_TOKENS,320);
+});
+
+test('retired models and quota failures are distinguishable without leaking provider details',async t=>{
+  assert.equal(MODEL,'@cf/meta/llama-3.3-70b-instruct-fp8-fast');
+  assert.equal(failureReason({code:3036}),'quota_exhausted');
+  assert.equal(failureReason({status:410}),'model_unavailable');
+  assert.equal(failureReason(new Error('invalid_sources')),'response_check');
+  const {env}=setup(t,async()=>{throw new Error('5028: model deprecated secret-provider-details')});
+  const result=await answerWithWorkersAI(request(),env,body());
+  assert.equal(result.mode,'fallback');assert.equal(result.reason,'model_unavailable');
+  assert.match(result.answer,/not an AI answer/);assert.doesNotMatch(result.answer,/secret-provider-details/);
 });
 test('previous assistant speculation is not recycled as evidence',()=>{
   const messages=buildMessages('What about indoor air?',[
