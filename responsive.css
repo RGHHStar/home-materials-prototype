@@ -232,6 +232,5 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   .auth-code-row { flex-wrap: wrap; }
   .auth-send { min-height: 44px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-intro.is-reveal-ready [data-manifesto-line] { transition: none !important; }
-}
+/* The homepage intro reveal intentionally plays for both motion preferences.
+   Keep its timing in styles.css; do not disable it in responsive overrides. */
