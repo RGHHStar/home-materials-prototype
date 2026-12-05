@@ -1,5 +1,15 @@
 # EverDwell advisor — Cloudflare Workers AI
 
+## Recovery — 2026-12-04
+
+Cloudflare deprecated the previously fixed `@cf/meta/llama-3.1-8b-instruct-fp8` on November 20, 2026. The old endpoint hid all inference failures as catalogue guidance, despite GET reporting configured bindings. The model now uses the active `@cf/meta/llama-3.3-70b-instruct-fp8-fast`; existing free-plan gating and all request limits remain. Generation allows 320 tokens so concise French/English answers and citations have room to finish; the 100-word answer validation remains.
+
+Fallback includes a bounded public reason (model unavailable, daily allowance, busy service, timeout, response check, or request limit), not raw provider errors. The UI no longer calls configuration readiness a successful AI connection. No account plan, billing, database binding, or authentication change is needed. Historical sections below document the earlier versions, including their old model and token cap.
+
+Official verification: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ ; https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/ ; https://developers.cloudflare.com/workers-ai/platform/pricing/
+
+Local validation: 35 regression tests pass, including model-retirement diagnostics, free-quota cooldowns and recovery, response safety, English/French follow-ups, and 156 topic switches. Live inference must be checked after deployment; passing mock tests alone does not establish live availability.
+
 The main website uses a same-origin Pages Function at `/api/advisor`. Configured requests call Cloudflare Workers AI; unavailable AI returns clearly labelled catalogue guidance. No OpenAI API key or paid-provider fallback is used. Existing authentication, feedback, mail and admin code is unchanged.
 
 ## Production configuration
