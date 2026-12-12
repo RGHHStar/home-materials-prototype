@@ -1,0 +1,13 @@
+{
+  "project": "bmyvzfxzrppajuntwfxg",
+  "configuredOn": "2026-12-12",
+  "templates": ["Confirm sign up", "Magic link or OTP"],
+  "subject": "Your EverDwell verification code / Votre code de vérification",
+  "bodyFile": "auth-email-otp.html",
+  "deployment": "Applied in the Supabase dashboard. GitHub deployment does not apply Auth email templates.",
+  "reason": "New or unconfirmed email addresses use Confirm sign up; verified addresses use Magic link or OTP. Both must contain Token and neither should contain a confirmation link.",
+  "previousConfirmationSubject": "Confirm your email address",
+  "previousConfirmationBody": "<h2>Confirm your email address</h2>\n\n<p>Follow the link below to confirm this email address and finish signing up.</p>\n<p><a href=\"{{ .ConfirmationURL }}\">Confirm email address</a></p>",
+  "previousLoginSubject": "Your EverDwell sign-in code / Votre code de connexion",
+  "previousLoginBody": "<h2>Your sign-in link</h2>\n\n<p>Follow the link below to sign in. This link expires shortly and can only be used once.</p>\nEverDwell</h2><p>Your sign-in code / Votre code de connexion :</p><p style=\"font-size:32px;font-weight:bold;letter-spacing:6px\">{{ .Token }}</p><p>This code expires in 10 minutes. Do not share it.</p><p>Ce code expire dans 10 minutes. Ne le partagez pas.</p><p>If you did not request this email, you can ignore it.</p>"
+}
