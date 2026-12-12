@@ -50,3 +50,32 @@
  window.addEventListener('admin-session-change',e=>{revision++;data=null;busy=false;failed=false;draw();if(e.detail&&!demo)load()});
  draw();route();if(demo||window.AdminSession?.current())load();
 })();
+
+// User-directory scaffold. Fictional examples are restricted to local demo mode.
+(() => {
+ const root=document.getElementById('user-overview');if(!root)return;
+ const demo=['127.0.0.1','localhost'].includes(location.hostname)&&new URLSearchParams(location.search).get('demo')==='1';
+ const section=document.createElement('section');section.className='directory-panel';section.setAttribute('aria-labelledby','directory-title');
+ section.innerHTML=`<header class="directory-heading"><div><h2 id="directory-title"></h2><p id="directory-note"></p></div><span class="directory-demo" id="directory-badge"></span></header><div class="directory-controls"><label><span id="directory-search-label"></span><input id="directory-search" type="search" autocomplete="off"></label><label><span id="directory-status-label"></span><select id="directory-status"><option value="all"></option><option value="verified"></option><option value="pending"></option></select></label><label><span id="directory-sort-label"></span><select id="directory-sort"><option value="new"></option><option value="old"></option></select></label></div><div class="directory-scroll" tabindex="0" role="region" aria-labelledby="directory-title"><table><thead><tr><th id="directory-user-head" scope="col"></th><th id="directory-date-head" scope="col"></th><th id="directory-status-head" scope="col"></th><th id="directory-login-head" scope="col"></th></tr></thead><tbody id="directory-body"></tbody></table></div><p id="directory-empty" class="directory-empty" hidden></p><footer class="directory-footer"><span id="directory-count" role="status"></span><div><button id="directory-prev" type="button" class="secondary"></button><span id="directory-page"></span><button id="directory-next" type="button" class="secondary"></button></div></footer>`;
+ root.append(section);
+ const copy={zh:{title:'用户清单',note:'以下为虚构示例，仅展示列表样式，不计入上方注册统计。最近登录不代表当前在线。',unconnected:'真实用户清单尚未接入。',badge:'示例数据 · 未接入',search:'搜索用户',placeholder:'搜索昵称或邮箱',status:'账号状态',sort:'注册时间排序',all:'全部状态',verified:'已验证',pending:'未验证',new:'最新注册优先',old:'最早注册优先',user:'用户 / 邮箱',date:'注册时间',login:'最近登录',never:'尚未登录',empty:'没有匹配的示例用户，请调整搜索或筛选。',prev:'上一页',next:'下一页',count:n=>`共 ${n} 位示例用户`,page:(n,total)=>`第 ${n} / ${total} 页`,sample:'示例用户'},en:{title:'User directory',note:'Fictional examples only. These do not contribute to the registration totals above. Last sign-in does not mean currently online.',unconnected:'The real user directory is not connected yet.',badge:'Demo data · not connected',search:'Search users',placeholder:'Search name or email',status:'Account status',sort:'Registration order',all:'All statuses',verified:'Verified',pending:'Unverified',new:'Newest first',old:'Oldest first',user:'User / email',date:'Registered',login:'Last sign-in',never:'Not signed in',empty:'No matching demo users. Try another search or filter.',prev:'Previous',next:'Next',count:n=>`${n} demo users`,page:(n,total)=>`Page ${n} of ${total}`,sample:'Demo user'}};
+ const rows=demo?Array.from({length:8},(_,i)=>({name:['Alex','Morgan','Casey','Taylor','Jordan','Riley','Sam','Jamie'][i],email:`demo.user${i+1}@example.com`,date:`2026-12-${String(12-i).padStart(2,'0')}`,status:i%3===2?'pending':'verified',login:i%3===2?null:`2026-12-${String(12-Math.floor(i/2)).padStart(2,'0')}`})):[];
+ const $=id=>document.getElementById('directory-'+id);let page=1;const pageSize=5;
+ function render(){
+  const t=copy[document.documentElement.lang.startsWith('zh')?'zh':'en'];
+  for(const [id,key] of Object.entries({'title':'title','badge':'badge','search-label':'search','status-label':'status','sort-label':'sort','user-head':'user','date-head':'date','status-head':'status','login-head':'login','prev':'prev','next':'next'}))$(id).textContent=t[key];
+  $('note').textContent=demo?t.note:t.unconnected;$('search').placeholder=t.placeholder;
+  for(const option of $('status').options)option.textContent=t[option.value];for(const option of $('sort').options)option.textContent=t[option.value];
+  const query=$('search').value.trim().toLowerCase(),status=$('status').value;
+  const selected=rows.filter(r=>(status==='all'||r.status===status)&&`${r.name} ${r.email}`.toLowerCase().includes(query)).sort((a,b)=>$('sort').value==='new'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
+  const pages=Math.max(1,Math.ceil(selected.length/pageSize));page=Math.min(page,pages);$('body').replaceChildren();
+  for(const row of selected.slice((page-1)*pageSize,page*pageSize)){
+   const tr=document.createElement('tr'),identity=document.createElement('td'),name=document.createElement('strong'),email=document.createElement('small');name.textContent=`${row.name} · ${t.sample}`;email.textContent=row.email;identity.append(name,email);tr.append(identity);
+   for(const value of [row.date,t[row.status],row.login||t.never]){const td=document.createElement('td');td.textContent=value;tr.append(td)}
+   tr.children[2].className='directory-status '+row.status;$('body').append(tr);
+  }
+  $('empty').hidden=selected.length>0;$('empty').textContent=demo?t.empty:t.unconnected;$('count').textContent=demo?t.count(selected.length):t.unconnected;$('page').textContent=t.page(page,pages);$('prev').disabled=page<=1;$('next').disabled=page>=pages;
+ }
+ $('search').addEventListener('input',()=>{page=1;render()});for(const id of ['status','sort'])$(id).addEventListener('change',()=>{page=1;render()});$('prev').addEventListener('click',()=>{page--;render()});$('next').addEventListener('click',()=>{page++;render()});
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();
+})();
