@@ -1,9 +1,10 @@
+import {fetchUserStats} from '../../_admin/user-stats.mjs';
 import {mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../../_mail/mail-core.mjs';
 import {validEmail} from '../../_mail/smtp.mjs';
 export const AUTH_URL='https://bmyvzfxzrppajuntwfxg.supabase.co';
 export const PUBLIC_KEY='sb_publishable_3QXe2UKLqty40BY5SE4RQQ_7vcwwrz-';
 // Verified existing Supabase identities. Neither email recycling nor client metadata grants access.
-const ADMIN_USERS=new Map([
+export const ADMIN_USERS=new Map([
  ['9f373a9b-edac-42f4-b1fe-d79d11fbb833','frankguan20110115@gmail.com'],
  ['f461290f-5099-4ecd-ac8e-7c2012fb0096','qix220@g.harvard.edu'],
  ['35a02ec4-72b2-42da-95bf-9efa3490b61b','everdwellsupport@gmail.com']
@@ -46,6 +47,11 @@ export async function handleAdmin(request,env){
   if(request.method==='OPTIONS')return response(405,{error:'method_not_allowed'});
   const auth=await authenticate(request);if(auth.error)return auth.error;
   if(path==='/api/admin/me'&&request.method==='GET')return response(200,{user:{id:auth.user.id,email:auth.user.email,role:'owner'},databaseConfigured:!!env.DB,directoryConfigured:!!env.SUPABASE_SECRET_KEY,remoteWrites:env.ALLOW_REMOTE_WRITES===true,mailConfigured:mailConfigured(env),sender:'everdwellsupport@gmail.com'});
+  if(path==='/api/admin/users/stats'&&request.method==='GET'){
+    if(!env.SUPABASE_SECRET_KEY)return response(503,{error:'directory_not_configured'});
+    try{return response(200,await fetchUserStats(AUTH_URL,env.SUPABASE_SECRET_KEY,[...ADMIN_USERS.keys()]));}
+    catch{return response(503,{error:'data_unavailable'})}
+  }
   if((path==='/api/admin/reply'||path==='/api/admin/mail/retry')&&!mailConfigured(env))return response(503,{error:'mail_not_configured'});
   if(!env.DB)return response(503,{error:'database_not_configured'});
   try{
