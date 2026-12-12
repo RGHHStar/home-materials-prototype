@@ -1,4 +1,4 @@
-import {fetchUserStats} from '../../_admin/user-stats.mjs';
+import {fetchUserStats,fetchDirectory,userList} from '../../_admin/user-stats.mjs';
 import {mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../../_mail/mail-core.mjs';
 import {validEmail} from '../../_mail/smtp.mjs';
 export const AUTH_URL='https://bmyvzfxzrppajuntwfxg.supabase.co';
@@ -47,6 +47,12 @@ export async function handleAdmin(request,env){
   if(request.method==='OPTIONS')return response(405,{error:'method_not_allowed'});
   const auth=await authenticate(request);if(auth.error)return auth.error;
   if(path==='/api/admin/me'&&request.method==='GET')return response(200,{user:{id:auth.user.id,email:auth.user.email,role:'owner'},databaseConfigured:!!env.DB,directoryConfigured:!!env.SUPABASE_SECRET_KEY,remoteWrites:env.ALLOW_REMOTE_WRITES===true,mailConfigured:mailConfigured(env),sender:'everdwellsupport@gmail.com'});
+  if(path==='/api/admin/users/list'&&request.method==='GET'){
+    try{userList([],[],url.searchParams);}catch{return response(400,{error:'invalid_request'})}
+    if(!env.SUPABASE_SECRET_KEY)return response(503,{error:'directory_not_configured'});
+    try{return response(200,userList(await fetchDirectory(AUTH_URL,env.SUPABASE_SECRET_KEY),[...ADMIN_USERS.keys()],url.searchParams));}
+    catch{return response(503,{error:'data_unavailable'})}
+  }
   if(path==='/api/admin/users/stats'&&request.method==='GET'){
     if(!env.SUPABASE_SECRET_KEY)return response(503,{error:'directory_not_configured'});
     try{return response(200,await fetchUserStats(AUTH_URL,env.SUPABASE_SECRET_KEY,[...ADMIN_USERS.keys()]));}

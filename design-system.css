@@ -1,7 +1,7 @@
 /* Local polish of the original EverDwell layout.
    Original typography, image sizes and section positions remain in styles.css.
    Only corners, decorative artwork and single-action hit areas change here. */
-.home-cinematic { border-radius: 24px; }
+
 .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 24px; }
 .home-tool-grid .path-illustration { opacity: 1; }
 .home-tool-grid .path-illustration img { display: block; width: 100%; height: 122px; object-fit: contain; }
@@ -9,18 +9,14 @@
 .home-tool-grid .builder-promo-art img { width: 100%; height: 100%; display: block; object-fit: contain; }
 /* Stretch the existing, keyboard-accessible button over its single-action card.
    No duplicate tab stops or nested controls are introduced. */
-.home-tool-grid .primary-btn::after,
-.home-cinematic .home-text-link::after,
-.home-cinematic .home-outline-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; cursor: pointer; }
-.home-tool-grid .path-card, .home-tool-grid .builder-promo, .home-cinematic { transition: box-shadow 180ms ease; }
-.home-tool-grid .path-card:hover, .home-tool-grid .builder-promo:hover,
-.home-cinematic:hover { box-shadow: 0 0 0 2px #729b85, 0 10px 28px #103f3414; }
-.home-tool-grid .path-card:focus-within, .home-tool-grid .builder-promo:focus-within,
-.home-cinematic:focus-within { outline: 3px solid var(--green); outline-offset: 5px; }
+.home-tool-grid .primary-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; cursor: pointer; }
+.home-tool-grid .path-card, .home-tool-grid .builder-promo { transition: box-shadow 180ms ease; }
+.home-tool-grid .path-card:hover, .home-tool-grid .builder-promo:hover { box-shadow: 0 0 0 2px #729b85, 0 10px 28px #103f3414; }
+.home-tool-grid .path-card:focus-within, .home-tool-grid .builder-promo:focus-within { outline: 3px solid var(--green); outline-offset: 5px; }
 .home-article-row { border-radius: 12px; transition: background-color 180ms ease; }
 .home-article-row:hover { background: #edf2ed; }
 .home-article-row:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media (max-width: 650px) {
-  .home-cinematic, .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 18px; }
+  .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 18px; }
   .home-tool-grid .path-illustration img { height: 120px; }
 }
