@@ -1,0 +1,61 @@
+(() => {
+ 'use strict';
+ const words={en:{entry:'Survey',eyebrow:'YOUR EXPERIENCE MATTERS',submit:'Send my answers',sending:'Sending…',optional:'optional',required:'required',hintTitle:'You can come back later',hint:'You can find this survey in “Survey” at the bottom of the website.',close:'Got it, close',back:'Continue answering',thanks:'Thank you for sharing.',received:'Your answers have been saved.',done:'Continue exploring',failed:'Your answers could not be saved. Please try again; your answers are still here.',closed:'This survey is no longer accepting answers.',privacy:'Answers are sent privately to the EverDwell team. Please leave out personal or sensitive information.',closeLabel:'Close survey',rating:'out of 5'},fr:{entry:'Questionnaire',eyebrow:'VOTRE EXPÉRIENCE COMPTE',submit:'Envoyer mes réponses',sending:'Envoi…',optional:'facultatif',required:'obligatoire',hintTitle:'Vous pouvez revenir plus tard',hint:'Retrouvez ce questionnaire dans « Questionnaire », en bas du site.',close:'Compris, fermer',back:'Continuer à répondre',thanks:'Merci de votre participation.',received:'Vos réponses ont été enregistrées.',done:'Continuer à explorer',failed:'Vos réponses n’ont pas pu être enregistrées. Réessayez ; elles sont conservées ici.',closed:'Ce questionnaire n’accepte plus de réponses.',privacy:'Vos réponses sont transmises en privé à l’équipe EverDwell. N’indiquez pas de renseignements personnels ou sensibles.',closeLabel:'Fermer le questionnaire',rating:'sur 5'}};
+ const locale=()=>document.documentElement.lang.startsWith('fr')?'fr':'en',t=k=>words[locale()][k];
+ const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+ const visitor=get('ed-survey-visitor')||crypto.randomUUID();put('ed-survey-visitor',visitor);
+ const dialog=document.createElement('dialog');dialog.id='ed-survey';dialog.setAttribute('aria-labelledby','ed-survey-title');
+ dialog.innerHTML='<button class="survey-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 12"/></svg></button><div class="survey-shell"><div class="survey-kicker">EVERDWELL</div><h2 id="ed-survey-title" tabindex="-1"></h2><p class="survey-description"></p><form id="survey-form"></form><section id="survey-notice" hidden></section><p class="survey-status" role="status"></p></div>';
+ document.body.append(dialog);
+ const entry=document.createElement('button');entry.id='survey-entry';entry.type='button';entry.hidden=true;(document.querySelector('body > footer')||document.querySelector('footer')).append(entry);
+ const form=dialog.querySelector('form'),title=dialog.querySelector('h2'),description=dialog.querySelector('.survey-description'),notice=dialog.querySelector('#survey-notice'),status=dialog.querySelector('.survey-status'),close=dialog.querySelector('.survey-close');
+ let survey=null,busy=false,view='form',previousFocus,requestId=crypto.randomUUID(),oldOverflow='',errorKey='';
+ function element(tag,className,value){const e=document.createElement(tag);if(className)e.className=className;if(value!==undefined)e.textContent=value;return e}
+ function button(text,fn,style='survey-primary'){const b=element('button',style,text);b.type='button';b.addEventListener('click',fn);return b}
+ function render(){
+  entry.textContent=t('entry');close.setAttribute('aria-label',t('closeLabel'));close.disabled=busy;
+  if(!survey)return;
+  title.textContent=view==='hint'?t('hintTitle'):view==='thanks'?t('thanks'):survey.title;
+  description.textContent=view==='form'?survey.description:view==='hint'?t('hint'):t('received');form.hidden=view!=='form';notice.hidden=view==='form';notice.replaceChildren();
+  if(view==='hint')notice.append(button(t('close'),()=>{put('ed-survey-hint','1');dismiss()}),button(t('back'),()=>{view='form';render()},'survey-secondary'));
+  if(view==='thanks')notice.append(button(t('done'),dismiss));
+  notice.className='survey-actions';status.textContent=errorKey?t(errorKey):'';
+  form.querySelectorAll('input,textarea').forEach(input=>input.disabled=busy);
+  const submit=form.querySelector('[type=submit]');if(submit){submit.disabled=busy;submit.textContent=t(busy?'sending':'submit')}
+  const footnote=form.querySelector('.survey-footnote');if(footnote)footnote.textContent=t('privacy');
+ }
+ function build(){
+  form.replaceChildren();
+  for(const q of survey.questions){
+   const field=element('fieldset','survey-question'),legend=element('legend','',q.label+` (${t(q.required?'required':'optional')})`);field.append(legend);
+   if(q.type==='text'){const input=element('textarea');input.name=q.id;input.maxLength=2000;input.required=q.required;input.setAttribute('aria-label',q.label);field.append(input)}
+   else {const options=element('div',q.type==='rating'?'survey-stars':'survey-options');
+    for(const value of q.type==='rating'?[1,2,3,4,5]:q.options){const label=element('label',q.type==='rating'?'survey-star':'survey-option'),input=element('input');input.type=q.type==='multiple'?'checkbox':'radio';input.name=q.id;input.value=value;if(q.type!=='multiple')input.required=q.required;if(q.type==='rating')input.setAttribute('aria-label',`${value} ${t('rating')}`);label.append(input,element('span','',q.type==='rating'?'★':value));options.append(label)}
+    field.append(options);
+   }
+   field.addEventListener('change',()=>field.querySelectorAll('input').forEach(input=>input.setCustomValidity('')));
+   form.append(field);
+  }
+  const actions=element('div','survey-actions'),submit=element('button','survey-primary',t('submit'));submit.type='submit';actions.append(submit);form.append(actions,element('p','survey-footnote',t('privacy')));render();
+ }
+ function open(){if(dialog.open)return;previousFocus=document.activeElement;oldOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';view=get('ed-survey-done-'+survey.id)?'thanks':'form';render();dialog.showModal();title.focus();put('ed-survey-seen-'+survey.id,'1')}
+ function dismiss(){dialog.close()}
+ function requestClose(){if(busy)return;if(view==='form'&&!get('ed-survey-hint')){view='hint';render();title.focus()}else {if(view==='hint')put('ed-survey-hint','1');dismiss()}}
+ close.addEventListener('click',requestClose);dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
+ dialog.addEventListener('close',()=>{document.documentElement.style.overflow=oldOverflow;if(previousFocus?.isConnected)previousFocus.focus()});
+ entry.addEventListener('click',open);
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;const values=new FormData(form),answers={};
+  for(const q of survey.questions){const value=q.type==='multiple'?values.getAll(q.id):values.get(q.id);if(q.type==='multiple'&&q.required&&!value.length){const input=form.elements.namedItem(q.id);const target=input instanceof RadioNodeList?input[0]:input;target.setCustomValidity(locale()==='fr'?'Choisissez au moins une option.':'Choose at least one option.');target.reportValidity();target.addEventListener('change',()=>target.setCustomValidity(''),{once:true});return}answers[q.id]=q.type==='rating'&&value?Number(value):value;}
+  busy=true;errorKey='';render();
+  try{const r=await fetch('/api/surveys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({surveyId:survey.id,visitorId:visitor,requestId,answers,locale:locale()}),signal:AbortSignal.timeout(15000)});if(!r.ok)throw {closed:r.status===409};const result=await r.json();if(!result.ok)throw Error();put('ed-survey-done-'+survey.id,'1');view='thanks';title.focus()}
+  catch(e){errorKey=e.closed?'closed':'failed'}finally{busy=false;render()}
+ });
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // One startup read only: publishing never interrupts an already-open page.
+ async function start(){try{const r=await fetch('/api/surveys',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const data=await r.json();if(!data.survey)return;survey=data.survey;build();entry.hidden=false;if(!get('ed-survey-seen-'+survey.id)&&!get('ed-survey-done-'+survey.id)){
+   const showWhenFree=()=>{if(document.querySelector('dialog[open]')||document.visibilityState!=='visible')return;observer.disconnect();document.removeEventListener('visibilitychange',showWhenFree);open()};
+   const observer=new MutationObserver(showWhenFree);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});document.addEventListener('visibilitychange',showWhenFree);showWhenFree();
+  }}catch{/* Survey availability must never block the main site. */}}
+ render();if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+})();

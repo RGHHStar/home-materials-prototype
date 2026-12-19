@@ -21,13 +21,13 @@
  const local=['127.0.0.1','localhost'].includes(location.hostname),demo=local&&new URLSearchParams(location.search).get('demo')==='1';
  let data=null,busy=false,failed=false,days=30,revision=0;
  function route(){
-  const listing=location.hash==='#user-list',overview=location.hash!=='#feedback'&&!listing;
-  panel.hidden=!overview;feedback.hidden=overview||listing;
+  const survey=location.hash==='#surveys',listing=location.hash==='#user-list',overview=location.hash!=='#feedback'&&!listing&&!survey;
+  panel.hidden=!overview;feedback.hidden=overview||listing||survey;
   const directory=document.getElementById('user-directory');if(directory)directory.hidden=!listing;
   if(listing){link.setAttribute('aria-expanded','true');submenu.hidden=false;}
   link.classList.toggle('active',overview||listing);if(overview)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
-  const crumb=document.querySelector('.breadcrumb strong');crumb.removeAttribute('data-i18n');crumb.textContent=listing?t('title')+' / '+t('directory'):t(overview?'title':'feedback');document.title='EverDwell · '+t(listing?'directory':overview?'title':'feedback');
-  document.querySelectorAll('.sidebar nav a,.users-tabs a').forEach(a=>{const active=a.hash===(listing?'#user-list':overview?'#users':'#feedback');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const crumb=document.querySelector('.breadcrumb strong');crumb.removeAttribute('data-i18n');crumb.textContent=survey?'调查问卷':listing?t('title')+' / '+t('directory'):t(overview?'title':'feedback');document.title='EverDwell · '+(survey?'调查问卷':t(listing?'directory':overview?'title':'feedback'));
+  document.querySelectorAll('.sidebar nav a,.users-tabs a').forEach(a=>{const active=a.hash===(survey?'#surveys':listing?'#user-list':overview?'#users':'#feedback');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  }
  function valid(d){return d&&['total','today','last7'].every(k=>Number.isSafeInteger(d[k])&&d[k]>=0)&&Array.isArray(d.daily)&&d.daily.length===30&&d.daily.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number.isSafeInteger(x.count)&&x.count>=0)&&Number.isFinite(Date.parse(d.fetched_at));}
  function draw(){

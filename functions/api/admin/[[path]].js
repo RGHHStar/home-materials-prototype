@@ -1,4 +1,5 @@
 import {fetchUserStats,fetchDirectory,userList} from '../../_admin/user-stats.mjs';
+import {adminSurveys} from '../../_surveys/core.mjs';
 import {mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../../_mail/mail-core.mjs';
 import {validEmail} from '../../_mail/smtp.mjs';
 export const AUTH_URL='https://bmyvzfxzrppajuntwfxg.supabase.co';
@@ -46,6 +47,7 @@ export async function handleAdmin(request,env){
   if(origin&&origin!==url.origin)return response(403,{error:'forbidden_origin'});
   if(request.method==='OPTIONS')return response(405,{error:'method_not_allowed'});
   const auth=await authenticate(request);if(auth.error)return auth.error;
+  if(path==='/api/admin/surveys')return adminSurveys(request,env);
   if(path==='/api/admin/me'&&request.method==='GET')return response(200,{user:{id:auth.user.id,email:auth.user.email,role:'owner'},databaseConfigured:!!env.DB,directoryConfigured:!!env.SUPABASE_SECRET_KEY,remoteWrites:env.ALLOW_REMOTE_WRITES===true,mailConfigured:mailConfigured(env),sender:'everdwellsupport@gmail.com'});
   if(path==='/api/admin/users/list'&&request.method==='GET'){
     try{userList([],[],url.searchParams);}catch{return response(400,{error:'invalid_request'})}
