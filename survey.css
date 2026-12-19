@@ -1,4 +1,4 @@
-#ed-survey {box-sizing:border-box;width:min(640px,calc(100% - 40px));max-height:calc(100dvh - 56px);padding:0;border:1px solid #dce4dc;border-radius:24px;background:#fbfcf8;color:#163f35;box-shadow:0 24px 100px #031e2855;overflow:auto;margin:auto;font-family:inherit}
+#ed-survey {box-sizing:border-box;width:min(820px,calc(100% - 48px));max-height:calc(100dvh - 56px);padding:0;border:1px solid #dce4dc;border-radius:24px;background:#fbfcf8;color:#163f35;box-shadow:0 24px 100px #031e2855;overflow:auto;margin:auto;font-family:inherit}
 #ed-survey::backdrop {background:rgba(8,24,21,.65)}
 #ed-survey [hidden]{display:none!important}
 .survey-shell{padding:38px clamp(22px,5vw,42px) 30px}
@@ -19,3 +19,5 @@
 @media(max-width:480px){#ed-survey{width:calc(100% - 28px);max-height:calc(100dvh - 40px);border-radius:20px}.survey-shell{padding-top:36px}.survey-stars{gap:6px}.survey-star span{width:42px;height:44px}}
 
 #ed-survey-title:focus{outline:none}
+
+@media(min-width:768px){.survey-shell{padding:46px 52px 38px}#ed-survey textarea{min-height:130px}}
