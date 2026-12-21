@@ -122,7 +122,7 @@
   }
   function messageBubble(role, content, isPending, mode, sources=[]) {
     const row = document.createElement("div");row.className="ed-agent-entry "+(role === "user" ? "user" : "assistant")+(isPending?" pending":"");
-    const avatar=document.createElement("div");avatar.className="ed-agent-avatar";avatar.textContent=role === "user" ? copy().you : "✦";
+    const avatar=document.createElement("div");avatar.className="ed-agent-avatar";if(role === "user")avatar.textContent=copy().you;else avatar.innerHTML="<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z\"/></svg>";
     const bubble=document.createElement("div");bubble.className="ed-agent-bubble";
     if(role==='assistant'&&!isPending){const label=document.createElement('strong');label.textContent=(mode==='ai'?copy().connected:copy().guide)+'\n';bubble.append(label);}
     boldText(bubble, String(content||""));

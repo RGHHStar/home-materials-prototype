@@ -48,6 +48,16 @@ export async function publicSurveys(request,DB){
   const row=(await DB.query('SELECT published FROM surveys WHERE id=? AND active=1',[input.surveyId]))[0];
   if(!row)return reply(409,{error:'survey_closed'});
   let answers;try{answers=validateAnswers(JSON.parse(row.published),input.answers)}catch{return reply(400,{error:'invalid_answers'})}
+  const address=request.headers.get('CF-Connecting-IP');
+  if(address){
+   const hour=Math.floor(Date.now()/3600000);
+   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${hour}:${address}`));
+   const key=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+   // Atomic shared-network allowance; raw IP addresses are never stored.
+   const allowed=await DB.query('INSERT INTO survey_rate_limits(key,hits,expires_at) VALUES(?,1,?) ON CONFLICT(key) DO UPDATE SET hits=hits+1 WHERE hits<30 RETURNING hits',[key,(hour+2)*3600]);
+   if(!allowed.length)return reply(429,{error:'too_many_requests'});
+   await DB.query('DELETE FROM survey_rate_limits WHERE expires_at < unixepoch()',[]);
+  }
   // Anonymous browser identifier is only a duplicate guard, never proof of an account identity.
   await DB.query('INSERT INTO survey_responses(id,survey_id,visitor_id,answers,locale) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM surveys WHERE id=? AND active=1) ON CONFLICT DO NOTHING RETURNING id',[input.requestId,input.surveyId,input.visitorId,JSON.stringify(answers),input.locale,input.surveyId]);
   const saved=(await DB.query('SELECT id FROM survey_responses WHERE survey_id=? AND visitor_id=?',[input.surveyId,input.visitorId]))[0];

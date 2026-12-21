@@ -14,13 +14,13 @@ This isolated loopback server stores its SQLite database under ignored `.wrangle
 - Website reads active questionnaire once on document load; no polling or immediate push. Hash navigation does not count as a new visit.
 - Automatic display and completion are remembered per browser via localStorage, not per authenticated account. Clearing browser data or using another device can show it again. No identity or unique-person analytics are inferred from this identifier.
 - First close shows an explanation. Footer `Survey` / `Questionnaire` is a provisional reentry point pending the user's final choice.
-- Public answers are anonymous, size-bounded and validated server-side. Browser UUID prevents ordinary duplicate submission, but is not bot protection. Before production release, decide whether to require signed-in respondents or add a verified anti-abuse challenge/rate limit.
+- Public answers are anonymous, size-bounded and validated server-side. Browser UUID prevents ordinary duplicate submission. Production additionally limits valid submissions to 30 per network address per hour using an atomic database counter; raw IP addresses are not retained. This bounds ordinary abuse but is not proof of a unique person or protection against distributed bots.
 - Frontend UI controls are English/French. Authored questions remain in the language entered; there is no automatic translation. The initial admin editor is Chinese.
 - Backend lists the latest 100 questionnaires, and pages responses in batches of 50. No deletion of survey history is implemented.
 
-## Deployment (not performed)
+## Deployment status
 
-1. Apply additive `migrations/0004_surveys.sql` to the existing Cloudflare D1 `FEEDBACK_DB` before publishing assets/functions. This is NOT a Supabase schema migration.
+1. Additive `migrations/0004_surveys.sql` was applied to the existing Cloudflare D1 `FEEDBACK_DB` on December 20, 2026; all three survey tables were confirmed in the console. This is NOT a Supabase schema migration. A pre-migration D1 bookmark was recorded in the deployment console.
 2. Reuse existing verified admin authentication and `ADMIN_WRITES_ENABLED` guard. No new secret or client-side elevated access is needed.
 3. Deploy the main repository's assets and Pages Functions together. Verify unauthorized admin requests fail, public drafts/results stay private, and a dedicated approved test survey works in production before opening real collection.
 4. Existing sibling admin source has the same editor/core changes and an automatic backup in its `.local-backups/before-surveys-2026-12-19` directory. Its publishing script includes the new assets/core.

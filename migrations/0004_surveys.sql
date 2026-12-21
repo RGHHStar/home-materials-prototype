@@ -19,3 +19,9 @@ CREATE TABLE IF NOT EXISTS survey_responses (
  UNIQUE(survey_id, visitor_id)
 );
 CREATE INDEX IF NOT EXISTS survey_responses_recent ON survey_responses(survey_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS survey_rate_limits (
+ key TEXT PRIMARY KEY,
+ hits INTEGER NOT NULL,
+ expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS survey_rate_limits_expiry ON survey_rate_limits(expires_at);

@@ -48,3 +48,13 @@ test('response pagination is bounded and does not repeat rows',async()=>{
  const a=await (await adminSurveys(request(null,'/api/admin/surveys?id='+key),env)).json(),b=await (await adminSurveys(request(null,'/api/admin/surveys?id='+key+'&before='+a.nextCursor),env)).json();
  assert.equal(a.items.length,50);assert.equal(b.items.length,2);assert.equal(b.nextCursor,null);assert.equal(new Set([...a.items,...b.items].map(r=>r.id)).size,52);
 });
+
+test('public submission limit is atomic and isolated by network',async()=>{
+ const env=setup(),{key,d}=await saved(env);
+ await adminSurveys(request({action:'publish',id:key,version:1}),env);
+ const send=ip=>{const r=request({surveyId:key,visitorId:id(),requestId:id(),answers:{[d.questions[0].id]:4},locale:'en'},'/api/surveys');r.headers.set('CF-Connecting-IP',ip);return publicSurveys(r,env.DB)};
+ for(let i=0;i<30;i++)assert.equal((await send('192.0.2.1')).status,200);
+ assert.equal((await send('192.0.2.1')).status,429);
+ assert.equal((await send('192.0.2.2')).status,200);
+ const rows=await env.DB.query('SELECT key FROM survey_rate_limits',[]);assert(rows.every(r=>!r.key.includes('192.0.2')));
+});
