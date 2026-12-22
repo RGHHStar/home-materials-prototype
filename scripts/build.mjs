@@ -1,3 +1,4 @@
+import {buildSync} from 'esbuild';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {dirname,join,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -31,6 +32,9 @@ function authBundle(){
   const code=readFileSync(join(library,'dist/umd/supabase.js'),'utf8');
   return Buffer.from(`/* @supabase/supabase-js ${spec}\n${license}\n*/\nconst module={exports:{}};const exports=module.exports;\n${code}\nexport const createClient=module.exports.createClient;\n`);
 }
+function browserBundle(src){
+ return buildSync({entryPoints:[src],write:false,bundle:true,format:'iife',target:'es2020',charset:'utf8',minify:true,legalComments:'inline'}).outputFiles[0].text;
+}
 const verified=new Map();
 for(const name of files){
   if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
@@ -39,7 +43,11 @@ for(const name of files){
     src=join(src,part);
     if(name!==authFile&&lstatSync(src).isSymbolicLink()) throw Error('Linked input '+name);
   }
-  const bytes=name===authFile?authBundle():readFileSync(src);
+  let bytes=name===authFile?authBundle():name==="app.js"||name==="admin/app.js"?Buffer.from(browserBundle(src)):readFileSync(src);
+  if(name.endsWith('.html')){
+    const icons=readFileSync(join(root,'shared/icons.svg'),'utf8');
+    bytes=Buffer.from(bytes.toString().replace('<body>','<body>'+icons));
+  }
   if(!bytes.length) throw Error('Empty '+name);
   if(!/\.(jpg|png|webp)$/.test(name)){
     const text=bytes.toString();

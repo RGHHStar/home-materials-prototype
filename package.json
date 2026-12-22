@@ -9,11 +9,13 @@
     "build": "node scripts/build.mjs",
     "test": "node --test \"work/*.test.mjs\"",
     "preview": "node scripts/build.mjs && node work/survey-preview.mjs",
-    "smoke": "node scripts/smoke.mjs && node work/check-surveys.mjs && node work/check-inbox.mjs && node work/check-auth-return.mjs && node work/check-performance.mjs && node work/check-auth-client.mjs",
-    "check": "pnpm test && node work/export-advisor-catalog.cjs --check && pnpm build && pnpm smoke"
+    "smoke": "node scripts/smoke.mjs && node work/check-surveys.mjs && node work/check-inbox.mjs && node work/check-auth-return.mjs && node work/check-performance.mjs && node work/check-auth-client.mjs && node work/check-phase4.mjs",
+    "check": "pnpm test && node work/check-catalog.mjs && pnpm build && pnpm smoke"
   },
   "devDependencies": {
     "@supabase/supabase-js": "2.57.4",
-    "playwright": "1.62.1"
+    "esbuild": "0.27.4",
+    "playwright": "1.62.1",
+    "prettier": "3.8.1"
   }
 }

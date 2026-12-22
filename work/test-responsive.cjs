@@ -40,7 +40,7 @@ async function route(page,name){await page.evaluate(name=>{location.hash=name},n
      await page.locator('[data-view="assessment"]').waitFor({state:'visible'});
      await page.locator('.assessment-options label').first().click();
      await page.locator('#assessment-next').click();
-     assert.ok(await page.evaluate(()=>state.assessmentStep>0));
+     assert.ok(await page.isVisible('#assessment-back'));
     }
     if(width<=1180){
      await page.locator('#mobile-menu-toggle').click();

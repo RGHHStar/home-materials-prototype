@@ -43,44 +43,9 @@
   translations.en.localOnly = 'This file was opened directly. Use https://home-materials-prototype.pages.dev/ or the running local preview to ask questions.';
   translations.fr.localOnly = 'Ce fichier a été ouvert directement. Utilisez https://home-materials-prototype.pages.dev/ ou l’aperçu local actif pour poser vos questions.';
 
-  function language() {
-    try {return (typeof state !== "undefined" && state.lang === "fr") ? "fr" : "en";}
-    catch (_) {return "en";}
-  }
-  function copy() { return translations[language()]; }
-  function collectContext() {
-    const result = {language:language(),route:"home",planSystem:"",assessmentCount:0,assessment:{},selections:[]};
-    try {
-      if (typeof state === "undefined") return result;
-      result.route = String(state.route || "home").slice(0,50);
-      result.planSystem = String(state.planSystem || "").slice(0,50);
-      result.assessmentCount = Object.keys(state.assessmentAnswers || {}).length;
-      // Share high-level impact categories, not personal answers to 40 questions.
-      if (typeof assessmentQuestions !== "undefined") {
-        const categorySums={};
-        for (const q of assessmentQuestions) {
-          const idx=state.assessmentAnswers && state.assessmentAnswers[q.id];
-          const score=Number.isInteger(idx) && q.options && q.options[idx] ? q.options[idx][2] : null;
-          if (typeof score === "number" && Number.isFinite(score)) {
-            if (!categorySums[q.category])categorySums[q.category]={sum:0,count:0};
-            categorySums[q.category].sum+=score;categorySums[q.category].count++;
-          }
-        }
-        for (const [category,values] of Object.entries(categorySums)) {
-          result.assessment[category]=Math.round(100*values.sum/(2*values.count));
-        }
-      }
-      if (typeof planSystems !== "undefined") {
-        Object.entries(state.builderSelections || {}).forEach(([id,idx]) => {
-          if (!Number.isInteger(idx)) return;
-          const sys = planSystems.find(s => s.id === id);
-          const mat = sys && sys.items[idx];
-          if (mat) result.selections.push({system_id:id,system:sys.en,material:mat.en,score:mat.score});
-        });
-      }
-    } catch (_) {} // The main website must remain usable if the advisor is not.
-    return result;
-  }
+function language(){return document.documentElement.lang.startsWith("fr")?"fr":"en"}
+function copy(){return translations[language()]}
+function collectContext(){return window.everDwellAdvisorContext?.() ?? {language:language(),route:"home",selections:[],assessment:{}}}
   function populateCopy() {
     const c = copy();
     document.getElementById("ed-agent-launch-label").textContent = c.launcher;

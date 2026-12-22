@@ -1,0 +1,88 @@
+/* Shared interaction states for the public site and administration. */
+:root {
+  --control-radius: 12px;
+  --panel-radius: 22px;
+  --control-gap: 8px;
+  --control-target: 44px;
+  --focus-ring: #237456;
+  --control-hover: #dce8e1;
+  --backdrop: rgb(12 31 25 / 54%);
+}
+:is(
+  .modal-close,
+  .auth-close,
+  .survey-close,
+  .ed-agent-iconbtn,
+  #mobile-menu-close,
+  .close
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  transition: background-color 0.16s ease;
+}
+:is(
+  .modal-close,
+  .auth-close,
+  .survey-close,
+  .ed-agent-iconbtn,
+  #mobile-menu-close,
+  .close
+):hover {
+  background: var(--control-hover);
+  color: #173f2d;
+}
+:is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+:is(
+  .primary-btn,
+  .auth-submit,
+  .feedback-submit,
+  .dialog-footer .primary,
+  .dialog-footer .secondary
+) {
+  min-height: var(--control-target);
+  border-radius: var(--control-radius);
+  gap: var(--control-gap);
+}
+:is(button, input, textarea, select):disabled {
+  cursor: not-allowed;
+}
+:is(input[type="email"], input[type="text"], textarea, select):not(
+  .ed-agent-input
+) {
+  border-radius: var(--control-radius);
+}
+:is(input, textarea, select)[aria-invalid="true"] {
+  border-color: #a83828;
+}
+:is(.auth-dialog, #ed-survey, #reply-dialog, #reset-dialog, .modal-sheet) {
+  border-radius: var(--panel-radius);
+}
+:is(.auth-dialog, #ed-survey, #reply-dialog, #reset-dialog)::backdrop {
+  background: var(--backdrop);
+}
+.ui-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+button > .ui-icon {
+  pointer-events: none;
+}
+@media (max-width: 650px) {
+  :root {
+    --panel-radius: 18px;
+  }
+  :is(input, textarea, select):not([type="range"]):focus {
+    font-size: max(1em, 16px);
+  }
+}

@@ -35,7 +35,7 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   .modal-sheet { max-height: calc(var(--visual-height, 100dvh) - 40px - var(--safe-top) - var(--safe-bottom)); overscroll-behavior: contain; }
   .auth-dialog { max-height: calc(var(--visual-height, 100dvh) - 24px - var(--safe-top) - var(--safe-bottom)); }
   .auth-dialog input { font-size: 16px; }
-  .compare-tray { bottom: max(16px, var(--safe-bottom)); max-width: calc(100% - 32px - var(--safe-left) - var(--safe-right)); }
+
   #ed-agent-launcher { min-height: 48px; right: max(20px, var(--safe-right)); bottom: max(20px, var(--safe-bottom)); }
   #ed-agent-panel { top: calc(var(--visual-top, 0px) + var(--visual-height, 100dvh) - min(720px, var(--visual-height, 100dvh) - 32px - var(--safe-top) - var(--safe-bottom)) - max(16px, var(--safe-bottom))); bottom: auto; height: min(720px, calc(var(--visual-height, 100dvh) - 32px - var(--safe-top) - var(--safe-bottom))); max-height: none; right: max(16px, var(--safe-right)); }
   #ed-agent-panel .ed-agent-iconbtn, #ed-agent-panel .ed-agent-send { width: 44px; height: 44px; }
@@ -109,7 +109,7 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   .mobile-bottom-nav button[aria-current="page"] { color: var(--green-deep); background: #eaf2e8; }
   .mobile-bottom-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
   html.mobile-advisor-open .mobile-bottom-nav { visibility: hidden; }
-  .compare-tray { bottom: calc(82px + var(--safe-bottom)); }
+
   .site-header { height: calc(68px + var(--safe-top)); padding-inline: max(16px, var(--safe-left)) max(16px, var(--safe-right)); gap: 8px; }
   .brand { font-size: 17px; gap: 7px; letter-spacing: .025em; flex-shrink: 0; }
   .brand-mark { width: 30px; height: 30px; }

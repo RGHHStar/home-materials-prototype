@@ -24,7 +24,7 @@
  const auth=window.EverDwellAuth;
  let revision=0,invitation,returnView='invite';
  const dialog=document.createElement('dialog');dialog.id='ed-survey';dialog.setAttribute('aria-labelledby','ed-survey-title');
- dialog.innerHTML='<button class="survey-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="survey-shell"><div class="survey-kicker">EVERDWELL</div><h2 id="ed-survey-title" tabindex="-1"></h2><p class="survey-description"></p><form id="survey-form"></form><section id="survey-notice" hidden></section><p class="survey-status" role="status"></p></div>';
+ dialog.innerHTML='<button class="survey-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg></button><div class="survey-shell"><div class="survey-kicker">EVERDWELL</div><h2 id="ed-survey-title" tabindex="-1"></h2><p class="survey-description"></p><form id="survey-form"></form><section id="survey-notice" hidden></section><p class="survey-status" role="status"></p></div>';
  document.body.append(dialog);
  const entry=document.createElement('button');entry.id='survey-entry';entry.type='button';entry.hidden=true;(document.querySelector('body > footer')||document.querySelector('footer')).append(entry);
  const form=dialog.querySelector('form'),title=dialog.querySelector('h2'),description=dialog.querySelector('.survey-description'),notice=dialog.querySelector('#survey-notice'),status=dialog.querySelector('.survey-status'),close=dialog.querySelector('.survey-close');

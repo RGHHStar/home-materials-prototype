@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none">
+ <defs>
+  <path id="icon-close" d="M6 6l12 12M18 6 6 18"/>
+  <path id="icon-right" d="M4 12h16m-6-6 6 6-6 6"/>
+  <path id="icon-check" d="m5 12 4 4L19 6"/>
+  <path id="icon-plus" d="M5 12h14M12 5v14"/>
+ </defs>
+</svg>

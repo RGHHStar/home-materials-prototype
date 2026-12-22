@@ -200,7 +200,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid rgba(40,113,84,.2
 .empty-category p { color: var(--muted); }
 .empty-category button { border: 0; background: var(--green); color: white; padding: 10px 15px; border-radius: 9px; cursor: pointer; }
 
-.compare-tray { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 25; width: min(760px, calc(100% - 30px)); background: var(--ink); color: white; border-radius: 17px; padding: 13px 15px 13px 20px; box-shadow: 0 15px 45px rgba(0,0,0,.24); display: flex; align-items: center; gap: 20px; }
+.compare-tray { position: relative; margin: 18px auto; background: var(--ink); color: white; border-radius: 17px; padding: 13px 15px 13px 20px; box-shadow: 0 15px 45px rgba(0,0,0,.24); display: flex; align-items: center; gap: 20px; }
 .compare-tray[hidden] { display: none; }
 .compare-tray > div:first-child { white-space: nowrap; }
 .compare-tray b { font-size: 13px; display: block; }

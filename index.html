@@ -12,7 +12,8 @@
     <link rel="stylesheet" href="agent-ui.css" />
     <link rel="stylesheet" href="responsive.css" />
     <link rel="stylesheet" href="design-system.css" />
-  </head>
+  <link rel="stylesheet" href="controls.css">
+</head>
   <body>
     <header class="site-header">
       <button class="brand" type="button" data-route="home" aria-label="Back to home" data-i18n-aria-label="backHomeLabel">
@@ -42,14 +43,14 @@
     </header>
 
     <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
-      <div class="mobile-menu-heading"><h2 id="mobile-menu-title">Explore EverDwell</h2><button id="mobile-menu-close" type="button" aria-label="Close navigation"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="mobile-menu-heading"><h2 id="mobile-menu-title">Explore EverDwell</h2><button id="mobile-menu-close" type="button" aria-label="Close navigation"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button></div>
       <nav aria-label="Main navigation" data-i18n-aria-label="mainNavLabel">
-        <button type="button" data-route="home"><span data-mobile-copy="home">Home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
-        <button type="button" data-route="assessment"><span data-i18n="navAssessment">Home assessment</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
-        <button type="button" data-route="build"><span data-i18n="navBuild">Material Explorer</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
-        <button type="button" data-route="house"><span data-i18n="navHouse">Build a home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
-        <button type="button" data-route="home" data-mobile-section="home-learning-title"><span data-i18n="homeLearningEyebrow">Learning</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
-        <button type="button" data-route="feedback"><span data-feedback-copy="open">Share your feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
+        <button type="button" data-route="home"><span data-mobile-copy="home">Home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
+        <button type="button" data-route="assessment"><span data-i18n="navAssessment">Home assessment</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
+        <button type="button" data-route="build"><span data-i18n="navBuild">Material Explorer</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
+        <button type="button" data-route="house"><span data-i18n="navHouse">Build a home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
+        <button type="button" data-route="home" data-mobile-section="home-learning-title"><span data-i18n="homeLearningEyebrow">Learning</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
+        <button type="button" data-route="feedback"><span data-feedback-copy="open">Share your feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
       </nav>
     </dialog>
 
@@ -62,22 +63,22 @@
               <span class="mobile-eyebrow" data-mobile-copy="eyebrow">A lighter footprint starts at home</span>
               <h2 id="mobile-home-title" data-mobile-copy="heroTitle">Better choices.&#10;Better homes.</h2>
               <p data-mobile-copy="heroDescription">Discover what your home is made of — and what you can do better.</p>
-              <button type="button" data-route="assessment" class="mobile-hero-cta"><span data-mobile-copy="heroAction">Check my home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
+              <button type="button" data-route="assessment" class="mobile-hero-cta"><span data-mobile-copy="heroAction">Check my home</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
             </div>
           </div>
           <div class="mobile-tools-heading"><span class="mobile-eyebrow" data-mobile-copy="toolsEyebrow">Your next step</span><h2 data-mobile-copy="toolsTitle">Make it your own.</h2></div>
           <div class="mobile-tools-grid">
             <button type="button" data-route="assessment" class="mobile-tool">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg><span data-mobile-copy="checkTitle">Home check</span><small data-mobile-copy="checkDescription">Understand your impact</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M5 10v11h14V10M9 21v-7h6v7"/></svg><span data-mobile-copy="checkTitle">Home check</span><small data-mobile-copy="checkDescription">Understand your impact</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" data-route="build" class="mobile-tool">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span data-mobile-copy="materialsTitle">Materials</span><small data-mobile-copy="materialsDescription">Compare your options</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span data-mobile-copy="materialsTitle">Materials</span><small data-mobile-copy="materialsDescription">Compare your options</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" data-route="house" class="mobile-tool">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg><span data-mobile-copy="designTitle">Home design</span><small data-mobile-copy="designDescription">Bring your choices together</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v8M13 17h8"/></svg><span data-mobile-copy="designTitle">Home design</span><small data-mobile-copy="designDescription">Bring your choices together</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" data-route="home" data-mobile-section="home-learning-title" class="mobile-tool">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span data-mobile-copy="learnTitle">Learn</span><small data-mobile-copy="learnDescription">Small reads. Bigger ideas.</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Z"/></svg><span data-mobile-copy="learnTitle">Learn</span><small data-mobile-copy="learnDescription">Small reads. Bigger ideas.</small><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
           </div>
         </section>
@@ -96,7 +97,7 @@
             <h1 id="home-impact-title" data-i18n="homeImpactStatement">Buildings and construction account for about 37% of global CO₂ emissions.</h1>
             <button class="home-text-link light" type="button" data-route="carbon-article">
               <span data-i18n="homeImpactLink">Why does housing have such a large footprint?</span>
-              <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+              <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
             </button>
           </div>
         </section>
@@ -110,7 +111,7 @@
             <p data-i18n="homeAssessmentIntro">Find out how your home performs in energy, materials, water use, and environmental impact.</p>
             <button class="home-outline-btn" type="button" data-route="assessment">
               <span data-i18n="homeAssessmentCta">Check my home</span>
-              <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+              <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
             </button>
           </div>
         </section>
@@ -135,7 +136,7 @@
               <h2 data-i18n="buildingTitle">Material Explorer</h2>
               <p data-i18n="buildingIntro">Explore materials by house system and compare their environmental impact, health considerations, durability, and Canadian reference prices.</p>
               <button class="primary-btn dark" type="button" data-route="build">
-                <span data-i18n="browseMaterials">Explore materials</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+                <span data-i18n="browseMaterials">Explore materials</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
               </button>
             </article>
 
@@ -143,7 +144,7 @@
               <div class="builder-promo-art" aria-hidden="true"><img src="assets/sustainable-home-simple.png" srcset="assets/home/sustainable-home-simple-200.webp 200w, assets/home/sustainable-home-simple-400.webp 400w" sizes="180px" decoding="async" alt="" width="1280" height="1280" loading="lazy" />
               </div>
               <div><div class="step-tag" data-i18n="builderPromoTag">Interactive design tool</div><h2 data-i18n="builderPromoTitle">Build your own sustainable home</h2><p data-i18n="builderPromoIntro">Choose insulation, exterior walls, windows, and roofing, then watch the home’s sustainability profile change.</p></div>
-              <button class="primary-btn dark" type="button" data-route="house"><span data-i18n="openBuilder">Open the home builder</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
+              <button class="primary-btn dark" type="button" data-route="house"><span data-i18n="openBuilder">Open the home builder</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
             </article>
           </div>
         </section>
@@ -156,16 +157,16 @@
           </div>
           <div class="home-article-list">
             <button type="button" class="home-article-row" data-route="carbon-article">
-              <span>01</span><strong data-i18n="homeArticleOne">Why do buildings produce so much CO₂?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <span>01</span><strong data-i18n="homeArticleOne">Why do buildings produce so much CO₂?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="indoor-air">
-              <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="sustainable-materials">
-              <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="sustainable-housing">
-              <span>04</span><strong data-i18n="homeArticleFour">Why is sustainable housing important?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></b>
+              <span>04</span><strong data-i18n="homeArticleFour">Why is sustainable housing important?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
           </div>
         </section>
@@ -177,7 +178,7 @@
           </div>
           <div class="feedback-invitation">
             <p data-feedback-copy="invitation">Your ideas can make this a more useful place to learn about sustainable housing.</p>
-            <button type="button" class="feedback-submit" data-route="feedback"><span data-feedback-copy="open">Share your feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
+            <button type="button" class="feedback-submit" data-route="feedback"><span data-feedback-copy="open">Share your feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
           </div>
         </section>
       </section>
@@ -210,7 +211,7 @@
             <label for="feedback-message" data-feedback-copy="message">Your feedback</label>
             <textarea id="feedback-message" name="message" rows="6" maxlength="2000" minlength="10" required readonly aria-describedby="feedback-help feedback-count feedback-status" placeholder="Tell us what’s on your mind…"></textarea>
             <div class="feedback-message-meta"><p id="feedback-help" data-feedback-copy="help">Please leave out passwords, addresses and other sensitive information.</p><span id="feedback-count">0 / 2,000</span></div>
-            <div class="feedback-actions"><button type="submit" class="feedback-submit"><span data-feedback-copy="submit">Send feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button><p data-feedback-copy="preview">Feedback is sent privately to the EverDwell team.</p></div>
+            <div class="feedback-actions"><button type="submit" class="feedback-submit"><span data-feedback-copy="submit">Send feedback</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button><p data-feedback-copy="preview">Feedback is sent privately to the EverDwell team.</p></div>
             <p id="feedback-status" class="feedback-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -226,7 +227,7 @@
         <section class="assessment-card" id="assessment-card">
           <div class="assessment-progress"><div><span id="assessment-step-label"></span><b id="assessment-section-name"></b></div><span id="assessment-percent"></span></div>
           <div class="progress-track"><i id="assessment-progress-bar"></i></div>
-          <form id="assessment-form"><div id="assessment-questions"></div><p class="assessment-error" id="assessment-error" role="alert"></p><div class="assessment-actions"><button type="button" class="secondary-btn" id="assessment-back" data-i18n="previousButton">Previous</button><button type="button" class="primary-btn" id="assessment-next"><span data-i18n="nextButton">Next</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button></div></form>
+          <form id="assessment-form"><div id="assessment-questions"></div><p class="assessment-error" id="assessment-error" role="alert"></p><div class="assessment-actions"><button type="button" class="secondary-btn" id="assessment-back" data-i18n="previousButton">Previous</button><button type="button" class="primary-btn" id="assessment-next"><span data-i18n="nextButton">Next</span> <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button></div></form>
         </section>
         <section class="assessment-results" id="assessment-results" hidden></section>
       </section>
@@ -268,7 +269,7 @@
               <span data-i18n="planningEstimate">Current planning estimate</span>
               <strong id="builder-estimate-total">—</strong>
               <small data-i18n="estimateBasis">Prototype basis: a typical 2,000 sq. ft. Canadian home.</small>
-              <button type="button" class="primary-btn" data-builder-open-bill disabled><span data-i18n="viewBill">View estimate summary</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span></button>
+              <button type="button" class="primary-btn" data-builder-open-bill disabled><span data-i18n="viewBill">View estimate summary</span><span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span></button>
             </div>
           </aside>
           <section class="builder-workspace">
@@ -344,6 +345,14 @@
             <p data-i18n="resultsNote">We cannot confirm a material from a text description alone. Compare the suggestions with the conditions on site.</p>
           </div>
           <div class="result-list" id="result-list"></div>
+          <div class="compare-tray" id="compare-tray" hidden>
+      <div>
+        <b data-i18n="compareTitle">Material comparison</b>
+        <span id="compare-count" aria-live="polite">0 of 3 selected</span>
+      </div>
+      <div class="compare-chips" id="compare-chips"></div>
+      <button id="compare-open" type="button">Compare</button>
+    </div>
         </section>
       </section>
 
@@ -354,6 +363,7 @@
           <h1 data-i18n="buildTitle">Explore the environmental impact of building materials</h1>
           <p data-i18n="buildIntro">Choose a house system to explore materials and understand how their environmental impact, health considerations, performance, and prices differ.</p>
         </div>
+        <button type="button" class="identify-link" data-route="identify" data-i18n="identifyLink">Identify and compare insulation</button>
         <div class="plan-breadcrumb" id="plan-breadcrumb"></div>
         <div class="plan-view-toolbar" aria-label="Display options" data-i18n-aria-label="viewOptions">
           <span data-i18n="viewMode">View</span>
@@ -397,25 +407,18 @@
       </section>
     </main>
 
-    <div class="compare-tray" id="compare-tray" hidden>
-      <div>
-        <b data-i18n="compareTitle">Material comparison</b>
-        <span id="compare-count">0 of 3 selected</span>
-      </div>
-      <div class="compare-chips" id="compare-chips"></div>
-      <button id="compare-open" type="button">Compare</button>
-    </div>
+
 
     <dialog class="modal" id="detail-modal">
       <div class="modal-sheet">
-        <button class="modal-close" type="button" data-close-modal aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
         <div id="detail-content"></div>
       </div>
     </dialog>
 
     <dialog class="modal compare-modal" id="compare-modal">
       <div class="modal-sheet wide">
-        <button class="modal-close" type="button" data-close-compare aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button class="modal-close" type="button" data-close-compare aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
         <div class="modal-eyebrow" data-i18n="compareEyebrow">Side-by-side comparison</div>
         <h2 data-i18n="compareModalTitle">See which option fits you best</h2>
         <p class="modal-intro" data-i18n="compareModalIntro">Scores offer a quick overview. Your final choice should also reflect local codes, climate, and installation conditions.</p>
@@ -428,11 +431,11 @@
       <p><span data-i18n="footerDisclaimer">This prototype is for product evaluation only and does not replace professional inspection, medical advice, contractor quotes, or building codes.</span> · <button type="button" id="credits-open" data-i18n="imageCredits">Image credits</button></p>
     </footer>
 
-    <dialog class="modal" id="credits-modal"><div class="modal-sheet credits-sheet"><button class="modal-close" type="button" data-close-credits aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="modal-eyebrow" data-i18n="imageCredits">Image credits</div><h2 data-i18n="creditsTitle">Photography sources</h2><div id="credits-content"></div></div></dialog>
+    <dialog class="modal" id="credits-modal"><div class="modal-sheet credits-sheet"><button class="modal-close" type="button" data-close-credits aria-label="Close" data-i18n-aria-label="closeDialog"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button><div class="modal-eyebrow" data-i18n="imageCredits">Image credits</div><h2 data-i18n="creditsTitle">Photography sources</h2><div id="credits-content"></div></div></dialog>
 
     <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title" aria-describedby="auth-intro">
       <div class="auth-sheet">
-        <button id="auth-close" class="auth-close" type="button" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <button id="auth-close" data-i18n-aria-label="closeDialog" class="auth-close" type="button" aria-label="Close"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
         <div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 15.4 16 6l11 9.4v10.1a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 5 25.5V15.4Z"/><path d="M12 27v-8h8v8"/></svg></div>
         <div class="auth-eyebrow">EVERDWELL</div>
         <h2 id="auth-title" data-auth-copy="welcome">Welcome home.</h2>
@@ -471,7 +474,7 @@
 
     <!-- The advisor is built inside the website, not a disconnected external tab. -->
     <button id="ed-agent-launcher" type="button" aria-haspopup="dialog" aria-controls="ed-agent-panel" aria-expanded="false">
-      <span class="ed-agent-launch-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><span id="ed-agent-launch-label">Ask EverDwell</span><span class="ed-agent-sparkle" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+      <span class="ed-agent-launch-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><span id="ed-agent-launch-label">Ask EverDwell</span><span class="ed-agent-sparkle" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></span>
     </button>
     <aside id="ed-agent-panel" role="dialog" aria-modal="false" aria-labelledby="ed-agent-title" hidden>
       <div class="ed-agent-head">
@@ -481,7 +484,7 @@
         </div>
         <div class="ed-agent-head-actions">
           <button id="ed-agent-clear" class="ed-agent-iconbtn" type="button" aria-label="Clear conversation" title="Clear conversation"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
-          <button id="ed-agent-close" class="ed-agent-iconbtn" type="button" aria-label="Close AI advisor" title="Close AI advisor"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <button id="ed-agent-close" class="ed-agent-iconbtn" type="button" aria-label="Close AI advisor" title="Close AI advisor"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button>
         </div>
       </div>
       <div id="ed-agent-transcript" class="ed-agent-transcript" role="log" aria-live="polite" aria-relevant="additions text">

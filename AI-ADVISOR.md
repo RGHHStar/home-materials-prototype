@@ -45,7 +45,7 @@ Daily quota error 3036 triggers cooldown until UTC midnight; temporary capacity/
 - `functions/_advisor/core.mjs`: catalogue guidance.
 - `functions/_advisor/recognition.mjs`: aliases and intent recognition for 62 materials in 13 systems; bounded keyword matching.
 
-Run `node --test work/advisor.test.mjs work/recognition.test.mjs work/workers-ai.test.mjs` and `node work/export-advisor-catalog.cjs --check`. All 25 tests passed on 2026-10-19, covering 3,782 ordered material pairs, EN/FR follow-up prompts, binding prerequisites, successful mocked inference, storage failure, duplicate IDs, limits, cooldown/recovery, timeout and fallback. Provider tests use mocks; production requires separate live verification.
+Run `node --test work/advisor.test.mjs work/recognition.test.mjs work/workers-ai.test.mjs` and `node work/check-catalog.mjs`. All 25 tests passed on 2026-10-19, covering 3,782 ordered material pairs, EN/FR follow-up prompts, binding prerequisites, successful mocked inference, storage failure, duplicate IDs, limits, cooldown/recovery, timeout and fallback. Provider tests use mocks; production requires separate live verification.
 
 Local catalogue preview: `node work/advisor-preview.mjs` on port 4173. `work/test-advisor.cjs` checks that preview's UI. Advisor verification must not submit real feedback or send emails.
 
