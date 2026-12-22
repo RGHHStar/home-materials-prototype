@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('./browser.cjs');
 (async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  const browser=await chromium.launch({headless:true,...require('./browser.cjs').launchOptions});
   const output=path.resolve(__dirname,'../.wrangler/advisor-qa');fs.mkdirSync(output,{recursive:true});
   try {
     const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],questions=[];

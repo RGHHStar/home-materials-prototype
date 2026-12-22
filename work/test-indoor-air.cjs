@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const {chromium, webkit} = require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium, webkit} = require('./browser.cjs');
 const root = path.resolve(__dirname, '..');
 const context = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(root, 'indoor-air-article.js'), 'utf8'), context);
@@ -12,7 +12,7 @@ const output = path.join(root, '.wrangler', 'indoor-air-qa');
 fs.mkdirSync(output, {recursive:true});
 (async () => {
   for (const engine of ['chromium', 'webkit']) {
-    const browser = engine === 'chromium' ? await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}) : await webkit.launch();
+    const browser = engine === 'chromium' ? await chromium.launch({...require('./browser.cjs').launchOptions}) : await webkit.launch();
     try {
       for (const width of [390, 820, 1440]) {
         const page = await browser.newPage({viewport:{width, height:900}});

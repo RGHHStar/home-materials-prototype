@@ -1,11 +1,11 @@
-const { chromium } = require("playwright");
+const { chromium } = require('./browser.cjs');
 const assert = require("node:assert/strict");
 
 (async () => {
   const errors = [];
   const browser = await chromium.launch({
     headless: true,
-    executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    ...require('./browser.cjs').launchOptions
   });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   page.on("pageerror", error => errors.push(error.message));
@@ -36,7 +36,7 @@ const assert = require("node:assert/strict");
   await page.waitForTimeout(350);
   const desktopOverflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert(desktopOverflow <= 1, `Desktop page has ${desktopOverflow}px horizontal overflow`);
-  await page.screenshot({ path: "work/homepage-editorial-desktop.png", fullPage: true });
+  await page.screenshot({ path: "exports/browser/homepage-editorial-desktop.png", fullPage: true });
 
   await page.locator(".home-impact [data-route='carbon-article']").click();
   assert.equal(page.url().split("#")[1], "carbon-article");
@@ -63,7 +63,7 @@ const assert = require("node:assert/strict");
   await mobile.goto("http://127.0.0.1:4173/#home");
   await mobile.evaluate(() => localStorage.setItem("everdwell-language", "en"));
   await mobile.reload();
-  await mobile.screenshot({ path: "work/homepage-editorial-mobile.png", fullPage: true });
+  await mobile.screenshot({ path: "exports/browser/homepage-editorial-mobile.png", fullPage: true });
   const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert(overflow <= 1, `Mobile page has ${overflow}px horizontal overflow`);
 

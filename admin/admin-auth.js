@@ -38,8 +38,7 @@
  $('login-code').addEventListener('input',()=>{$('login-code').value=$('login-code').value.replace(/\D/g,'').slice(0,6)});
  $('login-send').addEventListener('click',async()=>{
   if(busy||Date.now()<resendAt)return;const email=$('login-email').value.trim();if(!$('login-email').checkValidity()||!email){notice='emailInvalid';paint();return}
-  if(!['frankguan20110115@gmail.com','qix220@g.harvard.edu','everdwellsupport@gmail.com'].includes(email.toLowerCase())){notice='denied';paint();return}
-  busy=true;notice='';paint();try{const c=await client();const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:true}});if(error)throw error;sentEmail=email;resendAt=Date.now()+60000;notice='sent'}catch(e){report(e)}finally{busy=false;paint();$('login-code').focus()}
+  busy=true;notice='';paint();try{const c=await client();const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:false}});if(error)throw error;sentEmail=email;resendAt=Date.now()+60000;notice='sent'}catch(e){report(e)}finally{busy=false;paint();$('login-code').focus()}
  });
  $('login-form').addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;if(sentEmail!==$('login-email').value.trim()||!/^\d{6}$/.test($('login-code').value)){notice='codeInvalid';paint();return}

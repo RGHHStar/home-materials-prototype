@@ -1,8 +1,8 @@
-const { chromium } = require("playwright");
+const { chromium } = require('./browser.cjs');
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({ headless: true, executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" });
+  const browser = await chromium.launch({ headless: true, ...require('./browser.cjs').launchOptions });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
   await page.goto("http://127.0.0.1:4173/#build");
   await page.evaluate(() => { localStorage.removeItem("everdwell-plan-view"); localStorage.setItem("everdwell-language", "en"); });
@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 
   assert.equal(await page.locator("[data-plan-system]").count(), 13);
   assert.equal(await page.locator("[data-plan-view='grid']").getAttribute("aria-pressed"), "true");
-  await page.screenshot({ path: "work/plan-grid-desktop.png", fullPage: true });
+  await page.screenshot({ path: "exports/browser/plan-grid-desktop.png", fullPage: true });
 
   await page.locator("[data-plan-view='list']").click();
   assert(await page.locator("#plan-system-grid").evaluate(node => node.classList.contains("list-view")));
@@ -43,7 +43,7 @@ const assert = require("node:assert/strict");
   assert(await detail.locator("#plan-rating-breakdown").evaluate(node => node.classList.contains("open")));
   assert((await detail.locator("#plan-rating-breakdown").innerText()).includes("Thermal Performance"));
   await page.waitForTimeout(250);
-  await page.screenshot({ path: "work/plan-rating-ui-desktop.png" });
+  await page.screenshot({ path: "exports/browser/plan-rating-ui-desktop.png" });
   await page.locator("[data-close-modal]").click();
 
   await page.locator("[data-lang='fr']").click();
@@ -89,7 +89,7 @@ const assert = require("node:assert/strict");
   await slider.evaluate(node => node.dispatchEvent(new Event("change", { bubbles:true })));
   await page.waitForTimeout(260);
   assert.equal(await slider.inputValue(), "75");
-  await page.screenshot({ path: "work/assessment-slider-desktop.png" });
+  await page.screenshot({ path: "exports/browser/assessment-slider-desktop.png" });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator("[data-lang='en']").click();
@@ -97,12 +97,12 @@ const assert = require("node:assert/strict");
   await page.locator(".path-card button[data-route='build']").click();
   await page.locator("[data-plan-view='list']").click();
   await page.locator("[data-plan-system='insulation']").click();
-  await page.screenshot({ path: "work/plan-list-mobile.png", fullPage: true });
+  await page.screenshot({ path: "exports/browser/plan-list-mobile.png", fullPage: true });
   await page.locator("[data-plan-item='2']").click();
   await detail.locator(".plan-detail-image").evaluate(node => node.decode());
   assert(await detail.locator(".plan-detail-image").evaluate(node => node.complete && node.naturalWidth > 0));
   await page.waitForTimeout(250);
-  await page.screenshot({ path: "work/plan-detail-mobile.png" });
+  await page.screenshot({ path: "exports/browser/plan-detail-mobile.png" });
 
   console.log(JSON.stringify({ systems: 13, planItems: 62, insulationItems: 6, entryReset: true, sliderRange: "0–100", sliderSnap: true, viewPersistence: true, detailImage: true, bilingual: true, responsive: true }));
   await browser.close();

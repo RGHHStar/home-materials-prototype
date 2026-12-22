@@ -1,6 +1,6 @@
 # Admin deployment
 
-Full administrators: frankguan20110115@gmail.com, qix220@g.harvard.edu, and everdwellsupport@gmail.com. Each is bound to its verified Supabase user ID. Mailbox administrator access does not configure outgoing mail.
+The server verifies confirmed email and pinned identity in functions/_admin/core.mjs. Login and outgoing mail use separate settings.
 
 The production administrator entry point is `/admin/`. Public assets are in `admin/` and protected APIs are in `functions/api/admin/`.
 
@@ -12,7 +12,7 @@ Cloudflare Pages production settings:
 
 Supabase allows the exact callback `https://home-materials-prototype.pages.dev/admin/`. Keep the original public-site URL configuration as well.
 
-Administrator source is maintained in the sibling `Website administrator` folder. Run its `node publish-to-main.mjs` after changes, inspect the generated diff in this repository, commit and push. Never copy .env files or the local Node server to the public asset directory.
+Maintain admin/ and functions/ directly in this repository. The sibling directory is an archive. See LOCAL.md for local checks and the required change to the Pages output directory before release.
 
 Mail integration uses Gmail SMTP over TLS on port 465, with `GMAIL_APP_PASSWORD` stored as a Cloudflare Production Secret. Sender is fixed to everdwellsupport@gmail.com. Apply `migrations/0003_feedback_mail.sql` before deployment.
 

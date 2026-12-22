@@ -1,10 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {userList} from '../functions/_admin/user-stats.mjs';
-import {readFile} from 'node:fs/promises';
-const source=(await readFile(new URL('../functions/api/admin/[[path]].js',import.meta.url),'utf8')).split('\n').filter(line=>!line.startsWith('import ')||!line.includes('_mail/')).join('\n').replace("'../../_admin/user-stats.mjs'",JSON.stringify(new URL('../functions/_admin/user-stats.mjs',import.meta.url).href));
-const resolved=source.replace("'../../_surveys/core.mjs'",JSON.stringify(new URL('../functions/_surveys/core.mjs',import.meta.url).href));
-const {handleAdmin,ADMIN_USERS}=await import('data:text/javascript;base64,'+Buffer.from(resolved).toString('base64'));
+import {handleAdmin,ADMIN_USERS} from '../functions/_admin/core.mjs';
 const users=Array.from({length:7},(_,i)=>({id:'u'+i,email:`user${i}@example.com`,created_at:`2026-12-0${i+1}T12:00:00Z`,email_confirmed_at:i%2?'2026-12-10':null,user_metadata:{name:'User '+i,secret:'private'},password:'private'}));
 test('survey administration requires the same verified administrator identity',async()=>{
  const original=globalThis.fetch;

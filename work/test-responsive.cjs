@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const {chromium,webkit,devices}=require(process.env.PLAYWRIGHT_MODULE||'C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium,webkit,devices}=require('./browser.cjs');
 const base=process.env.PREVIEW_URL||'http://127.0.0.1:4173';
 const output=path.resolve(__dirname,'../.wrangler/mobile-qa');fs.mkdirSync(output,{recursive:true});
 const sizes=[['small-phone',320,640],['iphone-se',375,667],['iphone',390,844],['iphone-large',430,932],['phone-landscape',844,390],['ipad-mini',768,1024],['ipad-air',820,1180],['ipad-pro',1024,1366],['ipad-landscape',1194,834],['ipad-pro-landscape',1366,1024]];
@@ -13,7 +13,7 @@ async function fits(page,label){
 async function route(page,name){await page.evaluate(name=>{location.hash=name},name);await page.locator(`[data-view="${name}"]`).waitFor({state:'visible'});}
 (async()=>{
  for(const engine of ['chromium','webkit']){
-  const browser=engine==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  const browser=engine==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,...require('./browser.cjs').launchOptions});
   try{
    for(const [device,width,height] of sizes.filter(([name])=>!process.env.DEVICES||process.env.DEVICES.split(',').includes(name))){
     const phoneLayout=width<=700||(width<=1000&&height<=500);

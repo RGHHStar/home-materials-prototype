@@ -1,10 +1,6 @@
 # EverDwell Home Material Guide Prototype
 
-This is a static website prototype that runs without installation.
-
-## How to open it
-
-Open `index.html` in Chrome, Edge, or Safari.
+See [local development and release checks](LOCAL.md). Run `pnpm preview` for local testing. The web app, admin UI and server APIs are maintained in this repository.
 
 ## Current features
 

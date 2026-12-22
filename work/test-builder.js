@@ -1,8 +1,8 @@
-const { chromium } = require("playwright");
+const { chromium } = require('./browser.cjs');
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({ headless:true, executablePath:"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" });
+  const browser = await chromium.launch({ headless:true, ...require('./browser.cjs').launchOptions });
   const page = await browser.newPage({ viewport:{width:1440,height:1000}, deviceScaleFactor:1 });
   await page.goto("http://127.0.0.1:4173/#house");
   await page.evaluate(() => localStorage.setItem("everdwell-language","en"));
@@ -31,7 +31,7 @@ const assert = require("node:assert/strict");
   assert.equal((await page.locator("#builder-configured-count").innerText()).trim(),"2 / 13");
   assert.notEqual(await page.locator("[data-builder-system='exterior']").evaluate(node => getComputedStyle(node).color),"rgb(255, 255, 255)");
   assert(Number.parseFloat(await page.locator("[data-view='house'] .page-heading h1").evaluate(node => getComputedStyle(node).fontSize)) >= 56);
-  await page.screenshot({path:"work/builder-desktop.png",fullPage:true});
+  await page.screenshot({path:"exports/browser/builder-desktop.png",fullPage:true});
 
   for (const system of ["insulation","roofing","windows","flooring","paint","adhesives","sealants","waterproofing","plumbing","lighting","solar"]) {
     await page.locator(`[data-builder-system='${system}']`).click();
@@ -51,7 +51,7 @@ const assert = require("node:assert/strict");
   assert(!(await modal.innerText()).includes("Planning contingency"));
   assert.equal(await modal.locator(".summary-total-price > strong").count(),1);
   await page.waitForTimeout(250);
-  await page.screenshot({path:"work/builder-bill-desktop.png"});
+  await page.screenshot({path:"exports/browser/builder-bill-desktop.png"});
   await modal.locator("[data-close-modal]").click();
 
   await page.locator("[data-lang='fr']").click();
@@ -63,7 +63,7 @@ const assert = require("node:assert/strict");
 
   await page.setViewportSize({width:390,height:844});
   await page.locator("[data-lang='en']").click();
-  await page.screenshot({path:"work/builder-mobile.png",fullPage:true});
+  await page.screenshot({path:"exports/browser/builder-mobile.png",fullPage:true});
   const layoutColumns = await page.locator(".design-builder-shell").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);
   assert.equal(layoutColumns,1);
 

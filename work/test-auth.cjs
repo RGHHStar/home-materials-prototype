@@ -1,11 +1,15 @@
-const {chromium}=require('C:/Users/Frank/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require('./browser.cjs');
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:4173';
 const assert=require('node:assert/strict');
-const root='C:/Users/Frank/Desktop/home-materials-prototype/work';
+const root=require('./browser.cjs').output;
 (async()=>{
-  const browser=await chromium.launch({headless:false,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+  const browser=await chromium.launch({headless:true,...require('./browser.cjs').launchOptions});
   const page=await browser.newPage({viewport:{width:1440,height:1000}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('http://localhost:4180/#home');
+  page.setDefaultTimeout(7000);
+  await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  await page.route('**/auth-config.js',r=>r.fulfill({contentType:'text/javascript',body:'window.EVERDWELL_AUTH_CONFIG={};'}));
+  await page.goto(base+'/#home');
   await page.locator('#auth-open').click();
   await page.locator('#auth-dialog').waitFor({state:'visible'});
   await page.locator('#auth-send').click();
@@ -67,7 +71,7 @@ const root='C:/Users/Frank/Desktop/home-materials-prototype/work';
   await page.locator('#auth-google').click();
   await page.waitForFunction(()=>window.__authCalls.some(([name])=>name==='google'));
   const googleCall=await page.evaluate(()=>window.__authCalls.find(([name])=>name==='google')[1]);
-  assert.equal(googleCall.provider,'google');assert.equal(googleCall.options.redirectTo,'http://localhost:4180/');
+  assert.equal(googleCall.provider,'google');assert.equal(googleCall.options.redirectTo,base+'/');
   assert.equal(googleCall.options.scopes,'openid email profile');
   assert.deepEqual(errors,[]);
   console.log('PASS: simulated provider errors, resend cooldown, wrong code rejected, verified account state, sign-out, Google request. Live email/OAuth not tested.');

@@ -1,10 +1,10 @@
 # Questionnaire development
 
-Run `node work/survey-preview.mjs` (Node 24) or `preview-surveys.cmd`.
-Admin: http://127.0.0.1:4192/admin/?demo=1#surveys
-Website: http://127.0.0.1:4192/
+Run `pnpm preview` (Node 24) or `preview-surveys.cmd`.
+Admin: http://127.0.0.1:4193/admin/?demo=1#surveys
+Website: http://127.0.0.1:4193/
 
-This isolated loopback server stores its SQLite database under ignored `.wrangler/survey-preview.sqlite`. It does not use production credentials. The `/api/local-surveys` admin shortcut exists only in this local server, not in Pages Functions. Other online functions are unavailable in this preview. Port 4190 is the older, read-only admin preview, not the questionnaire preview.
+This isolated loopback server stores its SQLite database under ignored `.wrangler/phase1-preview.sqlite`. It does not use production credentials. The `/api/local-surveys` admin shortcut exists only in this local server, not in Pages Functions. Other online functions are unavailable in this preview. Port 4190 is the older, read-only admin preview, not the questionnaire preview.
 
 ## Behavior
 
