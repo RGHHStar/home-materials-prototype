@@ -21,7 +21,7 @@ await withPreview(async({base,open})=>{
  await admin.goto(adminUrl);
  await admin.locator('.survey-admin-item').first().waitFor();
  assert.equal(await admin.locator('.survey-admin-item').count(),20);
- await admin.getByText('加载更多',{exact:true}).click();
+ await admin.locator('#survey-admin-list').getByText('加载更多',{exact:true}).click();
  await admin.getByText('Oldest questionnaire').click();
  const title=admin.getByLabel('问卷标题',{exact:true});
  await title.fill('Edited locally');

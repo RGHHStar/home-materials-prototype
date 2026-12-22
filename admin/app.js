@@ -29,6 +29,20 @@
     Object.assign(copy.zh,{demoNotice:'管理后台 · 新反馈会收到自动确认邮件；管理员回复由官方邮箱发送。发送结果以邮件记录为准。',previewFooter:'官方发件人 · everdwellsupport@gmail.com',notConfigured:'everdwellsupport@gmail.com',send:'发送回复',sending:'正在发送…',simulationNote:'点击后发送你填写的原文。发信服务接受后自动标记已处理；不代表邮件已经送达。',listNote:'自动确认不改变处理状态。手动回复被发信服务接受后标记已处理，也可手动切换。',ready:'真实反馈已加载。请在回复窗口查看邮件发送记录。',readOnly:'真实反馈已加载，当前处理状态只读。',ack:'自动确认邮件',noAck:'无自动确认记录（可能是功能启用前的反馈）',mailHistory:'邮件记录',pendingMail:'待发送',sendingMail:'发送中；请稍后刷新',acceptedMail:'发信服务已接受（不等于已送达）',failedMail:'发送失败',unknownMail:'结果待确认：请检查官方邮箱已发送记录，不要重复发信',retryMail:'重试发送',mail_not_configured:'发信服务尚未完成配置，暂不能发送。',recipient_unavailable:'收件邮箱不可用，无法发送。',reply_conflict:'状态已变化、已有待确认回复，或达到本条反馈每日回复上限。请刷新后检查邮件记录。',request_conflict:'此次发送内容与原请求不一致，请刷新检查记录。',mailAccepted:'发信服务已接受回复，反馈已标记为已处理。',mailFailed:'发送失败，原回复已保存在邮件记录中，可在那里重试。',mailUnknown:'发送结果待确认。请查看邮件记录和官方邮箱，勿重复发送。',manualMail:'管理员回复',checkMail:'刷新反馈后查看最新邮件状态。'});
     Object.assign(copy.en,{demoNotice:'Admin workspace · New feedback receives an automatic acknowledgement. Manual replies use the official mailbox. Check each email’s status.',previewFooter:'Official sender · everdwellsupport@gmail.com',notConfigured:'everdwellsupport@gmail.com',send:'Send reply',sending:'Sending…',simulationNote:'Your exact text will be sent. Acceptance by the mail service marks this feedback handled; it does not prove delivery.',listNote:'Acknowledgements do not change feedback status. Accepted manual replies mark it handled; you can also change it manually.',ready:'Live feedback loaded. Open a reply to see email records.',readOnly:'Live feedback loaded. Status editing is read-only.',ack:'Automatic acknowledgement',noAck:'No acknowledgement record (this may predate the email feature)',mailHistory:'Email records',pendingMail:'Pending',sendingMail:'Sending; refresh shortly',acceptedMail:'Accepted by mail service (not delivery confirmation)',failedMail:'Failed',unknownMail:'Outcome unknown: check the official Sent folder before sending again',retryMail:'Retry sending',mail_not_configured:'Email sending is not configured yet.',recipient_unavailable:'The recipient email is unavailable.',reply_conflict:'The status changed, a reply is awaiting confirmation, or this feedback reached its daily reply limit. Refresh and review email records.',request_conflict:'This request differs from its original content. Refresh and review records.',mailAccepted:'Reply accepted by the mail service. Feedback marked handled.',mailFailed:'Sending failed. Your reply is saved in email records, where you can retry.',mailUnknown:'Sending outcome unknown. Check email records and the official mailbox; do not send again.',manualMail:'Administrator reply',checkMail:'Refresh feedback to check the latest email status.'});
   }
+  Object.assign(copy.zh,{
+    messageMode:'内容',emailMode:'邮箱',search:'搜索反馈内容',searchEmail:'搜索邮箱',find:'搜索',
+    startDate:'开始日期',endDate:'结束日期',clearFilters:'清除筛选',dateError:'结束日期不能早于开始日期。',
+    results:'已显示 {n} 条，符合条件的共 {total} 条',totalNote:'所有已提交的反馈',
+    pendingNote:'等待处理的反馈',doneNote:'已回复或手动标记的反馈',emptyNote:'试试其他关键词或清除筛选。',
+    loading:'正在加载反馈…',invalid_request:'请检查搜索条件后重试。'
+  });
+  Object.assign(copy.en,{
+    messageMode:'Message',emailMode:'Email',search:'Search messages',searchEmail:'Search email',find:'Search',
+    startDate:'From',endDate:'To',clearFilters:'Clear filters',dateError:'The end date must be on or after the start date.',
+    results:'Showing {n} of {total} matching submissions',totalNote:'All submissions',
+    pendingNote:'Waiting for a response',doneNote:'Replied to or marked manually',emptyNote:'Try another keyword or clear the filters.',
+    loading:'Loading feedback…',invalid_request:'Check the search filters and try again.'
+  });
   const drafts=new Map();
   try{
     lang=localStorage.getItem(LANG)==='en'?'en':'zh';
@@ -42,20 +56,101 @@
   function node(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;}
   const date=value=>new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-CA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(rows.map(({id,status,replies})=>({id,status,replies}))));return true}catch{return false}}
-  async function loadFeedback(append=false){
-    if(demo||loading||!window.AdminSession.current())return;
-    const revision=dataRevision;loading=true;dataError='loading';renderDataStatus();
+  let totals=null,matched=0,pageRevision=0,hasPage=false,filters={status:'all'},liveReply=null;
+  function dateBoundary(id,next=false){
+    if(!$(id).value)return null;
+    const value=new Date($(id).value+'T00:00:00');
+    if(next)value.setDate(value.getDate()+1);
+    return Math.floor(value.getTime()/1000);
+  }
+  function readFilters(){
+    const from=dateBoundary('feedback-from'),until=dateBoundary('feedback-to',true);
+    if(from!==null&&until!==null&&from>=until){
+      $('filter-error').textContent=t('dateError');$('filter-error').hidden=false;return null;
+    }
+    $('filter-error').hidden=true;
+    return {status:filter,mode:$('feedback-mode').value,q:$('search').value.trim(),from,until};
+  }
+  function matchesDemo(row){
+    const when=Date.parse(row.date)/1000;
+    const value=filters.mode==='email'?row.email:row.message.zh+' '+row.message.en;
+    return (filter==='all'||row.status===filter)&&
+      (!filters.q||value.toLowerCase().includes(filters.q.toLowerCase()))&&
+      (filters.from==null||when>=filters.from)&&(filters.until==null||when<filters.until);
+  }
+  function applyFilters(next=filter){
+    if(!$('feedback-filters').reportValidity())return;
+    const input=readFilters();if(!input)return;
+    filter=next;filters={...input,status:filter};
+    if(!demo){rows=[];nextCursor=null;hasPage=false;loadFeedback()}
+    render();
+  }
+  function clearFilters(){
+    $('feedback-filters').reset();$('filter-error').hidden=true;
+    filter='all';filters={status:filter};
+  }
+  function reflectStatus(row,saved){
+    if(!rows.includes(row)||loading)return loadFeedback();
+    if(totals&&saved.status!==row.status){
+      totals[row.status]--;totals[saved.status]++;
+    }
+    row.status=saved.status;row.version=saved.version;
+    if(filter!=='all'&&row.status!==filter){
+      rows=rows.filter(other=>other.id!==row.id);matched=Math.max(0,matched-1);
+      if(!rows.length&&nextCursor)return loadFeedback(true);
+    }
+  }
+  function renderSummary(){
+    if(demo){
+      const pending=rows.filter(row=>row.status==='pending').length;
+      totals={total:rows.length,pending,done:rows.length-pending};
+    }
+    for(const [id,key] of [['total-count','total'],['pending-count','pending'],['done-count','done'],['nav-count','pending'],['filter-total','total']]){
+      $(id).textContent=totals?.[key]??'—';
+    }
+  }
+  async function firstLoad(){
+    if(demo||!window.AdminSession.current())return;
+    if(location.hash==='#feedback'){await loadFeedback();return}
+    const request=++pageRevision;
     try{
-      const data=await window.AdminSession.api('feedback'+(append&&nextCursor?'?before='+encodeURIComponent(nextCursor):''));if(revision!==dataRevision)return;
-      const incoming=data.items.map(row=>({id:row.id,email:row.email||'',initials:row.email?row.email.slice(0,2).toUpperCase():'?',category:row.category,section:row.section,date:new Date(row.created_at*1000).toISOString(),status:row.status,version:row.version,message:{zh:row.message,en:row.message},mail:row.mail||[],replies:(row.mail||[]).filter(m=>m.kind==='reply')}));
-      rows=append?[...rows,...incoming]:incoming;nextCursor=data.nextCursor;stateReady=data.stateReady;mailReady=data.mailReady===true;dataError=stateReady&&window.AdminSession.current()?.remoteWrites?'ready':'readOnly';renderRows();if($('reply-dialog').open)renderDialog();
-    }catch(e){if(revision!==dataRevision)return;dataError=copy.zh[e.error]?e.error:'data_unavailable'}finally{loading=false;renderDataStatus()}
+      const data=await window.AdminSession.api('feedback/summary');
+      if(request===pageRevision){totals=data.counts;renderSummary()}
+    }catch{
+      if(request===pageRevision){totals=null;renderSummary()}
+    }
+  }
+  function toRow(row){
+    return {id:row.id,email:row.email||'',initials:row.email?row.email.slice(0,2).toUpperCase():'?',
+      category:row.category,section:row.section,date:new Date(row.created_at*1000).toISOString(),
+      status:row.status,version:row.version,message:{zh:row.message,en:row.message},
+      mail:row.mail||[],replies:(row.mail||[]).filter(m=>m.kind==='reply')};
+  }
+  async function loadFeedback(append=false){
+    if(demo||!window.AdminSession.current()||(append&&(!nextCursor||loading)))return;
+    const revision=++pageRevision;
+    loading=true;dataError='loading';renderDataStatus();
+    try{
+      const body=JSON.stringify({...filters,before:append?nextCursor:null});
+      const data=await window.AdminSession.api('feedback/search',{method:'POST',body});
+      if(revision!==pageRevision)return;
+      const incoming=data.items.map(toRow);
+      rows=append?[...rows,...incoming]:incoming;nextCursor=data.nextCursor;
+      totals=data.counts;matched=data.matched;hasPage=true;
+      stateReady=data.stateReady;mailReady=data.mailReady===true;
+      dataError=stateReady&&window.AdminSession.current()?.remoteWrites?'ready':'readOnly';
+      if($('reply-dialog').open){liveReply=rows.find(row=>row.id===activeId)||liveReply;renderDialog()}
+    }catch(e){
+      if(revision!==pageRevision)return;
+      dataError=copy.zh[e.error]?e.error:'data_unavailable';
+    }finally{
+      if(revision===pageRevision){loading=false;renderRows();renderDataStatus()}
+    }
   }
   function renderDataStatus(){if(demo)return;$('data-status').hidden=!dataError;$('data-status').textContent=t(dataError);$('reset').disabled=loading;$('load-more').hidden=!nextCursor;$('load-more').disabled=loading;$('load-more').textContent=t('loadMore')}
   function toast(key,vars){clearTimeout(toastTimer);$('toast').textContent=t(key,vars);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,5500)}
   function renderRows(){
-    const query=$('search').value.trim().toLowerCase();
-    const shown=rows.filter(row=>(filter==='all'||row.status===filter)&&(!query||`${row.email} ${row.message.zh} ${row.message.en}`.toLowerCase().includes(query)));
+    const shown=demo?rows.filter(matchesDemo):rows;
     const body=$('feedback-rows');body.replaceChildren();
     for(const row of shown){
       const tr=node('tr');tr.dataset.id=row.id;
@@ -70,18 +165,18 @@
       select.disabled=!demo&&(!stateReady||!window.AdminSession.current()?.remoteWrites);
       select.addEventListener('change',async()=>{
         const requested=select.value,revision=dataRevision;select.disabled=true;
-        try{if(demo){row.status=requested;toast(persist()?'statusSaved':'storageError',{status:t(row.status)})}else{const saved=await window.AdminSession.api('status',{method:'PATCH',body:JSON.stringify({id:row.id,status:requested,version:row.version})});if(revision!==dataRevision)return;row.status=saved.status;row.version=saved.version;toast('statusSaved')}
-        }catch(e){if(revision!==dataRevision)return;toast(copy.zh[e.error]?e.error:'data_unavailable')}
+        try{if(demo){row.status=requested;toast(persist()?'statusSaved':'storageError',{status:t(row.status)})}else{const saved=await window.AdminSession.api('status',{method:'PATCH',body:JSON.stringify({id:row.id,status:requested,version:row.version})});if(revision!==dataRevision)return;await reflectStatus(row,saved);toast('statusSaved')}
+        }catch(e){if(revision!==dataRevision)return;toast(copy.zh[e.error]?e.error:'data_unavailable');if(e.error==='status_conflict')await loadFeedback()}
         finally{if(revision===dataRevision){renderRows();const next=$('feedback-rows').querySelector(`[data-id="${row.id}"] select`);(next||document.querySelector(`[data-filter="${filter}"]`)).focus()}}
       });status.append(select);
       tr.append(user,category,content,action,status);body.append(tr);
     }
-    const pending=rows.filter(r=>r.status==='pending').length;
-    $('total-count').textContent=rows.length;$('pending-count').textContent=pending;$('done-count').textContent=rows.length-pending;$('nav-count').textContent=pending;$('filter-total').textContent=rows.length;
-    $('result-count').textContent=t('results',{n:shown.length,total:rows.length});$('empty').hidden=shown.length>0;
+    renderSummary();
+    $('result-count').textContent=demo||hasPage?t('results',{n:shown.length,total:demo?shown.length:matched}):'—';
+    $('empty').hidden=shown.length>0||(!demo&&(!hasPage||loading));
   }
   function renderDialog(){
-    const row=rows.find(r=>r.id===activeId);if(!row)return;
+    const row=demo?rows.find(r=>r.id===activeId):liveReply;if(!row)return;
     $('recipient').textContent=row.email||t('missingUser');$('original-message').textContent=row.message[lang];
     const history=$('history');history.replaceChildren();history.hidden=!row.replies.length;history.setAttribute('aria-label',t('history'));
     if(demo&&row.replies.length){history.append(node('h3','',t('history')));for(const reply of row.replies){const article=node('article');article.append(node('time','',date(reply.date)),node('p','',reply.text??reply.sample[lang]));history.append(article)}}
@@ -102,23 +197,24 @@
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title='EverDwell · '+t('feedbackNav');
     document.querySelectorAll('[data-i18n]').forEach(n=>n.textContent=t(n.dataset.i18n));
-    document.querySelectorAll('[data-placeholder]').forEach(n=>n.placeholder=t(n.dataset.placeholder));$('search').setAttribute('aria-label',t('search'));$('close-reply').setAttribute('aria-label',t('close'));
+    document.querySelectorAll('[data-placeholder]').forEach(n=>n.placeholder=t(n.dataset.placeholder));renderSearchField();if(!$('filter-error').hidden)$('filter-error').textContent=t('dateError');$('close-reply').setAttribute('aria-label',t('close'));
     document.querySelectorAll('[data-lang]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.lang===lang)));
     document.querySelectorAll('[data-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.filter===filter)));
     if(!$('reply-error').hidden)$('reply-error').textContent=t('required');renderRows();renderDialog();renderDataStatus();
   }
-  function openReply(id,button){activeId=id;returnButton=button;$('reply-message').value=drafts.get(id)||'';$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid');renderDialog();$('reply-dialog').showModal();$('reply-message').focus()}
+  function openReply(id,button){activeId=id;if(!demo)liveReply=rows.find(row=>row.id===id);returnButton=button;$('reply-message').value=drafts.get(id)||'';$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid');renderDialog();$('reply-dialog').showModal();$('reply-message').focus()}
   function closeReply(){if(!busy)$('reply-dialog').close()}
   $('close-reply').addEventListener('click',closeReply);$('cancel-reply').addEventListener('click',closeReply);
   $('reply-dialog').addEventListener('cancel',event=>{if(busy)event.preventDefault()});
-  $('reply-dialog').addEventListener('close',()=>{if(activeId!==null)drafts.set(activeId,$('reply-message').value);const target=returnButton?.isConnected?returnButton:$('feedback-rows').querySelector(`[data-id="${activeId}"] button`);(target||document.querySelector(`[data-filter="${filter}"]`)).focus();activeId=null;returnButton=null});
+  $('reply-dialog').addEventListener('close',()=>{if(activeId!==null)drafts.set(activeId,$('reply-message').value);const target=returnButton?.isConnected?returnButton:$('feedback-rows').querySelector(`[data-id="${activeId}"] button`);(target||document.querySelector(`[data-filter="${filter}"]`)).focus();activeId=null;returnButton=null;liveReply=null});
   $('reply-message').addEventListener('input',()=>{drafts.set(activeId,$('reply-message').value);$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid')});
   $('reply-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy||activeId===null)return;const text=$('reply-message').value;
     if(!text.trim()){$('reply-error').textContent=t('required');$('reply-error').hidden=false;$('reply-message').setAttribute('aria-invalid','true');$('reply-message').focus();return}
     if(!demo){
       if(!mailReady){toast('mail_not_configured');return}
-      const row=rows.find(r=>r.id===activeId),revision=dataRevision;
+      const row=liveReply,revision=dataRevision;
+      if(!row||row.id!==activeId)return;
       let request=replyRequests.get(row.id);if(!request||request.text!==text){request={id:row.id,text,requestId:crypto.randomUUID(),version:row.version};replyRequests.set(row.id,request)}
       busy=true;['send-reply','cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=true);renderDialog();
       try{const result=await window.AdminSession.api('reply',{method:'POST',body:JSON.stringify(request)});if(revision!==dataRevision)return;
@@ -137,15 +233,29 @@
     renderRows();closeReply();toast(stored?'saved':'storageError');
   });
   document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{lang=button.dataset.lang;try{localStorage.setItem(LANG,lang)}catch{}$('toast').hidden=true;render()}));
-  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;render()}));
-  $('search').addEventListener('input',renderRows);
-  $('reset').addEventListener('click',()=>demo?$('reset-dialog').showModal():loadFeedback());$('cancel-reset').addEventListener('click',()=>$('reset-dialog').close());
-  $('confirm-reset').addEventListener('click',()=>{if(!demo)return;rows=fresh();drafts.clear();const stored=persist();filter='all';$('search').value='';$('reset-dialog').close();render();toast(stored?'resetSaved':'storageError')});
+  function renderSearchField(){
+    const label=t($('feedback-mode').value==='email'?'searchEmail':'search');
+    $('search').placeholder=label;$('search').setAttribute('aria-label',label);
+  }
+  document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>applyFilters(button.dataset.filter)));
+  $('feedback-filters').addEventListener('submit',event=>{event.preventDefault();applyFilters()});
+  $('feedback-clear').addEventListener('click',()=>{clearFilters();applyFilters()});
+  $('feedback-mode').addEventListener('change',()=>{renderSearchField();$('search').focus()});
+  $('search').addEventListener('input',()=>{if(!$('search').value&&filters.q)applyFilters()});
+  for(const id of ['feedback-from','feedback-to'])$(id).addEventListener('change',()=>applyFilters());
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#feedback'&&!hasPage&&!loading&&!demo)loadFeedback();
+  });
+  $('reset').addEventListener('click',()=>demo?$('reset-dialog').showModal():applyFilters());$('cancel-reset').addEventListener('click',()=>$('reset-dialog').close());
+  $('confirm-reset').addEventListener('click',()=>{if(!demo)return;rows=fresh();drafts.clear();const stored=persist();clearFilters();$('reset-dialog').close();render();toast(stored?'resetSaved':'storageError')});
   $('load-more').addEventListener('click',()=>loadFeedback(true));
   window.addEventListener('admin-session-change',event=>{
-    if(demo)return;dataRevision++;rows=[];drafts.clear();replyRequests.clear();nextCursor=null;stateReady=false;mailReady=false;dataError='';$('search').value='';$('reply-message').value='';if($('reply-dialog').open)$('reply-dialog').close();renderRows();renderDataStatus();
-    if(event.detail){loading=false;loadFeedback()}
+    if(demo)return;
+    dataRevision++;pageRevision++;rows=[];liveReply=null;totals=null;matched=0;hasPage=false;loading=false;
+    clearFilters();drafts.clear();replyRequests.clear();nextCursor=null;stateReady=false;mailReady=false;dataError='';$('search').value='';$('reply-message').value='';if($('reply-dialog').open)$('reply-dialog').close();renderRows();renderDataStatus();
+    if(event.detail)firstLoad();
+    if(!event.detail){$('history').replaceChildren();$('recipient').textContent='';$('original-message').textContent='';}
   });
   render();
-  if(!demo&&window.AdminSession.current())loadFeedback();
+  if(!demo&&window.AdminSession.current())firstLoad();
 })();

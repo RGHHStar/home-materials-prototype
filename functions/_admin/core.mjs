@@ -1,3 +1,4 @@
+import {feedbackSummary,feedbackPage,parseFeedbackFilters} from './feedback.mjs';
 import {fetchUserStats,fetchDirectory,userList} from './user-stats.mjs';
 import {adminSurveys} from '../_surveys/core.mjs';
 import {mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../_mail/mail-core.mjs';
@@ -63,22 +64,22 @@ export async function handleAdmin(request,env){
   if((path==='/api/admin/reply'||path==='/api/admin/mail/retry')&&!mailConfigured(env))return response(503,{error:'mail_not_configured'});
   if(!env.DB)return response(503,{error:'database_not_configured'});
   try{
-    if(path==='/api/admin/feedback'&&request.method==='GET'){
+    if(path==='/api/admin/feedback/summary'&&request.method==='GET'){
+      return response(200,await feedbackSummary(env.DB));
+    }
+    const legacy=path==='/api/admin/feedback'&&request.method==='GET';
+    if(legacy||(path==='/api/admin/feedback/search'&&request.method==='POST')){
       if(!env.SUPABASE_SECRET_KEY)return response(503,{error:'directory_not_configured'});
-      const before=url.searchParams.get('before');
-      if(before&&!/^[1-9]\d{0,14}$/.test(before))return response(400,{error:'invalid_request'});
-      // Until the additive migration is applied, old feedback is still readable as pending.
-      const ready=await env.DB.query("SELECT name FROM sqlite_master WHERE type='table' AND name='feedback_admin_state'",[]);
-      const joined=ready.length>0;
-      const fields=joined?"COALESCE(s.status, 'pending') AS status, COALESCE(s.version,0) AS version":"'pending' AS status, 0 AS version";
-      const records=await env.DB.query(`SELECT f.id, f.user_id, f.category, f.section, f.message, f.locale, f.created_at, ${fields} FROM feedback f ${joined?'LEFT JOIN feedback_admin_state s ON s.feedback_id=f.id':''} ${before?'WHERE f.id < ?':''} ORDER BY f.id DESC LIMIT 51`,before?[Number(before)]:[]);
-      const items=records.slice(0,50),ids=[...new Set(items.map(r=>r.user_id))],emails=new Map();
-      // Small bounded batches avoid issuing 50 simultaneous administrative directory requests.
-      for(let i=0;i<ids.length;i+=5)await Promise.all(ids.slice(i,i+5).map(async id=>emails.set(id,await emailFor(id,env.SUPABASE_SECRET_KEY))));
-      const mailReady=await mailSchemaReady(env.DB);
-      const history=mailReady&&items.length?await env.DB.query(`SELECT id,feedback_id,kind,request_id,body,status,error_code,attempts,created_at,updated_at FROM feedback_mail WHERE feedback_id IN (${items.map(()=>'?').join(',')}) ORDER BY created_at DESC LIMIT 1000`,items.map(r=>r.id)):[];
-      for(const mail of history)if(mail.status==='sending'&&mail.updated_at<Math.floor(Date.now()/1000)-60)mail.status='unknown';
-      return response(200,{items:items.map(row=>({...row,email:emails.get(row.user_id)||null,mail:history.filter(m=>m.feedback_id===row.id)})),nextCursor:records.length>50?String(items.at(-1).id):null,stateReady:joined,mailReady:mailReady&&mailConfigured(env)});
+      let input;
+      try{input=legacy?{before:url.searchParams.get('before')}:await bodyOf(request)}
+      catch{return response(400,{error:'invalid_request'})}
+      const filters=parseFeedbackFilters(input);
+      if(!filters)return response(400,{error:'invalid_request'});
+      const lookup={
+        email:id=>emailFor(id,env.SUPABASE_SECRET_KEY),
+        directory:()=>fetchDirectory(AUTH_URL,env.SUPABASE_SECRET_KEY)
+      };
+      return response(200,await feedbackPage(env,filters,lookup,{legacy}));
     }
     if(path==='/api/admin/reply'&&request.method==='POST'){
       if(env.ALLOW_REMOTE_WRITES!==true)return response(503,{error:'writes_disabled'});

@@ -32,3 +32,84 @@ test('status create, update and conflict use actual SQLite',async()=>{const firs
 test('write guard and validation',async()=>{env.ALLOW_REMOTE_WRITES=false;assert.equal((await call('status','PATCH',{id:1,status:'done',version:0})).status,503);env.ALLOW_REMOTE_WRITES=true;assert.equal((await call('status','PATCH',{id:1,status:'deleted',version:0})).status,400);assert.equal((await call('status','PATCH',{id:99,status:'done',version:0})).status,404)});
 test('oversized request rejected',async()=>assert.equal((await call('status','PATCH',{text:'a'.repeat(3000)})).status,400));
 test('replies cannot pretend to send while mail is unconfigured',async()=>{assert.equal((await call('reply','POST',{})).status,503);assert.equal(sql.prepare('SELECT count(*) n FROM feedback_admin_state').get().n,0)});
+
+const searchFeedback=body=>call('feedback/search','POST',body);
+const readPage=async body=>{
+ const response=await searchFeedback(body);
+ assert.equal(response.status,200);
+ return response.json();
+};
+function seedFeedback(){
+ const insert=sql.prepare('INSERT INTO feedback VALUES(?,?,?,?,?,?,?)');
+ const handled=sql.prepare("INSERT INTO feedback_admin_state VALUES(?,'done',1,?,unixepoch())");
+ const other=crypto.randomUUID();
+ for(let n=2;n<=125;n++){
+  insert.run(n,n===2?other:uid,'issue','general',n===2?'Unique old 100%_ idea':'Regular feedback '+n,'en',1750000000+n);
+  if(n%2===0)handled.run(n,uid);
+ }
+ return other;
+}
+test('global feedback counts include every page; search filters before pagination',async()=>{
+ seedFeedback();
+ const first=await readPage({});
+ assert.deepEqual(first.counts,{total:125,pending:63,done:62});
+ assert.equal(first.matched,125);
+ assert.equal(first.items.length,25);
+ const filtered=await readPage({status:'done',q:'100%_'});
+ assert.deepEqual(filtered.counts,first.counts);
+ assert.equal(filtered.matched,1);
+ assert.deepEqual(filtered.items.map(i=>i.id),[2]);
+ assert.equal((await readPage({status:'pending',q:'Unique'})).matched,0);
+ assert.equal((await readPage({from:1750000002,until:1750000003})).items[0].id,2);
+ assert.equal((await readPage({from:1750000002,until:1750000003})).matched,1);
+ const ids=[];
+ let before;
+ do{
+  const next=await readPage({before,status:'done'});
+  assert.equal(next.matched,62);
+  ids.push(...next.items.map(i=>i.id));before=next.nextCursor;
+  assert(ids.length<=62);
+ }while(before);
+ assert.deepEqual(ids,Array.from({length:62},(_,i)=>124-2*i));
+ assert.deepEqual((await(await call('feedback')).json()).counts,first.counts);
+});
+test('summary and content search do not enumerate users; email search resolves only matching accounts',async()=>{
+ const other=seedFeedback(),authenticate=globalThis.fetch;
+ let scans=0,lookups=0;
+ globalThis.fetch=async url=>{
+  if(String(url).includes('/admin/users?')){
+   scans++;return Response.json({users:[
+    {id:other,email:'old.mailbox@example.com',user_metadata:{private:'hidden'}},
+    {id:uid,email:'another@example.com'}
+   ]});
+  }
+  if(String(url).includes('/admin/users/'))lookups++;
+  return authenticate(url);
+ };
+ const summary=await call('feedback/summary');
+ assert.deepEqual((await summary.json()).counts,{total:125,pending:63,done:62});
+ assert.equal(lookups,0);
+ await readPage({q:'regular'});
+ assert.equal(lookups,1);
+ assert.equal(scans,0);
+ const data=await readPage({mode:'email',q:'OLD.mailbox'});
+ assert.equal(data.matched,1);
+ assert.equal(data.items[0].id,2);
+ assert.equal(data.items[0].email,'old.mailbox@example.com');
+ assert(!JSON.stringify(data).includes('hidden'));
+ assert.equal(scans,1);
+ assert.equal(lookups,1);
+});
+test('filtered feedback rejects invalid filters, handles read-only databases and protects new routes',async()=>{
+ for(const body of [null,[],{before:'-1'},{before:'1.5'},{status:'missing'},{q:1},{q:'x'.repeat(255)},{from:'2026'},{until:1,from:1},{mode:'missing'}]){
+  assert.equal((await searchFeedback(body)).status,400);
+ }
+ sql.exec('DROP TABLE feedback_admin_state');
+ const data=await readPage({status:'pending'});
+ assert.equal(data.stateReady,false);
+ assert.deepEqual(data.counts,{total:1,pending:1,done:0});
+ assert.equal((await readPage({status:'done'})).matched,0);
+ email='visitor@example.com';
+ assert.equal((await searchFeedback({})).status,403);
+ assert.equal((await call('feedback/summary')).status,403);
+});
