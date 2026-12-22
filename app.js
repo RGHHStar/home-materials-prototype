@@ -357,8 +357,14 @@ const assessmentQuestions = [
   {id:"interest",category:"motivation",type:"scale",en:"How interested are you in improving your home’s sustainability?",fr:"Dans quelle mesure souhaitez-vous améliorer la durabilité de votre logement ?",options:interestOptions}
 ];
 
-const storedLanguage = localStorage.getItem("everdwell-language");
-const storedPlanView = localStorage.getItem("everdwell-plan-view");
+function readPreference(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writePreference(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* The active tab can still use the setting. */ }
+}
+const storedLanguage = readPreference("everdwell-language");
+const storedPlanView = readPreference("everdwell-plan-view");
 const state = { route: "home", lang: storedLanguage === "fr" ? "fr" : "en", location: "", planSystem: null, planView: storedPlanView === "list" ? "list" : "grid", compare: [], assessmentStep: 0, assessmentAnswers: {}, builderPart: "structural", builderSelections: Object.fromEntries(planSystems.map(system => [system.id,null])) };
 const qs = (selector, root = document) => root.querySelector(selector);
 const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -367,7 +373,7 @@ const m = material => material[state.lang];
 
 function applyLanguage(lang) {
   state.lang = lang === "fr" ? "fr" : "en";
-  localStorage.setItem("everdwell-language", state.lang);
+  writePreference("everdwell-language", state.lang);
   document.documentElement.lang = state.lang === "fr" ? "fr-CA" : "en-CA";
   document.title = t("pageTitle");
   qsa("[data-i18n]").forEach(element => { const value = t(element.dataset.i18n); if (typeof value === "string") element.innerHTML = value; });
@@ -384,12 +390,16 @@ function applyLanguage(lang) {
   if (!qs("#identify-results").hidden && qs("#material-query").value.trim()) renderResults(matchMaterials(qs("#material-query").value));
 }
 
+function routeHash(route) {
+  return route === "build" && state.planSystem ? `#build/${state.planSystem}` : `#${route}`;
+}
+
 function routeTo(route, historyMode = "push", options = {}) {
   if (route === "build" && !options.preservePlan) { state.planSystem = null; renderPlan(); }
   state.route = route;
   qsa(".view").forEach(view => view.classList.toggle("active", view.dataset.view === route));
   qsa(".top-nav button").forEach(button => button.classList.toggle("active", button.dataset.route === route));
-  const targetHash = route === "home" ? "#home" : route === "build" && state.planSystem ? `#build/${state.planSystem}` : `#${route}`;
+  const targetHash = routeHash(route);
   const historyState = { route, planSystem: route === "build" ? state.planSystem : null };
   if (historyMode === "replace") history.replaceState(historyState, "", targetHash);
   else if (historyMode === "push" && location.hash !== targetHash) history.pushState(historyState, "", targetHash);
@@ -398,12 +408,45 @@ function routeTo(route, historyMode = "push", options = {}) {
   if (route === "house") renderBuilder();
 }
 
-function locationFromHash() {
-  const [routeName, nestedId] = location.hash.replace(/^#/, "").split("/");
+function locationFromHash(hash = location.hash) {
+  const [routeName, nestedId] = (typeof hash === "string" && hash.startsWith("#") ? hash.slice(1) : "").split("/");
   const validRoutes = ["home", "assessment", "identify", "build", "house", "carbon-article", "indoor-air", "sustainable-materials", "sustainable-housing", "feedback"];
   const route = validRoutes.includes(routeName) ? routeName : "home";
   const planSystem = route === "build" && planSystems.some(system => system.id === nestedId) ? nestedId : null;
   return { route, planSystem };
+}
+
+// Only transfer structured choices across the same-tab sign-in redirect.
+// Resolve items by name so a catalog reorder cannot silently change a selection.
+function captureJourney() {
+  const selected = builderSelectedEntries().map(({system, item}) => [system.id, item.en]);
+  return {
+    page: routeHash(state.route), lang: state.lang, planView: state.planView, builderPart: state.builderPart,
+    builderSelections: Object.fromEntries(selected), assessmentStep: state.assessmentStep,
+    assessmentAnswers: state.assessmentAnswers, assessmentComplete: !!state.assessmentComplete,
+    scrollY: Math.round(window.scrollY)
+  };
+}
+
+function restoreJourney(progress) {
+  if (!progress || typeof progress !== "object") return;
+  if (["en","fr"].includes(progress.lang)) state.lang = progress.lang;
+  if (["grid","list"].includes(progress.planView)) state.planView = progress.planView;
+  for (const system of planSystems) {
+    if (progress.builderPart === system.id) state.builderPart = system.id;
+    const index = system.items.findIndex(item => item.en === progress.builderSelections?.[system.id]);
+    if (index >= 0) state.builderSelections[system.id] = index;
+  }
+  for (const question of assessmentQuestions) {
+    const answer = progress.assessmentAnswers?.[question.id];
+    if (Number.isInteger(answer) && answer >= 0 && answer < question.options.length) state.assessmentAnswers[question.id] = answer;
+  }
+  const unanswered = assessmentQuestions.findIndex(q => state.assessmentAnswers[q.id] === undefined);
+  const step = progress.assessmentStep;
+  if (Number.isInteger(step) && step >= 0 && step < assessmentQuestions.length) {
+    state.assessmentStep = unanswered < 0 ? step : Math.min(step, unanswered);
+  }
+  state.assessmentComplete = progress.assessmentComplete === true && unanswered < 0;
 }
 
 function renderAssessment() {
@@ -770,7 +813,7 @@ document.addEventListener("click", event => {
   const detail = event.target.closest("[data-detail]"); if (detail) openDetail(detail.dataset.detail);
   const planSystem = event.target.closest("[data-plan-system]"); if (planSystem) { state.planSystem = planSystem.dataset.planSystem; renderPlan(); history.pushState({route:"build",planSystem:state.planSystem},"",`#build/${state.planSystem}`); window.scrollTo({top:0,behavior:"smooth"}); }
   const planItem = event.target.closest("[data-plan-item]"); if (planItem) openPlanDetail(Number(planItem.dataset.planItem));
-  const planView = event.target.closest("[data-plan-view]"); if (planView) { state.planView = planView.dataset.planView === "list" ? "list" : "grid"; localStorage.setItem("everdwell-plan-view", state.planView); renderPlan(); }
+  const planView = event.target.closest("[data-plan-view]"); if (planView) { state.planView = planView.dataset.planView === "list" ? "list" : "grid"; writePreference("everdwell-plan-view", state.planView); renderPlan(); }
   if (event.target.closest("[data-plan-root], [data-plan-back]")) { state.planSystem = null; renderPlan(); history.replaceState({route:"build",planSystem:null},"","#build"); window.scrollTo({top:0,behavior:"smooth"}); }
   const ratingToggle = event.target.closest("[data-rating-toggle]"); if (ratingToggle) { const breakdown = qs("#plan-rating-breakdown"); const expanded = ratingToggle.getAttribute("aria-expanded") === "true"; ratingToggle.setAttribute("aria-expanded", String(!expanded)); breakdown.setAttribute("aria-hidden", String(expanded)); breakdown.classList.toggle("open", !expanded); ratingToggle.classList.toggle("open", !expanded); }
   const builderSystem = event.target.closest("[data-builder-system]"); if (builderSystem) { state.builderPart = builderSystem.dataset.builderSystem; renderBuilder(); }
@@ -798,10 +841,18 @@ document.addEventListener("input", event => {
 document.addEventListener("pointerdown", event => { const slider = event.target.closest("[data-assessment-slider]"); if (slider?._snapFrame) { cancelAnimationFrame(slider._snapFrame); slider._snapFrame = null; slider.classList.remove("snapping"); } });
 qs("#material-query").addEventListener("keydown", event => { if (event.key === "Enter") showResults(); });
 qsa("dialog").forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
-applyLanguage(state.lang);
-const initialLocation = locationFromHash();
+const returned = window.EverDwellAuth?.connectJourney?.(captureJourney);
+const initialLocation = locationFromHash(returned?.hash || location.hash);
+restoreJourney(returned?.progress);
 state.planSystem = initialLocation.planSystem;
+applyLanguage(state.lang);
 routeTo(initialLocation.route,"replace",{preservePlan:true});
+const returnScroll = returned?.progress?.scrollY;
+if (Number.isSafeInteger(returnScroll) && returnScroll > 0 && returned.context !== "feedback") {
+  requestAnimationFrame(() => {
+    if (state.route === initialLocation.route) window.scrollTo({top:returnScroll,behavior:"instant"});
+  });
+}
 window.addEventListener("popstate", () => {
   const nextLocation = locationFromHash();
   state.planSystem = nextLocation.planSystem;

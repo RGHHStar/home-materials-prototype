@@ -62,6 +62,7 @@
     busy=true;notice='';render();
     try{
       const token=await window.EverDwellAuth.getAccessToken();
+      if(currentRevision!==revision)return;
       if(!token)throw {uiKey:'signInAgain'};
       const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify({...payload,requestId}),signal:AbortSignal.timeout(20000)});
       const result=await response.json();
@@ -72,11 +73,11 @@
     }catch(error){
       if(currentRevision!==revision)return;
       notice=error.uiKey||'failed';kind='error';
-      if(notice==='signInAgain')window.EverDwellAuth.open({context:'feedback',returnFocus:message});
+      if(notice==='signInAgain')window.EverDwellAuth.open({context:'feedback',returnFocus:message,reauthenticate:true});
     }finally{busy=false;render();}
   });
-  window.addEventListener('everdwell:auth-change',()=>{
-    if(!signedIn()){
+  window.addEventListener('everdwell:auth-change',event=>{
+    if(!signedIn() || event.detail?.accountChanged){
       revision++;pending=null;form.reset();notice='';message.removeAttribute('aria-invalid');
     }
     render();

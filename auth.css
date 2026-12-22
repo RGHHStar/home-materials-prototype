@@ -32,6 +32,7 @@ body:has(.auth-dialog[open]){overflow:hidden}
 .auth-google svg{height:19px;width:19px;flex:none}
 .auth-school-note{font-size:11px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 .auth-status{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:9px;background:#eaf4ed;color:#205139;margin:18px 0 0;overflow-wrap:anywhere}
+#auth-draft-note{margin:0 0 12px}
 .auth-status[data-kind=error]{background:#fff0e9;color:#913d24}
 .auth-status[hidden],.auth-dialog [hidden]{display:none!important}
 .auth-footer{font-size:10px;line-height:1.6;color:var(--muted);padding-top:18px;margin:20px 0 0;border-top:1px solid #edf0ea;text-align:center}

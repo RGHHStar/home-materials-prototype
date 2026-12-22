@@ -70,6 +70,8 @@ const path=require('node:path');
     await page.locator('#feedback-form .feedback-submit').click();
     assert.match(await page.locator('#feedback-status').innerText(),/sign in again/);
     await page.waitForSelector('#auth-dialog[open]');
+    assert(await page.locator('#auth-login-panel').isVisible());
+    assert(await page.locator('#auth-draft-note').isVisible());
     await page.keyboard.press('Escape');
     assert.equal(await message.inputValue(),draft);
     await page.locator('[data-lang="fr"]').click();
