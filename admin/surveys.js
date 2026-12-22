@@ -116,14 +116,14 @@
    message('已复制到新问卷，原草稿不变。请修改标题后保存。');
   }));
   editor.append(actions);
-  if(locked){const results=el('section',undefined,'survey-results');results.append(el('h2','用户回答'),el('p',`${selected.responses} 份已提交`,'survey-results-summary'),el('p','匿名回答；不将浏览器标识当作注册用户身份。','survey-admin-note'));const container=el('div'),more=action('查看回答',async()=>{more.disabled=true;try{const id=selected.id;const data=await api({},'?id='+id+(more.dataset.cursor?'&before='+more.dataset.cursor:''));if(selected?.id!==id||!container.isConnected)return;
+  if(locked){const results=el('section',undefined,'survey-results');results.append(el('h2','用户回答'),el('p',`${selected.responses} 份已提交`,'survey-results-summary'),el('p','每个账号仅可提交一次，提交后不可修改。邮箱为提交时的已验证邮箱。旧版匿名回答无法追溯身份。','survey-admin-note'));const container=el('div'),more=action('查看回答',async()=>{more.disabled=true;try{const id=selected.id;const data=await api({},'?id='+id+(more.dataset.cursor?'&before='+more.dataset.cursor:''));if(selected?.id!==id||!container.isConnected)return;
     if(Number.isSafeInteger(data.total)){
      selected.responses=data.total;
      results.querySelector('.survey-results-summary').textContent=data.total+' 份已提交';
      const summary=items.find(item=>item.id===id);
      if(summary){summary.responses=data.total;drawList()}
     }
-    for(const r of data.items){const card=el('article',undefined,'survey-response');card.append(el('time',new Date(r.created_at*1000).toLocaleString()));for(const q of selected.published.questions){const value=r.answers[q.id];card.append(el('h4',q.label),el('p',value==null?'未回答':q.type==='rating'?`${value} / 5 星`:Array.isArray(value)?value.join('、'):value))}container.append(card)}if(!data.items.length&&!more.dataset.cursor)container.append(el('p','还没有回答。'));more.dataset.cursor=data.nextCursor||'';more.hidden=!data.nextCursor;more.textContent='加载更多'}catch{if(container.isConnected)message('无法读取回答，请重试。',true)}finally{more.disabled=false}});results.append(container,more);editor.append(results)}
+    for(const r of data.items){const card=el('article',undefined,'survey-response');card.append(el('strong',r.respondent_email||'历史匿名回答'),el('time',new Date(r.created_at*1000).toLocaleString()));if(r.user_id)card.append(el('small','账号 ID · '+r.user_id));for(const q of selected.published.questions){const value=r.answers[q.id];card.append(el('h4',q.label),el('p',value==null?'未回答':q.type==='rating'?`${value} / 5 星`:Array.isArray(value)?value.join('、'):value))}container.append(card)}if(!data.items.length&&!more.dataset.cursor)container.append(el('p','还没有回答。'));more.dataset.cursor=data.nextCursor||'';more.hidden=!data.nextCursor;more.textContent='加载更多'}catch{if(container.isConnected)message('无法读取回答，请重试。',true)}finally{more.disabled=false}});results.append(container,more);editor.append(results)}
  }
  function validate(){const d=selected.draft;if(!d.title.trim())return '请填写问卷标题。';for(const q of d.questions){if(!q.label.trim())return '请填写每道题的问题。';if(q.options&&(q.options.length<2||q.options.length>10||q.options.some(x=>!x.trim()||x.length>120)||new Set(q.options.map(x=>x.trim())).size!==q.options.length))return '每道选择题需要 2–10 个非空且不重复的选项，每项不超过 120 字。'}return ''}
  const localNote='本地测试环境：问卷和回答只保存到这台电脑，不影响线上网站。';

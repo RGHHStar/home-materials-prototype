@@ -1,3 +1,4 @@
+import {verifyAccount} from '../_account.mjs';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const reply=(status,body)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 function fail(){throw Error('invalid_request')}
@@ -41,24 +42,38 @@ export async function readBody(request){
  return JSON.parse(value+decoder.decode());
 }
 // A network retry must match BOTH the original request and the validated content.
-// Only the browser ID for this survey is queried. Never return another answer.
+// Only the verified account for this survey is queried. Never return another answer.
 async function previousSubmission(DB,input,encoded){
- const [saved]=await DB.query('SELECT id,answers FROM survey_responses WHERE survey_id=? AND visitor_id=?',[input.surveyId,input.visitorId]);
+ const [saved]=await DB.query('SELECT id,answers FROM survey_responses WHERE survey_id=? AND user_id=?',[input.surveyId,input.userId]);
  if(!saved)return null;
  if(saved.id===input.requestId&&saved.answers===encoded)return reply(200,{ok:true});
  return reply(409,{error:'already_answered'});
 }
-export async function publicSurveys(request,DB){
+export async function publicSurveys(request,DB,verify=verifyAccount){
  const url=new URL(request.url),origin=request.headers.get('Origin');
  if(origin&&origin!==url.origin)return reply(403,{error:'forbidden_origin'});
  if(!DB)return reply(503,{error:'database_not_configured'});
  try{
-  if(request.method==='GET'){
-   const row=(await DB.query('SELECT id,published,published_at FROM surveys WHERE active=1',[]))[0];
-   return reply(200,{survey:row?{id:row.id,...JSON.parse(row.published),publishedAt:row.published_at}:null});
+  const auth=request.headers.get('Authorization');
+  if(!['GET','POST'].includes(request.method))return reply(405,{error:'method_not_allowed'});
+  if(request.method==='GET'&&!auth){
+   const [row]=await DB.query("SELECT id,json_extract(published,'$.title') AS title,published_at AS publishedAt FROM surveys WHERE active=1",[]);
+   return reply(200,{survey:row||null});
   }
-  if(request.method!=='POST')return reply(405,{error:'method_not_allowed'});
-  let input;try{input=await readBody(request);if(!uuid.test(input?.surveyId)||!uuid.test(input?.visitorId)||!uuid.test(input?.requestId)||!['en','fr'].includes(input.locale))fail()}catch(error){return bodyError(error)}
+  const denied=()=>reply(401,{error:'sign_in_required'});
+  if(!auth||auth.length>8192||!/^Bearer [A-Za-z0-9._-]+$/.test(auth))return denied();
+  let user;
+  try{user=await verify(auth)}catch{return reply(503,{error:'login_service_unavailable'})}
+  if(!uuid.test(user?.id||'')||user.is_anonymous||!user.email_confirmed_at||typeof user.email!=='string'||!user.email.trim())return denied();
+  if(request.method==='GET'){
+   const [row]=await DB.query('SELECT id,published,published_at FROM surveys WHERE active=1',[]);
+   if(!row)return reply(200,{survey:null});
+   const [saved]=await DB.query('SELECT 1 FROM survey_responses WHERE survey_id=? AND user_id=?',[row.id,user.id]);
+   const {title,...fields}=JSON.parse(row.published);
+   return reply(200,{survey:{id:row.id,title,publishedAt:row.published_at,answered:!!saved,...(saved?{}:fields)}});
+  }
+  let input;try{input=await readBody(request);if(!uuid.test(input?.surveyId)||!uuid.test(input?.requestId)||!['en','fr'].includes(input.locale))fail()}catch(error){return bodyError(error)}
+  input.userId=user.id;
   const row=(await DB.query('SELECT published FROM surveys WHERE id=? AND active=1',[input.surveyId]))[0];
   if(!row)return reply(409,{error:'survey_closed'});
   let answers;try{answers=validateAnswers(JSON.parse(row.published),input.answers)}catch{return reply(400,{error:'invalid_answers'})}
@@ -76,10 +91,10 @@ export async function publicSurveys(request,DB){
    await DB.query('DELETE FROM survey_rate_limits WHERE expires_at < unixepoch()',[]);
   }
   const inserted=await DB.query(
-   `INSERT INTO survey_responses(id,survey_id,visitor_id,answers,locale)
-    SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM surveys WHERE id=? AND active=1)
+   `INSERT INTO survey_responses(id,survey_id,visitor_id,answers,locale,user_id,respondent_email)
+    SELECT ?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM surveys WHERE id=? AND active=1)
     ON CONFLICT DO NOTHING RETURNING id`,
-   [input.requestId,input.surveyId,input.visitorId,encoded,input.locale,input.surveyId]);
+   [input.requestId,input.surveyId,crypto.randomUUID(),encoded,input.locale,user.id,user.email,input.surveyId]);
   if(inserted.length)return reply(200,{ok:true});
   // Another submission or a close may have committed during validation.
   const concurrent=await previousSubmission(DB,input,encoded);
@@ -133,7 +148,7 @@ export async function adminSurveys(request,env){
    if(id){
     if(!uuid.test(id))return reply(400,{error:'invalid_request'});
     const cursor=url.searchParams.get('before');if(!validCursor(cursor))return reply(400,{error:'invalid_request'});
-    const items=await DB.query(`SELECT rowid AS cursor,id,answers,locale,created_at FROM survey_responses WHERE survey_id=? ${cursor?'AND rowid < ?':''} ORDER BY rowid DESC LIMIT 51`,cursor?[id,Number(cursor)]:[id]);
+    const items=await DB.query(`SELECT rowid AS cursor,id,answers,locale,created_at,user_id,respondent_email FROM survey_responses WHERE survey_id=? ${cursor?'AND rowid < ?':''} ORDER BY rowid DESC LIMIT 51`,cursor?[id,Number(cursor)]:[id]);
     const total=cursor?undefined:items.length<=50?items.length:
      (await DB.query('SELECT COUNT(*) AS n FROM survey_responses WHERE survey_id=?',[id]))[0].n;
     return reply(200,{items:items.slice(0,50).map(r=>({...r,answers:JSON.parse(r.answers)})),nextCursor:items.length>50?items[49].cursor:null,total});

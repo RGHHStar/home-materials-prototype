@@ -1,8 +1,7 @@
 // Authentication is verified server-side. This endpoint intentionally has no read API.
 import {queueAcknowledgement,deliverMail} from '../_mail/mail-core.mjs';
 import {gmailSender} from '../_mail/gmail.mjs';
-const AUTH_URL = 'https://bmyvzfxzrppajuntwfxg.supabase.co';
-const AUTH_KEY = 'sb_publishable_3QXe2UKLqty40BY5SE4RQQ_7vcwwrz-';
+import {verifyAccount} from '../_account.mjs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const json = (status, body, headers = {}) => new Response(JSON.stringify(body), {
   status, headers: {'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}
@@ -42,12 +41,7 @@ export async function onRequest({request, env,waitUntil}) {
   if (!env.FEEDBACK_DB) return json(503,{error:'service_unavailable'});
   let user;
   try {
-    const response = await fetch(`${AUTH_URL}/auth/v1/user`, {
-      headers:{apikey:AUTH_KEY,Authorization:authorization}, signal:AbortSignal.timeout(10000)
-    });
-    if ([401,403].includes(response.status)) return json(401,{error:'sign_in_required'});
-    if (!response.ok) return json(503,{error:'login_service_unavailable'});
-    user = await response.json();
+    user = await verifyAccount(authorization);
     if (!uuid.test(user?.id || '') || user.is_anonymous || !user.email_confirmed_at) return json(401,{error:'sign_in_required'});
   } catch { return json(503,{error:'login_service_unavailable'}); }
   const data = [body.category,body.section,body.message.trim(),body.locale];

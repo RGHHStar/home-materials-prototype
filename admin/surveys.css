@@ -33,3 +33,7 @@
  .survey-edit-top select{width:auto;flex:1;min-width:0}
  .survey-editor-actions button{flex:1 1 auto;min-height:44px}
 }
+
+.survey-response strong,.survey-response small,.survey-response time{display:block;overflow-wrap:anywhere}
+.survey-response strong{color:#164d3c;font-size:15px}
+.survey-response small,.survey-response time{color:#50675d;font-size:12px;line-height:1.6;margin-top:4px}

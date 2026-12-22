@@ -2,14 +2,18 @@
  'use strict';
  const words={en:{entry:'Survey',eyebrow:'YOUR EXPERIENCE MATTERS',submit:'Send my answers',sending:'Sending…',optional:'optional',required:'required',hintTitle:'You can come back later',hint:'You can find this survey in “Survey” at the bottom of the website.',close:'Got it, close',back:'Continue answering',thanks:'Thank you for sharing.',received:'Your answers have been saved.',done:'Continue exploring',failed:'Your answers could not be saved. Please try again; your answers are still here.',closed:'This survey is no longer accepting answers.',privacy:'Answers are sent privately to the EverDwell team. Please leave out personal or sensitive information.',closeLabel:'Close survey',rating:'out of 5'},fr:{entry:'Questionnaire',eyebrow:'VOTRE EXPÉRIENCE COMPTE',submit:'Envoyer mes réponses',sending:'Envoi…',optional:'facultatif',required:'obligatoire',hintTitle:'Vous pouvez revenir plus tard',hint:'Retrouvez ce questionnaire dans « Questionnaire », en bas du site.',close:'Compris, fermer',back:'Continuer à répondre',thanks:'Merci de votre participation.',received:'Vos réponses ont été enregistrées.',done:'Continuer à explorer',failed:'Vos réponses n’ont pas pu être enregistrées. Réessayez ; elles sont conservées ici.',closed:'Ce questionnaire n’accepte plus de réponses.',privacy:'Vos réponses sont transmises en privé à l’équipe EverDwell. N’indiquez pas de renseignements personnels ou sensibles.',closeLabel:'Fermer le questionnaire',rating:'sur 5'}};
  Object.assign(words.en,{
-  duplicate:'This browser has already submitted a response. The original answers have not changed.',
+  previous:'You’ve already answered this survey.',returnInvite:'Back to invitation',signIn:'Sign in to take the survey',loading:'Checking your account…',retry:'Try again',unavailable:'Unable to load this survey. Please try again.',
+  privacy:'Administrators will see your verified email and answers. One response per account. Once submitted, answers cannot be changed.',
+  duplicate:'This account has already submitted a response. The original answers have not changed.',
   rate:'Too many submissions from this network. Your answers are still here. Please try again later.',
   tooLarge:'The response is too large. Please shorten your answers and try again.',
   blank:'Please enter a response.',
   failed:'We could not confirm your submission. Your answers are still here. Please try again.'
  });
  Object.assign(words.fr,{
-  duplicate:'Une réponse a déjà été envoyée depuis ce navigateur. Les réponses initiales restent inchangées.',
+  previous:'Vous avez déjà répondu à ce questionnaire.',returnInvite:'Retour à l’invitation',signIn:'Se connecter pour répondre',loading:'Vérification de votre compte…',retry:'Réessayer',unavailable:'Impossible de charger ce questionnaire. Réessayez.',
+  privacy:'Les administrateurs verront votre courriel vérifié et vos réponses. Un seul envoi par compte. Les réponses ne peuvent plus être modifiées après l’envoi.',
+  duplicate:'Une réponse a déjà été envoyée avec ce compte. Les réponses initiales restent inchangées.',
   rate:'Trop de réponses depuis ce réseau. Vos réponses sont toujours ici. Réessayez plus tard.',
   tooLarge:'La réponse est trop longue. Raccourcissez vos réponses et réessayez.',
   blank:'Veuillez saisir une réponse.',
@@ -17,15 +21,8 @@
  });
  const locale=()=>document.documentElement.lang.startsWith('fr')?'fr':'en',t=k=>words[locale()][k];
  const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
- let visitor;
- function visitorId(){
-  // Do not create an identifier on visits with no response.
-  if(!visitor){
-   visitor=get('ed-survey-visitor')||crypto.randomUUID();
-   put('ed-survey-visitor',visitor);
-  }
-  return visitor;
- }
+ const auth=window.EverDwellAuth;
+ let revision=0,invitation,returnView='invite';
  const dialog=document.createElement('dialog');dialog.id='ed-survey';dialog.setAttribute('aria-labelledby','ed-survey-title');
  dialog.innerHTML='<button class="survey-close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="survey-shell"><div class="survey-kicker">EVERDWELL</div><h2 id="ed-survey-title" tabindex="-1"></h2><p class="survey-description"></p><form id="survey-form"></form><section id="survey-notice" hidden></section><p class="survey-status" role="status"></p></div>';
  document.body.append(dialog);
@@ -37,10 +34,14 @@
  function render(){
   entry.textContent=t('entry');close.setAttribute('aria-label',t('closeLabel'));close.disabled=busy;
   if(!survey)return;
-  title.textContent=view==='hint'?t('hintTitle'):view==='thanks'?t('thanks'):survey.title;
-  description.textContent=view==='form'?survey.description:view==='hint'?t('hint'):t('received');form.hidden=view!=='form';notice.hidden=view==='form';notice.replaceChildren();
-  if(view==='hint')notice.append(button(t('close'),()=>{put('ed-survey-hint','1');dismiss()}),button(t('back'),()=>{view='form';render()},'survey-secondary'));
-  if(view==='thanks')notice.append(button(t('done'),dismiss));
+  title.textContent=view==='hint'?t('hintTitle'):view==='thanks'?t('thanks'):view==='previous'?t('previous'):survey.title;
+  description.textContent=({form:survey.description,hint:t('hint'),thanks:t('received'),previous:t('duplicate'),invite:t('privacy'),loading:t('loading'),retry:t('unavailable'),closed:t('closed')})[view];
+  form.hidden=view!=='form';notice.hidden=view==='form';notice.replaceChildren();
+  if(view==='invite')notice.append(button(t('signIn'),login));
+  if(view==='retry')notice.append(button(t('retry'),loadQuestions));
+  if(view==='closed')notice.append(button(t('done'),dismiss));
+  if(view==='hint')notice.append(button(t('close'),()=>{put('ed-survey-hint','1');dismiss()}),button(t(returnView==='invite'?'returnInvite':'back'),()=>{view=returnView;render()},'survey-secondary'));
+  if(view==='thanks'||view==='previous')notice.append(button(t('done'),dismiss));
   notice.className='survey-actions';status.textContent=errorKey?t(errorKey):'';
   const locked=busy||errorKey==='closed'||errorKey==='duplicate';
   form.querySelectorAll('input,textarea').forEach(input=>input.disabled=locked);
@@ -64,28 +65,63 @@
    field.addEventListener('change',()=>field.querySelectorAll('input').forEach(input=>input.setCustomValidity('')));
    form.append(field);
   }
-  const actions=element('div','survey-actions'),submit=element('button','survey-primary',t('submit'));submit.type='submit';actions.append(submit);form.append(actions,element('p','survey-footnote',t('privacy')));render();
+  const actions=element('div','survey-actions'),submit=element('button','survey-primary',t('submit'));submit.type='submit';actions.append(submit);form.prepend(element('p','survey-footnote',t('privacy')));form.append(actions);render();
  }
- function open(){if(dialog.open)return;previousFocus=document.activeElement;oldOverflow=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';view=get('ed-survey-done-'+survey.id)?'thanks':'form';render();dialog.showModal();title.focus();put('ed-survey-seen-'+survey.id,'1')}
+ function login(){
+  dismiss();
+  auth.open({context:'survey',returnFocus:entry,reauthenticate:auth.isSignedIn()});
+ }
+ async function loadQuestions(){
+  const seq=++revision;
+  view='loading';errorKey='';render();
+  try{
+   const token=await auth.getAccessToken();
+   if(seq!==revision)return;
+   if(!token){view='invite';render();return}
+   const res=await fetch('/api/surveys',{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(15000)});
+   const data=await res.json();
+   if(seq!==revision)return;
+   if(res.status===401)view='invite';
+   else if(!res.ok)view='retry';
+   else if(data.survey?.id!==invitation.id)view='closed';
+   else if(data.survey.answered)view='previous';
+   else{survey=data.survey;view='form';build()}
+  }catch{if(seq===revision)view='retry'}
+  if(seq===revision){render();if(dialog.open)title.focus()}
+ }
+ function open(){
+  if(dialog.open)return;
+  previousFocus=document.activeElement;oldOverflow=document.documentElement.style.overflow;
+  document.documentElement.style.overflow='hidden';
+  if(!survey.questions)view='invite';else if(view==='hint')view='form';
+  render();dialog.showModal();title.focus();put('ed-survey-seen-'+survey.id,'1');
+  if(auth?.isSignedIn()&&!survey.questions)loadQuestions();
+ }
  function dismiss(){dialog.close()}
- function requestClose(){if(busy)return;if(view==='form'&&!get('ed-survey-hint')){view='hint';render();title.focus()}else {if(view==='hint')put('ed-survey-hint','1');dismiss()}}
+ function requestClose(){if(busy)return;if(['form','invite'].includes(view)&&!get('ed-survey-hint')){returnView=view;view='hint';render();title.focus()}else {if(view==='hint')put('ed-survey-hint','1');dismiss()}}
  close.addEventListener('click',requestClose);dialog.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
- dialog.addEventListener('close',()=>{document.documentElement.style.overflow=oldOverflow;if(previousFocus?.isConnected)previousFocus.focus()});
+ dialog.addEventListener('close',()=>{document.documentElement.style.overflow=oldOverflow;if(previousFocus?.isConnected&&!document.querySelector('dialog[open]'))previousFocus.focus({preventScroll:true})});
  entry.addEventListener('click',open);
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||errorKey==='closed'||errorKey==='duplicate')return;
+  e.preventDefault();if(view!=='form'||busy||errorKey==='closed'||errorKey==='duplicate')return;
   for(const input of form.querySelectorAll('textarea[required]')){
    input.setCustomValidity(input.value.trim()?'':t('blank'));
    if(!input.reportValidity())return;
   }
   const values=new FormData(form),answers={};
   for(const q of survey.questions){const value=q.type==='multiple'?values.getAll(q.id):values.get(q.id);if(q.type==='multiple'&&q.required&&!value.length){const input=form.elements.namedItem(q.id);const target=input instanceof RadioNodeList?input[0]:input;target.setCustomValidity(locale()==='fr'?'Choisissez au moins une option.':'Choose at least one option.');target.reportValidity();target.addEventListener('change',()=>target.setCustomValidity(''),{once:true});return}answers[q.id]=q.type==='rating'&&value?Number(value):value;}
-  const body=JSON.stringify({surveyId:survey.id,visitorId:visitorId(),requestId,answers,locale:locale()});
+  const body=JSON.stringify({surveyId:survey.id,requestId,answers,locale:locale()});
   if(new TextEncoder().encode(body).length>192*1024){errorKey='tooLarge';render();return}
+  const seq=revision;
   busy=true;errorKey='';render();
   try{
-   const r=await fetch('/api/surveys',{method:'POST',headers:{'Content-Type':'application/json'},body,signal:AbortSignal.timeout(15000)});
+   const token=await auth.getAccessToken();
+   if(seq!==revision)return;
+   if(!token){busy=false;render();login();return}
+   const r=await fetch('/api/surveys',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body,signal:AbortSignal.timeout(15000)});
    const result=await r.json().catch(()=>({}));
+   if(seq!==revision)return;
+   if(r.status===401){login();return}
    if(!r.ok||result.ok!==true){
     if(result.error==='already_answered')errorKey='duplicate';
     else if(result.error==='survey_closed')errorKey='closed';
@@ -94,17 +130,30 @@
     else {errorKey='failed';if(result.error==='request_conflict')requestId=crypto.randomUUID()}
     return;
    }
-   put('ed-survey-done-'+survey.id,'1');view='thanks';
-  }catch{errorKey='failed'}
+   form.replaceChildren();survey=invitation;view='thanks';
+  }catch{if(seq===revision)errorKey='failed'}
   finally{
+   if(seq!==revision)return;
    busy=false;render();
    if(view==='thanks')title.focus();
    else status.scrollIntoView({block:'nearest'});
   }
  });
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- // One startup read only: publishing never interrupts an already-open page.
- async function start(){try{const r=await fetch('/api/surveys',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const data=await r.json();if(!data.survey)return;survey=data.survey;build();entry.hidden=false;if(!get('ed-survey-seen-'+survey.id)&&!get('ed-survey-done-'+survey.id)){
+ function syncAccount(event){
+  if(!invitation)return;
+  if(!auth?.isSignedIn()||event?.detail?.accountChanged){
+   revision++;busy=false;requestId=crypto.randomUUID();errorKey='';
+   form.replaceChildren();survey=invitation;view='invite';render();
+  }
+  if(auth?.isSignedIn()&&auth.takeSurveyReturn?.()){
+   if(dialog.open)loadQuestions();else open();
+  }else if(dialog.open&&view==='invite'&&auth?.isSignedIn())loadQuestions();
+ }
+ window.addEventListener('everdwell:auth-change',syncAccount);
+ // One public invitation check. Only a signed-in user receives questions.
+ async function start(){try{const r=await fetch('/api/surveys',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const data=await r.json();if(!data.survey)return;invitation=survey=data.survey;view='invite';render();entry.hidden=false;syncAccount();
+  if(!dialog.open&&!get('ed-survey-seen-'+survey.id)){
    const showWhenFree=()=>{if(document.querySelector('dialog[open]')||document.visibilityState!=='visible')return;observer.disconnect();document.removeEventListener('visibilitychange',showWhenFree);open()};
    const observer=new MutationObserver(showWhenFree);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});document.addEventListener('visibilitychange',showWhenFree);showWhenFree();
   }}catch{/* Survey availability must never block the main site. */}}

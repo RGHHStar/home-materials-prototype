@@ -61,3 +61,22 @@
 | `b38a7a4` | 登录、进度与草稿 |
 
 第二阶段本地 `pnpm check` 通过 89 项自动测试，核对 13 个系统、62 种选择和 4 份详细引用，完成构建和浏览器流程。上面的线上旧缓存、真实登录、真实邮件和产品选择仍未验收，不能由离线通过推断线上已修复。后续仅继续风险明确且能独立回退的本地工作。
+
+## 2F · 用户确认后的实名问卷
+
+本节取代 2A 中的匿名填写和浏览器去重规则。开始前在本地提交 `65e6ec0` 创建了 `phase-2-before-account-surveys` 标签。正式站和正式数据库均未变更。
+
+| 要解决的问题 | 改动和结果 |
+|---|---|
+| 谁能填写 | 访客只能看到邀请和实名说明。选择参加时弹出登录框，验证成功后返回问卷。未登录、匿名或未验证账号拿不到题目，也无法提交。 |
+| 如何识别提交人 | 服务端向 Supabase 验证登录凭据，保存提交时的已验证邮箱和账号 ID。管理员在每份回答里能看到邮箱、账号 ID、时间和回答。以后用户更换邮箱时原记录不随之变化。该信息能确认登录账号，不能证明现实身份。 |
+| 提交后能否再改 | 同一账号同一问卷只有一份。数据库拒绝修改和重复写入。完全相同的网络重试不重复入库。换浏览器仍受限制，另一个账号可独立参与。 |
+| 历史回答 | 保留原文和时间，未记录身份的显示为历史匿名回答。没有按浏览器或邮箱猜测旧记录的归属。 |
+| 草稿和说明 | 提交前用英法双语界面说明邮箱可见且无法修改。当前页面关闭再打开可继续填，退出或换账号清空。没有在浏览器存储中写入问卷答案或反馈正文。 |
+
+- 参考 [Microsoft Forms 的身份记录和每人一次设置](https://support.microsoft.com/en-us/forms/set-up-your-survey-so-names-aren-t-recorded-when-collecting-responses) 和 [Supabase 服务端用户验证](https://supabase.com/docs/reference/javascript/auth-getuser)。主站登录、问卷、反馈共用账号体系。反馈和问卷的后端共用 `functions/_account.mjs`，管理端仍须通过独立管理员验证。
+- 本地测试用 `work/preview-account.mjs` 模拟登录，代码不在静态发布目录。4194 端口单独使用 `.wrangler/phase2-preview.sqlite`。已在空的本地库创建一份评分和建议示例，未代替用户提交。浏览器测试在单独的内存数据库完成。
+- 复查证据位于 `exports/browser/phase2/` 中的 `survey-invitation.png`、`survey-login.png`、`local-signed-390.png`、`local-signed-1440.png`、`survey-already-answered.png`、`survey-respondent.png` 和 `survey-respondent-mobile.png`。全站测试日志见 `exports/phase2/account-surveys-final.log`。
+- 上线时先备份 D1 并暂停收集，单次执行 `migrations/0005_survey_accounts.sql`，再配套部署主站、后台与服务端。复核历史记录和管理员权限后再开放收集。旧程序不能再匿名写入，不能只回退程序就恢复旧逻辑。详见 `work/SURVEYS.md`。真实邮箱和 Google 授权仍待正式环境验收。
+- 其他选择保持保守处理。投递结果未知的邮件不重发，不存跨页面的私人反馈草稿。旧缓存仍须上线前复核。
+- 最终验证通过 92 项自动化测试（含 14 项问卷测试）、材料清单检查、191 个静态文件构建和全套浏览器流程。模拟邮箱登录后提交，再从新浏览器通过模拟 Google 登录同一账号，无法重复作答。另在实际本机预览页面复查了 390 和 1440 像素宽度的展示、关闭重开和退出清空。

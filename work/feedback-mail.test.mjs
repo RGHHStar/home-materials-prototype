@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
-const source=readFileSync(new URL('../functions/api/feedback.js',import.meta.url),'utf8').replace("'../_mail/mail-core.mjs'",JSON.stringify(new URL('../functions/_mail/mail-core.mjs',import.meta.url).href)).replace("import {gmailSender} from '../_mail/gmail.mjs';","const gmailSender=()=>async job=>globalThis.testMailSender(job);");
+const source=readFileSync(new URL('../functions/api/feedback.js',import.meta.url),'utf8').replace("'../_account.mjs'",JSON.stringify(new URL('../functions/_account.mjs',import.meta.url).href)).replace("'../_mail/mail-core.mjs'",JSON.stringify(new URL('../functions/_mail/mail-core.mjs',import.meta.url).href)).replace("import {gmailSender} from '../_mail/gmail.mjs';","const gmailSender=()=>async job=>globalThis.testMailSender(job);");
 const {onRequest}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 test('public feedback saves, acknowledgement sends once, duplicate submission is idempotent',async()=>{
  const original=globalThis.fetch,sql=new DatabaseSync(':memory:');let count=0;

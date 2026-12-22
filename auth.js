@@ -16,6 +16,8 @@
   };
   Object.assign(words.en, {draftNote:'Use an email code with the same account to keep your draft. Continuing with Google leaves this page and discards your unsent feedback.',feedbackTitle:'Sign in to share your feedback',feedbackIntro:'Please sign in before writing and submitting your feedback. You’ll return to your feedback when you’re signed in.'});
   Object.assign(words.fr, {draftNote:'Utilisez un code par courriel avec le même compte pour garder votre brouillon. Continuer avec Google quitte cette page et efface vos commentaires non envoyés.',feedbackTitle:'Connectez-vous pour donner votre avis',feedbackIntro:'Veuillez vous connecter avant de rédiger et d’envoyer vos commentaires. Vous retrouverez le formulaire après la connexion.'});
+  Object.assign(words.en,{surveyTitle:'Sign in to take the survey',surveyIntro:'Use your email or Google account. Administrators will see your verified email with your answers. You can submit once and cannot edit your response.'});
+  Object.assign(words.fr,{surveyTitle:'Connectez-vous pour répondre',surveyIntro:'Utilisez votre courriel ou Google. Les administrateurs verront votre courriel vérifié avec vos réponses. Un seul envoi par compte, sans modification possible.'});
   let clientPromise, user = null, busy = '', authRevision = 0;
   let authContext = '', returnFocus = null;
   let notice = null;
@@ -53,6 +55,9 @@
   }
   window.addEventListener('pageshow',event=>{if(event.persisted)clearJourney();});
   let journey=consumeJourney();
+  const surveyReturn=journey?.context==='survey';
+  let resumeSurvey=false;
+  function takeSurveyReturn(){const pending=resumeSurvey;resumeSurvey=false;return pending;}
   const feedbackReturn=journey?.context==='feedback' && journey.hash==='#feedback';
   function connectJourney(capture){
     captureProgress=capture;
@@ -83,8 +88,8 @@
     document.querySelectorAll('[data-auth-copy]').forEach(node=>node.textContent=t(node.dataset.authCopy));
     $('auth-open').querySelector('span').textContent=t(user?'account':'signIn');
     const showAccount=user && !reauthenticating;
-    $('auth-title').textContent=t(showAccount?'welcomeBack':authContext==='feedback'?'feedbackTitle':'welcome');
-    $('auth-intro').textContent=t(showAccount?'signedInIntro':authContext==='feedback'?'feedbackIntro':'intro');
+    $('auth-title').textContent=t(showAccount?'welcomeBack':authContext==='survey'?'surveyTitle':authContext==='feedback'?'feedbackTitle':'welcome');
+    $('auth-intro').textContent=t(showAccount?'signedInIntro':authContext==='survey'?'surveyIntro':authContext==='feedback'?'feedbackIntro':'intro');
     $('auth-close').setAttribute('aria-label',t('close'));
     $('auth-login-panel').hidden=!!showAccount;
     $('auth-account-panel').hidden=!showAccount;
@@ -106,7 +111,7 @@
   }
   function open(options = {}) {
     reauthenticating=!!options.reauthenticate;
-    authContext=options.context==='feedback'?'feedback':'';
+    authContext=['survey','feedback'].includes(options.context)?options.context:'';
     returnFocus=options.returnFocus instanceof HTMLElement ? options.returnFocus : $('auth-open');
     render(); if(!dialog.open)dialog.showModal(); if(!user || reauthenticating)$('auth-email').focus();
   }
@@ -122,7 +127,7 @@
     if(!owner || user?.id!==owner || data.session?.user?.id!==owner)return null;
     return data.session.access_token || null;
   }
-  window.EverDwellAuth=Object.freeze({isSignedIn:()=>!!user,open,getAccessToken,connectJourney});
+  window.EverDwellAuth=Object.freeze({isSignedIn:()=>!!user,open,getAccessToken,connectJourney,takeSurveyReturn});
   function isConfigured() {
     return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/.test(config.supabaseUrl || '') && typeof config.publishableKey==='string' && config.publishableKey.startsWith('sb_publishable_');
   }
@@ -159,6 +164,10 @@
     user=!error ? data.user : null;
     if(user){clearOtp();reauthenticating=false;notice=null;}
     render();
+    if(user && authContext==='survey'){
+      authContext='';resumeSurvey=true;
+      if(dialog.open)dialog.close();
+    }
     notifyAuth(!!previous && previous.id!==user?.id);
     if(user && authContext==='feedback'){
       const target=returnFocus || $('feedback-message');
@@ -233,7 +242,7 @@
       const progress=captureProgress?.();
       write(journeyKey,JSON.stringify({
         expires:Date.now()+journeyLifetime,hash:progress?.page,
-        context:authContext==='feedback'?'feedback':'',progress
+        context:authContext,progress
       }));
       const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'},scopes:'openid email profile'}});
       if(error)throw error;
@@ -248,6 +257,7 @@
   setInterval(()=>{if(dialog.open && !user)render();},1000);
   render();
   async function initialize(){
+    if(surveyReturn)authContext='survey';
     if(feedbackReturn){authContext='feedback';returnFocus=$('feedback-message');}
     if(!hasCallback && !isConfigured())return;
     try{
@@ -257,14 +267,14 @@
         const {error}=await client.auth.exchangeCodeForSession(callbackCode);if(error)throw error;
         await refreshUser(client);
         if(!user)throw {uiKey:'redirectFailed'};
-        if(!feedbackReturn)open();
+        if(!feedbackReturn&&!surveyReturn)open();
       }else{
         const {data}=await client.auth.getSession();
         if(data.session)await refreshUser(client);
       }
     }catch(error){
       report(error,hasCallback?'redirectFailed':'network');
-      if(hasCallback)open(feedbackReturn?{context:'feedback',returnFocus:$('feedback-message')}:{});
+      if(hasCallback)open(surveyReturn?{context:'survey'}:feedbackReturn?{context:'feedback',returnFocus:$('feedback-message')}:{});
     }
   }
   // Restore the page before opening or focusing a sign-in dialog.
