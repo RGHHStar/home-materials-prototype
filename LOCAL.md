@@ -3,9 +3,9 @@
 使用 Node 24 和 pnpm 11.25.0，在仓库根目录运行。
 
 - 首次安装用 `pnpm install --frozen-lockfile`。浏览器测试使用 Playwright Chromium，未安装时尝试本机 Chrome。也可用 `pnpm exec playwright install chromium` 或设置 CHROME_PATH。
-- `pnpm check` 跑单元测试、材料目录校验、静态构建、浏览器流程。需要空闲端口 4397，可设 TEST_PORT。浏览器报告和截图位于 exports/browser/。浏览器流程使用内存数据库，关闭后清空。
-- `pnpm preview` 或双击 preview-surveys.cmd 重建并启动 http://127.0.0.1:4194/ 和 /admin/?demo=1#surveys。Windows 也可直接用 node scripts/build.mjs 再运行 node work/survey-preview.mjs。
-- 本地后台演示数据仅供显示，用户概览和清单使用独立示例。问卷保存在 .wrangler/phase2-preview.sqlite。仅本地问卷可以读写，前台使用模拟账号 demo@example.invalid，点击发送验证码后输入 123456。不会发信，没有接通正式登录、云端 AI 或正式后台。其他旧预览端口可能仍有旧页面。
+- `pnpm check` 跑单元测试、材料目录校验、静态构建、浏览器流程。默认使用 4397–4405 中的多个本机端口，可设 TEST_PORT 改变起点。浏览器报告和截图位于 exports/browser/。浏览器流程使用内存数据库，关闭后清空。
+- `pnpm preview` 或双击 preview-surveys.cmd 重建并启动 http://127.0.0.1:4195/ 和 /admin/?demo=1#surveys。Windows 也可直接用 node scripts/build.mjs 再运行 node work/survey-preview.mjs。
+- 本地后台演示数据仅供显示，用户概览和清单使用独立示例。问卷保存在 .wrangler/phase3-preview.sqlite。仅本地问卷可以读写，前台使用模拟账号 demo@example.invalid，点击发送验证码后输入 123456。不会发信，没有接通正式登录、云端 AI 或正式后台。其他旧预览端口可能仍有旧页面。
 - work/test-* 中独立历史脚本有各自的场景，未全部纳入 check。旧文章原文比对需要设置 ARTICLE_DIR 指向原始 Markdown 文件目录，WebKit 需另装。不要把真实用户文件放入测试目录。
 
 ## 构建与上线边界

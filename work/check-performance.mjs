@@ -34,6 +34,24 @@ await withPreview(async({base,open})=>{
  assert.equal(requests.filter(x=>x.endsWith('carbon-article.js')).length,1);
  await p.close();
 
+ for(const [width,scale] of [[320,2],[390,3],[820,2]]){
+  const screen=await open(width,scale);
+  await screen.goto(base+'/#home',{waitUntil:'networkidle'});
+  const pictures=await screen.evaluate(async()=>{
+   const visible=[...document.querySelectorAll('.home-view img')].filter(i=>i.clientWidth>0);
+   for(const image of visible){
+    image.scrollIntoView({block:'center',behavior:'instant'});
+    await image.decode();
+   }
+   return visible.map(image=>new URL(image.currentSrc).pathname);
+  });
+  assert(pictures.length&&pictures.every(name=>name.endsWith('.webp')),pictures.join(' '));
+  assert(await screen.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow '+width);
+  if(width===390)assert(pictures.some(name=>name.includes('passive-house-1280.webp')));
+  console.log('Responsive images',width,scale,pictures.map(name=>name.split('/').pop()).join(', '));
+  await screen.close();
+ }
+
  // Cold deep links must not depend on first visiting another article.
  for(const [i,route] of routes.entries()){
   const page=await open(i%2?390:1440);

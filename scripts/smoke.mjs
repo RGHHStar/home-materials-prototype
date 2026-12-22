@@ -28,7 +28,7 @@ try{
  }
  const login=await open(current);
  await login.route('**/api/admin-config',r=>r.fulfill({json:{}}));
- await login.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:
+ await login.route('**/auth-client.js',r=>r.fulfill({contentType:'text/javascript',body:
    'export function createClient(){return {auth:{onAuthStateChange(){},async getSession(){return {data:{session:null}}},async signInWithOtp(args){window.sent=args;return {error:null}}}}}'}));
  await login.goto(current+'/admin/');
  await login.fill('#login-email','sample@example.com');
@@ -83,7 +83,7 @@ try{
  await user.locator('#survey-notice button').first().click();
  await user.waitForSelector('#ed-survey',{state:'hidden'});
  const second=await open(current);
- await second.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({path:'work/preview-account.mjs',contentType:'text/javascript'}));
+ await second.route('**/auth-client.js',r=>r.fulfill({path:'work/preview-account.mjs',contentType:'text/javascript'}));
  await second.goto(current+'/#home');
  await second.click('#survey-notice button');
  await second.click('#auth-send');

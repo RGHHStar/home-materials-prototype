@@ -40,7 +40,7 @@ const root=require('./browser.cjs').output;
 
   // Local UI integration doubles only: these do not send email or prove live authentication.
   await page.route('**/auth-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.EVERDWELL_AUTH_CONFIG={supabaseUrl:'https://test-project.supabase.co',publishableKey:'sb_publishable_ui_test_only',emailOtpEnabled:true,googleEnabled:true};"}));
-  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm',r=>r.fulfill({contentType:'text/javascript',body:`
+  await page.route('**/auth-client.js',r=>r.fulfill({contentType:'text/javascript',body:`
     export function createClient(){let session=null;window.__authCalls=[];const listeners=[];return {auth:{
       onAuthStateChange(fn){listeners.push(fn)},
       async getSession(){return {data:{session}}},

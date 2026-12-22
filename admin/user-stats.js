@@ -37,7 +37,7 @@
   document.querySelectorAll('[data-user-days]').forEach(b=>{b.textContent=b.dataset.userDays+' '+t('days');b.setAttribute('aria-pressed',String(Number(b.dataset.userDays)===days))});
   ['total','today','week'].forEach((k,i)=>$('users-'+k).textContent=data?data[['total','today','last7'][i]].toLocaleString(lang()==='zh'?'zh-CN':'en-CA'):'—');
   $('users-source').classList.toggle('is-error',failed);
-  $('users-source').textContent=busy?t('loading'):failed?t('error'):data?`${t(data.source==='snapshot'?'snapshot':'live')} · ${t('asOf')} ${new Intl.DateTimeFormat(lang()==='zh'?'zh-CN':'en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.fetched_at))} (${t('zone')})`:'';
+  $('users-source').textContent=busy?t('loading'):failed?t('error'):data?`${demo?(lang()==='zh'?'本地示例数据，未连接正式账号':'Local example data, offline'):t(data.source==='snapshot'?'snapshot':'live')} · ${t('asOf')} ${new Intl.DateTimeFormat(lang()==='zh'?'zh-CN':'en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.fetched_at))} (${t('zone')})`:'';
   $('users-chart').replaceChildren();$('users-daily').replaceChildren();$('users-range-label').textContent='';$('users-chart-note').textContent='';
   if(!data||panel.hidden)return;
   const values=data.daily.slice(-days),sum=values.reduce((a,d)=>a+d.count,0),max=Math.max(4,...values.map(d=>d.count));

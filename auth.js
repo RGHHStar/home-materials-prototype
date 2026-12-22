@@ -110,6 +110,7 @@
     renderNotice();
   }
   function open(options = {}) {
+    if(isConfigured()&&!clientPromise)getClient().catch(error=>report(error,'network'));
     reauthenticating=!!options.reauthenticate;
     authContext=['survey','feedback'].includes(options.context)?options.context:'';
     returnFocus=options.returnFocus instanceof HTMLElement ? options.returnFocus : $('auth-open');
@@ -135,7 +136,7 @@
     if(!['https:','http:'].includes(location.protocol)) throw {uiKey:'https'};
     if(!isConfigured()) throw {uiKey:'unavailable'};
     if(!clientPromise) clientPromise=(async()=>{
-      const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm');
+      const {createClient}=await import('./auth-client.js');
       const client=createClient(config.supabaseUrl,config.publishableKey,{auth:{flowType:'pkce',detectSessionInUrl:false,persistSession:true,autoRefreshToken:true}});
       client.auth.onAuthStateChange((event,session)=>{
         if(event==='SIGNED_OUT'){authRevision++;user=null;clearJourney();clearOtp();render();notifyAuth();}
@@ -279,5 +280,17 @@
   }
   // Restore the page before opening or focusing a sign-in dialog.
   if(hasCallback && document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialize,{once:true});
-  else initialize();
+  else if(hasCallback)initialize();
+  else if(isConfigured()){
+    // Keep the SDK's current storage key. Only the SDK reads the session value.
+    const sessionKey='sb-'+new URL(config.supabaseUrl).hostname.split('.')[0]+'-auth-token';
+    const restoreIfPresent=()=>{
+      if(clientPromise)return;
+      try{if(!(sessionKey in localStorage))return}catch{return}
+      initialize();
+    };
+    window.addEventListener('storage',event=>{if(event.key===sessionKey)restoreIfPresent()});
+    window.addEventListener('pageshow',event=>{if(event.persisted)restoreIfPresent()});
+    restoreIfPresent();
+  }
 })();

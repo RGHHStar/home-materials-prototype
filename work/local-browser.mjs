@@ -17,8 +17,8 @@ export async function withPreview(test,offset=0){
  try{
   await Promise.race([once(server,'message'),once(server,'exit').then(()=>{throw Error('Preview failed')})]);
   browser=await tools.chromium.launch(tools.launchOptions);
-  async function open(width=1440){
-   const page=await browser.newPage({viewport:{width,height:width<600?844:950}});
+  async function open(width=1440,deviceScaleFactor=1){
+   const page=await browser.newPage({deviceScaleFactor,viewport:{width,height:width<600?844:950}});
    page.setDefaultTimeout(6500);
    page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
    page.on('dialog',d=>d.accept());

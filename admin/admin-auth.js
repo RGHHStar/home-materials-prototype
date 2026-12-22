@@ -13,7 +13,7 @@
   if(!['http:','https:'].includes(location.protocol))throw {uiKey:'unavailable'};
   if(!clientPromise)clientPromise=(async()=>{
    const r=await fetch(adminBase==='/'?'/api/config':'/api/admin-config',{cache:'no-store'});if(!r.ok)throw new Error('config');config=await r.json();
-   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/+esm');
+   const {createClient}=await import('../auth-client.js');
    const c=createClient(config.supabaseUrl,config.publishableKey,{auth:{storageKey:'everdwell-admin-auth',flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
    c.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){revision++;lock();$('login-signout').hidden=true}else if(session){clearTimeout(verifyTimer);verifyTimer=setTimeout(()=>check(),0)}});return c;
   })().catch(e=>{clientPromise=null;throw e});return clientPromise;

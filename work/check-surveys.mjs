@@ -64,7 +64,7 @@ await withPreview(async({base,open})=>{
  await mobile.setViewportSize({width:320,height:700});
  await capture(mobile,'survey-admin-small');
  const user=await open(390);
- await user.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({path:'work/preview-account.mjs',contentType:'text/javascript'}));
+ await user.route('**/auth-client.js',r=>r.fulfill({path:'work/preview-account.mjs',contentType:'text/javascript'}));
  await user.goto(base);
  await user.locator('#ed-survey[open]').waitFor();
  assert.equal(await user.locator('#survey-form input').count(),0);
@@ -102,7 +102,7 @@ await withPreview(async({base,open})=>{
  await capture(user,'survey-duplicate-fr');
  // A different browser signs in with the same account via a simulated Google callback.
  const again=await open();
- await again.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:`
+ await again.route('**/auth-client.js',r=>r.fulfill({contentType:'text/javascript',body:`
  export function createClient(){
   let session;
   return {auth:{

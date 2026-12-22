@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,existsSync} f
 import {dirname,join,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
+import {spawnSync} from 'node:child_process';
 import {ADMIN_USERS} from '../functions/_admin/core.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -19,20 +20,34 @@ function checkTree(dir,prefix=''){
   }
 }
 checkTree(output);
+// Repackage only the pinned browser distribution, never source maps or server SDKs.
+// Scope the UMD exports to this module so the library does not create a page global.
+const authFile='auth-client.js';
+function authBundle(){
+  const library=join(root,'node_modules/@supabase/supabase-js');
+  const spec=JSON.parse(readFileSync(join(root,'package.json'))).devDependencies['@supabase/supabase-js'];
+  if(JSON.parse(readFileSync(join(library,'package.json'))).version!==spec)throw Error('Install dependencies from the lockfile');
+  const license=readFileSync(join(library,'LICENSE'),'utf8');
+  const code=readFileSync(join(library,'dist/umd/supabase.js'),'utf8');
+  return Buffer.from(`/* @supabase/supabase-js ${spec}\n${license}\n*/\nconst module={exports:{}};const exports=module.exports;\n${code}\nexport const createClient=module.exports.createClient;\n`);
+}
 const verified=new Map();
 for(const name of files){
   if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);
-    if(lstatSync(src).isSymbolicLink()) throw Error('Linked input '+name);
+    if(name!==authFile&&lstatSync(src).isSymbolicLink()) throw Error('Linked input '+name);
   }
-  const bytes=readFileSync(src);
+  const bytes=name===authFile?authBundle():readFileSync(src);
   if(!bytes.length) throw Error('Empty '+name);
   if(!/\.(jpg|png|webp)$/.test(name)){
     const text=bytes.toString();
     if(secret.test(text)||privateFields.some(x=>text.toLowerCase().includes(x))) throw Error('Private value in '+name);
-    if(name.endsWith('.js')) new Script(text,{filename:name});
+    if(name===authFile){
+      const result=spawnSync(process.execPath,['--check','--input-type=module'],{input:text});
+      if(result.status!==0)throw Error('Invalid browser authentication bundle');
+    }else if(name.endsWith('.js')) new Script(text,{filename:name});
     if(name.endsWith('.json')) JSON.parse(text);
     if(name.endsWith('.html')){
       for(const [,set] of text.matchAll(/\bsrcset="([^"]+)"/g)){
@@ -52,7 +67,7 @@ for(const name of files){
   }
   verified.set(name,bytes);
 }
-for(const name of ['index.html','admin/index.html','_headers','_routes.json']) if(!verified.has(name)) throw Error(name);
+for(const name of ['index.html','admin/index.html',authFile,'_headers','_routes.json']) if(!verified.has(name)) throw Error(name);
 for(const [name,bytes] of verified){
   const dest=join(output,name);
   mkdirSync(dirname(dest),{recursive:true});

@@ -38,7 +38,7 @@ await withPreview(async({base,open})=>{
  try{
   const page=await open();
   await page.route('**/api/admin-config',route=>route.fulfill({json:{}}));
-  await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'text/javascript',
+  await page.route('**/auth-client.js',route=>route.fulfill({contentType:'text/javascript',
     body:"export function createClient(){return {auth:{onAuthStateChange(){},async getSession(){return {data:{session:{access_token:'test'}}}}}}}"}));
   await page.route('**/api/admin/**',async route=>{
    const r=route.request();

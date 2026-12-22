@@ -26,7 +26,7 @@ const provider=`export function createClient(){
 await withPreview(async({open,base})=>{
  async function setup(width){
   const p=await open(width);
-  await p.route('https://cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'text/javascript',body:provider}));
+  await p.route('**/auth-client.js',r=>r.fulfill({contentType:'text/javascript',body:provider}));
   return p;
  }
  async function start(p){
@@ -96,7 +96,7 @@ await withPreview(async({open,base})=>{
  await capture(mobile,'auth-cancel-mobile');
  await mobile.click('#auth-close');
  await start(mobile);
- await mobile.route('https://cdn.jsdelivr.net/**',r=>r.abort());
+ await mobile.route('**/auth-client.js',r=>r.abort());
  await mobile.goto(base+'/?code=private');
  await mobile.waitForSelector('#auth-status[data-kind=error]');
  assert.equal(mobile.url(),base+'/#sustainable-materials');
