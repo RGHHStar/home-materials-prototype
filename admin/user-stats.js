@@ -39,7 +39,7 @@
   $('users-source').classList.toggle('is-error',failed);
   $('users-source').textContent=busy?t('loading'):failed?t('error'):data?`${t(data.source==='snapshot'?'snapshot':'live')} · ${t('asOf')} ${new Intl.DateTimeFormat(lang()==='zh'?'zh-CN':'en-CA',{timeZone:'America/Toronto',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.fetched_at))} (${t('zone')})`:'';
   $('users-chart').replaceChildren();$('users-daily').replaceChildren();$('users-range-label').textContent='';$('users-chart-note').textContent='';
-  if(!data)return;
+  if(!data||panel.hidden)return;
   const values=data.daily.slice(-days),sum=values.reduce((a,d)=>a+d.count,0),max=Math.max(4,...values.map(d=>d.count));
   $('users-range-label').textContent=values[0].date+' — '+values.at(-1).date+' · '+t('zone');
   $('users-chart-note').textContent=sum?`${t('summary')}: ${sum} ${t('people')}`:t('empty');
@@ -56,10 +56,17 @@
  $('users-refresh').addEventListener('click',load);
  document.querySelectorAll('[data-user-days]').forEach(b=>b.addEventListener('click',()=>{days=Number(b.dataset.userDays);draw()}));
  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- window.addEventListener('hashchange',()=>{route();draw()});
- let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,100)});
- window.addEventListener('admin-session-change',e=>{revision++;data=null;busy=false;failed=false;draw();if(e.detail&&!demo)load()});
- draw();route();if(demo||window.AdminSession?.current())load();
+ function showOverview(){
+  draw();
+  if(!panel.hidden&&!data&&!busy&&(demo||window.AdminSession?.current()))load();
+ }
+ window.addEventListener('hashchange',showOverview);
+ let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);if(!panel.hidden)resizeTimer=setTimeout(draw,100)});
+ window.addEventListener('admin-session-change',()=>{
+  revision++;data=null;busy=false;failed=false;
+  showOverview();
+ });
+ showOverview();
 })();
 
 // Protected live directory; fictional examples are restricted to local demo mode.
@@ -75,10 +82,22 @@
  let remote=null,loading=false,failed=false,revision=0,timer;
  const refresh=document.createElement('button');refresh.type='button';refresh.className='secondary';refresh.id='directory-refresh';section.querySelector('.directory-heading').append(refresh);
  const liveWords={zh:{note:'来自账号系统，排除管理员。未验证账号不计入概览总数。日期按多伦多时间显示；最近登录不代表当前在线。',badge:'真实账号数据',loading:'正在读取用户清单…',error:'无法读取真实用户清单，请重试。',empty:'没有符合条件的用户。',count:n=>'共 '+n+' 位用户',refresh:'刷新列表',waiting:'等待管理员登录'},en:{note:'From the account service, excluding administrators. Unverified accounts are not counted in the overview. Toronto time; last sign-in does not mean currently online.',badge:'Live account data',loading:'Loading user directory…',error:'Unable to load real users. Please retry.',empty:'No matching users.',count:n=>n+' users',refresh:'Refresh list',waiting:'Waiting for administrator sign-in'}};
- async function load(){if(demo){render();return}const version=++revision;loading=true;failed=false;remote=null;render();try{const query=new URLSearchParams({page:String(page),q:$('search').value.trim(),status:$('status').value,sort:$('sort').value});const result=await window.AdminSession.api('users/list?'+query);if(!Array.isArray(result.items)||!Number.isSafeInteger(result.total)||!Number.isSafeInteger(result.pages)||!Number.isSafeInteger(result.page))throw Error();if(version!==revision)return;remote=result;page=result.page;}catch{if(version!==revision)return;failed=true;}finally{if(version===revision){loading=false;render()}}}
- function changed(){page=1;if(demo)render();else load();}
- refresh.addEventListener('click',()=>load());
- window.addEventListener('admin-session-change',e=>{revision++;remote=null;loading=false;failed=false;page=1;render();if(e.detail&&!demo)load()});
+ async function load(){if(demo){render();return}if(section.hidden||!window.AdminSession?.current())return;const version=++revision;loading=true;failed=false;remote=null;render();try{const query=new URLSearchParams({page:String(page),q:$('search').value.trim(),status:$('status').value,sort:$('sort').value});const result=await window.AdminSession.api('users/list?'+query);if(!Array.isArray(result.items)||!Number.isSafeInteger(result.total)||!Number.isSafeInteger(result.pages)||!Number.isSafeInteger(result.page))throw Error();if(version!==revision)return;remote=result;page=result.page;}catch{if(version!==revision)return;failed=true;}finally{if(version===revision){loading=false;render()}}}
+ function changed(){clearTimeout(timer);timer=null;page=1;if(demo)render();else load();}
+ refresh.addEventListener('click',()=>{clearTimeout(timer);timer=null;load()});
+ function showDirectory(){
+  if(section.hidden){
+   if(timer){clearTimeout(timer);timer=null;loading=false;}
+   return;
+  }
+  if(!demo&&!remote&&!loading&&window.AdminSession?.current())load();
+ }
+ window.addEventListener('hashchange',showDirectory);
+ window.addEventListener('admin-session-change',()=>{
+  clearTimeout(timer);timer=null;revision++;remote=null;loading=false;failed=false;page=1;
+  $('search').value='';$('status').value='all';$('sort').value='new';
+  render();showDirectory();
+ });
  function render(){
   const language=document.documentElement.lang.startsWith('zh')?'zh':'en',t=copy[language],live=liveWords[language];
   for(const [id,key] of Object.entries({'title':'title','badge':'badge','search-label':'search','status-label':'status','sort-label':'sort','user-head':'user','date-head':'date','status-head':'status','login-head':'login','prev':'prev','next':'next'}))$(id).textContent=t[key];
@@ -96,5 +115,5 @@
   $('empty').hidden=selected.length>0;$('empty').textContent=demo?t.empty:loading?live.loading:failed?live.error:remote?live.empty:live.waiting;$('count').textContent=demo?t.count(selected.length):remote?live.count(remote.total):'—';$('page').textContent=t.page(page,pages);$('prev').disabled=loading||page<=1;$('next').disabled=loading||page>=pages;
  }
  $('search').maxLength=200;$('search').addEventListener('input',()=>{clearTimeout(timer);if(demo)changed();else{revision++;remote=null;loading=true;render();timer=setTimeout(changed,300)}});for(const id of ['status','sort'])$(id).addEventListener('change',()=>{clearTimeout(timer);changed()});$('prev').addEventListener('click',()=>{page--;demo?render():load()});$('next').addEventListener('click',()=>{page++;demo?render():load()});
- new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();if(!demo&&window.AdminSession?.current())load();
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});render();showDirectory();
 })();

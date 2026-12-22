@@ -1,6 +1,7 @@
 // Server only. Expose aggregates or the explicit directory projection; never raw records or credentials.
 export const TIME_ZONE='America/Toronto';
-const dateKey=value=>new Intl.DateTimeFormat('en-CA',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
+const localDay=new Intl.DateTimeFormat('en-CA',{timeZone:TIME_ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
+const dateKey=value=>localDay.format(value);
 export function summarizeUsers(users,excludedIds=[],now=new Date()){
  const end=dateKey(now),anchor=new Date(end+'T12:00:00Z');
  const daily=Array.from({length:30},(_,i)=>({date:new Date(+anchor-(29-i)*86400000).toISOString().slice(0,10),count:0}));
