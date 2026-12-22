@@ -371,7 +371,70 @@ const qsa = (selector, root = document) => [...root.querySelectorAll(selector)];
 const t = key => copy[state.lang][key];
 const m = material => material[state.lang];
 
-function applyLanguage(lang) {
+const articleRoutes = {
+  "carbon-article": ["carbon-article.js", () => renderCarbonArticle(state.lang)],
+  "sustainable-housing": ["learning-article.js", () => renderSustainableHousingArticle(state.lang)],
+  "indoor-air": ["indoor-air-article.js", () => renderIndoorAirArticle(state.lang)],
+  "sustainable-materials": ["sustainable-materials-article.js", () => renderSustainableMaterialsArticle(state.lang)]
+};
+const scripts = new Map();
+function loadScript(src) {
+  if (!scripts.has(src)) {
+    const script = document.createElement("script");
+    script.src = src;
+    scripts.set(src, new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = () => { scripts.delete(src); script.remove(); reject(new Error(src)); };
+    }));
+    document.head.append(script);
+  }
+  return scripts.get(src);
+}
+
+async function renderArticle(route) {
+  const target = qs("#" + route + "-content");
+  if (target.dataset.rendered === state.lang) return;
+  delete target.dataset.rendered;
+  const [source, draw] = articleRoutes[route];
+  const french = state.lang === "fr";
+  target.setAttribute("aria-busy","true");
+  target.textContent = french ? "Chargement…" : "Loading…";
+  try {
+    await Promise.all([loadScript("article-common.js"),loadScript(source)]);
+    if (route !== state.route || target.dataset.rendered === state.lang) return;
+    draw();
+    target.dataset.rendered = state.lang;
+  } catch {
+    if (route !== state.route) return;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "back-link";
+    retry.textContent = french ? "Réessayer" : "Try again";
+    retry.onclick = () => renderArticle(route);
+    target.replaceChildren(french ? "Article indisponible. " : "Could not load this article. ", retry);
+  } finally {
+    target.removeAttribute("aria-busy");
+  }
+}
+
+const renderedLanguage = new Map();
+function renderPage(route) {
+  if (Object.hasOwn(articleRoutes,route)) return renderArticle(route);
+  if (route === "build") return renderPlan();
+  if (renderedLanguage.get(route) === state.lang) return;
+  if (route === "home") renderHomeManifesto(state.lang);
+  if (route === "house") renderBuilder();
+  if (route === "assessment") renderAssessment();
+  if (route === "identify") {
+    renderLocations(); renderCompareTray();
+    const query = qs("#material-query").value.trim();
+    if (!qs("#identify-results").hidden && query) renderResults(matchMaterials(query));
+  }
+  renderedLanguage.set(route,state.lang);
+}
+
+function applyLanguage(lang, initial = false) {
+  if (!initial && lang === state.lang) return;
   state.lang = lang === "fr" ? "fr" : "en";
   writePreference("everdwell-language", state.lang);
   document.documentElement.lang = state.lang === "fr" ? "fr-CA" : "en-CA";
@@ -381,13 +444,7 @@ function applyLanguage(lang) {
   qsa("[data-i18n-alt]").forEach(element => element.alt = t(element.dataset.i18nAlt));
   qsa("[data-i18n-aria-label]").forEach(element => element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel)));
   qsa("[data-lang]").forEach(button => button.classList.toggle("active", button.dataset.lang === state.lang));
-  renderLocations(); renderPlan(); renderCompareTray(); renderAssessment(); renderBuilder(); renderCredits();
-  renderSustainableHousingArticle(state.lang);
-  renderCarbonArticle(state.lang);
-  renderIndoorAirArticle(state.lang);
-  renderSustainableMaterialsArticle(state.lang);
-  renderHomeManifesto(state.lang);
-  if (!qs("#identify-results").hidden && qs("#material-query").value.trim()) renderResults(matchMaterials(qs("#material-query").value));
+  if (!initial) renderPage(state.route);
 }
 
 function routeHash(route) {
@@ -395,7 +452,7 @@ function routeHash(route) {
 }
 
 function routeTo(route, historyMode = "push", options = {}) {
-  if (route === "build" && !options.preservePlan) { state.planSystem = null; renderPlan(); }
+  if (route === "build" && !options.preservePlan) state.planSystem = null;
   state.route = route;
   qsa(".view").forEach(view => view.classList.toggle("active", view.dataset.view === route));
   qsa(".top-nav button").forEach(button => button.classList.toggle("active", button.dataset.route === route));
@@ -403,9 +460,8 @@ function routeTo(route, historyMode = "push", options = {}) {
   const historyState = { route, planSystem: route === "build" ? state.planSystem : null };
   if (historyMode === "replace") history.replaceState(historyState, "", targetHash);
   else if (historyMode === "push" && location.hash !== targetHash) history.pushState(historyState, "", targetHash);
-  window.scrollTo({ top: 0, behavior: "smooth" }); qs("#app").focus({ preventScroll: true }); renderCompareTray();
-  if (route === "assessment") renderAssessment();
-  if (route === "house") renderBuilder();
+  window.scrollTo({ top: 0, behavior: "smooth" }); qs("#app").focus({ preventScroll: true });
+  return renderPage(route);
 }
 
 function locationFromHash(hash = location.hash) {
@@ -823,7 +879,7 @@ document.addEventListener("click", event => {
   if (event.target.closest("#identify-submit")) showResults(); if (event.target.closest("#compare-open")) openCompare();
   if (event.target.closest("#assessment-next")) moveAssessment(1); if (event.target.closest("#assessment-back")) moveAssessment(-1);
   if (event.target.closest("#assessment-restart")) { state.assessmentStep = 0; state.assessmentAnswers = {}; state.assessmentComplete = false; renderAssessment(); }
-  if (event.target.closest("#credits-open")) qs("#credits-modal").showModal();
+  if (event.target.closest("#credits-open")) { renderCredits(); qs("#credits-modal").showModal(); }
   if (event.target.closest("[data-close-modal]")) qs("#detail-modal").close(); if (event.target.closest("[data-close-compare]")) qs("#compare-modal").close();
   if (event.target.closest("[data-close-credits]")) qs("#credits-modal").close();
 });
@@ -845,17 +901,16 @@ const returned = window.EverDwellAuth?.connectJourney?.(captureJourney);
 const initialLocation = locationFromHash(returned?.hash || location.hash);
 restoreJourney(returned?.progress);
 state.planSystem = initialLocation.planSystem;
-applyLanguage(state.lang);
-routeTo(initialLocation.route,"replace",{preservePlan:true});
+applyLanguage(state.lang, true);
+const pageReady = routeTo(initialLocation.route,"replace",{preservePlan:true});
 const returnScroll = returned?.progress?.scrollY;
 if (Number.isSafeInteger(returnScroll) && returnScroll > 0 && returned.context !== "feedback") {
-  requestAnimationFrame(() => {
+  Promise.resolve(pageReady).then(() => requestAnimationFrame(() => {
     if (state.route === initialLocation.route) window.scrollTo({top:returnScroll,behavior:"instant"});
-  });
+  }));
 }
 window.addEventListener("popstate", () => {
   const nextLocation = locationFromHash();
   state.planSystem = nextLocation.planSystem;
-  if (nextLocation.route === "build") renderPlan();
   routeTo(nextLocation.route,"none",{preservePlan:true});
 });

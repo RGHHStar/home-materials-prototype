@@ -1,11 +1,5 @@
 /* User-supplied English article, preserved verbatim as the content source. */
 // The shared article helpers escape text and allow only HTTPS source links.
-function indoorAirInline(text) {
-  return carbonParagraph(text).slice(3, -4)
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
-}
-
 function indoorAirMeasurements(title, subtitle, caption) {
   // Mean ± one standard deviation, verified against Hult et al. (2015):
   // https://pubmed.ncbi.nlm.nih.gov/25252109/ — not confidence intervals.

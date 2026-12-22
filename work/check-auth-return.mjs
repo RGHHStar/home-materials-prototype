@@ -44,6 +44,7 @@ await withPreview(async({open,base})=>{
  }
  const page=await setup();
  await page.goto(base+'/#indoor-air');
+ await page.locator('#indoor-air-content h1').waitFor();
  await page.evaluate(()=>window.scrollTo({top:580,behavior:'instant'}));
  await start(page);
  const previousY=await page.evaluate(()=>scrollY);

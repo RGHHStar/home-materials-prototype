@@ -21,7 +21,7 @@ function checkTree(dir,prefix=''){
 checkTree(output);
 const verified=new Map();
 for(const name of files){
-  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
+  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);
@@ -29,11 +29,19 @@ for(const name of files){
   }
   const bytes=readFileSync(src);
   if(!bytes.length) throw Error('Empty '+name);
-  if(!/\.(jpg|png)$/.test(name)){
+  if(!/\.(jpg|png|webp)$/.test(name)){
     const text=bytes.toString();
     if(secret.test(text)||privateFields.some(x=>text.toLowerCase().includes(x))) throw Error('Private value in '+name);
     if(name.endsWith('.js')) new Script(text,{filename:name});
     if(name.endsWith('.json')) JSON.parse(text);
+    if(name.endsWith('.html')){
+      for(const [,set] of text.matchAll(/\bsrcset="([^"]+)"/g)){
+        for(const entry of set.split(',')){
+          const [asset,width]=entry.trim().split(/\s+/);
+          if(!files.has(asset)||!/^\d+w$/.test(width))throw Error(name+' invalid responsive asset '+entry);
+        }
+      }
+    }
     const refs=name.endsWith('.html')? /(?:src|href)=["']([^"'?#]+)["'?#]/gi :
       name.endsWith('.css')? /url\(["']?([^"')]+)["']?\)/gi : /["'](assets\/[\w./-]+)["']/g;
     for(const [,url] of text.matchAll(refs)){
