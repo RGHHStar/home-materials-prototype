@@ -7,7 +7,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test \"work/*.test.mjs\"",
     "preview": "node scripts/build.mjs && node work/survey-preview.mjs",
-    "smoke": "node scripts/smoke.mjs",
+    "smoke": "node scripts/smoke.mjs && node work/check-surveys.mjs",
     "check": "pnpm test && node work/export-advisor-catalog.cjs --check && pnpm build && pnpm smoke"
   },
   "devDependencies": {"playwright": "1.62.1"}

@@ -6,7 +6,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
-import {adminSurveys,publicSurveys} from '../functions/_surveys/core.mjs';
+import {adminSurveys,publicSurveys,SURVEY_MAX_BYTES} from '../functions/_surveys/core.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 await mkdir(path.join(root,'.wrangler'),{recursive:true});
 const database=new DatabaseSync(process.env.ISOLATED_TEST ? ':memory:' : path.join(root,'.wrangler/phase1-preview.sqlite'));
@@ -23,7 +23,7 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(summarizeUsers(users)));return;
   }
   if(['/api/advisor','/api/local-surveys','/api/surveys'].includes(url.pathname)){
-   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>32000){res.writeHead(413).end();return}chunks.push(chunk)}
+   const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>(url.pathname==='/api/advisor'?40000:SURVEY_MAX_BYTES)){res.writeHead(413).end();return}chunks.push(chunk)}
    const request=new Request(url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
    const result=url.pathname==='/api/advisor'?await onRequest({request,env:{}}):url.pathname==='/api/local-surveys'?await adminSurveys(request,{DB,ALLOW_REMOTE_WRITES:true}):await publicSurveys(request,DB);
    res.writeHead(result.status,Object.fromEntries(result.headers)).end(await result.text());return;

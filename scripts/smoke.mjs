@@ -67,7 +67,7 @@ try{
  admin.on('dialog',d=>d.accept());
  await admin.goto(current+'/admin/?demo=1#surveys',{waitUntil:'networkidle'});
  await admin.click('#survey-new');
- await admin.getByLabel('问卷标题').fill('How was your visit?');
+ await admin.getByLabel('问卷标题',{exact:true}).fill('How was your visit?');
  await admin.getByLabel('问题',{exact:true}).fill('How would you rate EverDwell?');
  await admin.getByText('保存草稿',{exact:true}).click();
  await admin.getByText(/草稿已保存/).waitFor();
