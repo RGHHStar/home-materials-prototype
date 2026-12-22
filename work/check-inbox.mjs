@@ -102,6 +102,47 @@ await withPreview(async({base,open})=>{
   assert(await page.locator('.table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth));
   await page.setViewportSize({width:1440,height:950});
   assert.deepEqual(sent,[]);
+  // Simulate one rejected manual reply, then an explicit retry, followed by an unknown outcome.
+  await page.click('[data-lang=zh]');
+  const firstRow=page.locator('#feedback-rows tr').first();
+  await firstRow.locator('.reply-button').click();
+  await page.waitForFunction(()=>!document.getElementById('send-reply').disabled);
+  env.sendMail=async job=>{
+   sent.push(job.id);
+   if(sent.length===1)throw Object.assign(Error(),{outcome:'failed',code:'smtp_rejected'});
+   if(sent.length===3)throw Object.assign(Error(),{outcome:'unknown',code:'smtp_unavailable'});
+  };
+  const reply='Thank you for reviewing the guide.';
+  await page.fill('#reply-message',reply);
+  await page.click('#send-reply');
+  await page.getByText('邮件服务拒绝了这封邮件。').waitFor();
+  await page.waitForFunction(()=>!document.getElementById('reply-message').disabled);
+  assert.equal(await page.inputValue('#reply-message'),reply);
+  assert(await page.locator('#send-reply').isDisabled());
+  await page.fill('#reply-message',reply+' Revised');
+  assert(await page.locator('#send-reply').isEnabled());
+  await page.fill('#reply-message',reply);
+  await capture(page,'mail-failure');
+  await page.getByText('重试这封邮件',{exact:true}).click();
+  await page.locator('#history [data-state=accepted]').waitFor();
+  await page.waitForFunction(()=>!document.getElementById('send-reply').disabled);
+  assert.equal(sent.length,2);
+  assert.equal(sent[0],sent[1]);
+  assert.equal(await page.inputValue('#reply-message'),'');
+  await count('pending-count',42);
+  await page.fill('#reply-message','Here is a follow-up.');
+  await page.click('#send-reply');
+  await page.locator('#history [data-state=unknown]').waitFor();
+  await page.waitForFunction(()=>!document.getElementById('reply-message').disabled);
+  await page.getByText('刷新记录',{exact:true}).click();
+  await page.waitForFunction(()=>!document.querySelector('.mail-heading button').disabled);
+  assert(await page.locator('#send-reply').isDisabled());
+  assert.equal(await page.locator('#history .mail-entry button').count(),0);
+  assert.equal(sent.length,3);
+  await page.setViewportSize({width:390,height:844});
+  await capture(page,'mail-uncertain-mobile');
+  await page.click('#cancel-reply');
+  console.log('PASS simulated mail failure, retry, status change, ambiguous delivery and refresh');
   console.log('PASS authenticated fixture, 65 records, global summary, pagination, filters, status, email and dates');
  }finally{
   ADMIN_USERS.delete(owner.id);globalThis.fetch=original;db.close();

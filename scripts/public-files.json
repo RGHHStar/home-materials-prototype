@@ -4,6 +4,7 @@
   "admin/admin-auth.js",
   "admin/app.js",
   "admin/index.html",
+  "admin/mail-history.js",
   "admin/styles.css",
   "admin/surveys.css",
   "admin/surveys.js",

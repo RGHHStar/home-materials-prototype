@@ -10,12 +10,33 @@ export async function queueAcknowledgement(db,feedback,recipient){
  await db.query("INSERT INTO feedback_mail(id,feedback_id,kind,request_id,recipient,subject,body,status) VALUES(?,?,'ack','ack',?,?,?,'pending') ON CONFLICT(feedback_id,kind,request_id) DO NOTHING",[id,feedback.id,recipient,mail.subject,mail.body]);
  return id;
 }
-export async function publicMail(db,id){
- const rows=await db.query('SELECT id,feedback_id,kind,request_id,body,status,error_code,created_at,updated_at,attempts FROM feedback_mail WHERE id=?',[id]);
- if(!rows[0])return null;const row=rows[0];
- // Stale in-flight jobs have an uncertain outcome, never a safe automatic retry.
+export function displayStatus(row){
+ // After a timeout the provider may have accepted the message. Never requeue on elapsed time.
  if(row.status==='sending'&&row.updated_at<Math.floor(Date.now()/1000)-60)return {...row,status:'unknown'};
  return row;
+}
+
+export async function historyPage(db,id,before=null){
+ const [feedback]=await db.query('SELECT id FROM feedback WHERE id=?',[id]);
+ if(!feedback)return null;
+ const [summary]=await db.query(
+  `SELECT COUNT(*) AS total,
+          COUNT(CASE WHEN kind='ack' THEN 1 END) AS acknowledgements,
+          COUNT(CASE WHEN kind='reply' AND status IN ('pending','sending','unknown') THEN 1 END) AS unresolved
+   FROM feedback_mail WHERE feedback_id=?`,[id]);
+ const records=await db.query(
+  `SELECT rowid AS cursor,id,kind,body,status,error_code,created_at,updated_at,attempts
+   FROM feedback_mail WHERE feedback_id=? ${before?'AND rowid<?':''} ORDER BY rowid DESC LIMIT 21`,
+  before?[id,before]:[id]);
+ return {
+  items:records.slice(0,20).map(displayStatus),nextCursor:records.length>20?records[19].cursor:null,
+  total:summary.total,hasAck:summary.acknowledgements>0,blocked:summary.unresolved>0
+ };
+}
+
+export async function publicMail(db,id){
+ const rows=await db.query('SELECT id,feedback_id,kind,request_id,body,status,error_code,created_at,updated_at,attempts FROM feedback_mail WHERE id=?',[id]);
+ return rows[0]?displayStatus(rows[0]):null;
 }
 export async function deliverMail(db,env,id){
  if(!mailConfigured(env))return publicMail(db,id);
@@ -28,7 +49,14 @@ export async function deliverMail(db,env,id){
  return publicMail(db,id);
 }
 export async function retryMail(db,env,id){
- const result=await db.query("UPDATE feedback_mail SET status='pending',updated_at=unixepoch() WHERE id=? AND status='failed' AND attempts<3 RETURNING id",[id]);
+ // Keep the same per-feedback exclusion as the initial send, even across concurrent retries.
+ const result=await db.query(
+  `UPDATE feedback_mail SET status='pending',updated_at=unixepoch()
+   WHERE id=? AND status='failed' AND attempts<3 AND
+    (kind='ack' OR NOT EXISTS (
+      SELECT 1 FROM feedback_mail other WHERE other.feedback_id=feedback_mail.feedback_id
+      AND other.kind='reply' AND other.id<>feedback_mail.id AND other.status IN ('pending','sending','unknown')
+    )) RETURNING id`,[id]);
  const current=await publicMail(db,id);if(!current)return null;
  if(result.length||current.status==='pending')return deliverMail(db,env,id);
  return current;

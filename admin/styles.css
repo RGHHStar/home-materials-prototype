@@ -68,3 +68,18 @@ button > .ui-icon { pointer-events: none; }
  .feedback-lookup select{width:100%}
  .inbox tbody td:nth-child(-n+2){grid-column:1/-1}
 }
+
+#reply-feedback{font-size:13px;line-height:1.6;border-left:3px solid var(--green);padding:9px 12px;background:var(--soft)}
+#history{max-height:min(32vh,290px);scrollbar-width:thin}
+#history .mail-heading,#history .mail-entry-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+#history .mail-heading{position:sticky;top:0;background:white;padding:5px 0 9px}
+#history .mail-heading h3{font-size:13px;color:var(--ink)}
+#history .mail-entry-head strong{font-size:12px}
+#history .mail-entry-head time,#history .mail-meta-note{color:#5b6b60;font-size:11px}
+#history .mail-state{font-weight:600;font-size:12px;color:#52604d}
+#history .mail-state[data-state=accepted]{color:#146445}
+#history .mail-state[data-state=unknown],#history .mail-note{color:#795322;background:#fcf4df;padding:7px 10px;border-radius:6px}
+#history .mail-state[data-state=failed]{color:#9b3023}
+#history .mail-body{color:var(--ink);font-size:13px}
+#history .secondary{padding:8px 12px;margin-top:5px}
+@media(max-width:480px){#history{max-height:245px}.dialog-footer .primary,.dialog-footer .secondary{gap:7px;padding:10px 12px}}

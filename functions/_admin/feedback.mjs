@@ -1,4 +1,4 @@
-import {mailSchemaReady,mailConfigured} from '../_mail/mail-core.mjs';
+import {mailSchemaReady,mailConfigured,displayStatus} from '../_mail/mail-core.mjs';
 
 // Filters are separate from pagination. Counts always describe the whole inbox.
 export function parseFeedbackFilters(input){
@@ -74,19 +74,26 @@ export async function feedbackPage(env,filters,lookup,{legacy=false}={}){
   }
  }
  const mailReady=await mailSchemaReady(db);
- const history=mailReady&&items.length?await db.query(
+ const counts=new Map();
+ if(!legacy&&mailReady&&items.length){
+  const groups=await db.query(
+   `SELECT feedback_id,COUNT(*) AS n FROM feedback_mail WHERE kind='reply'
+    AND feedback_id IN (${items.map(()=>'?').join(',')}) GROUP BY feedback_id`,items.map(r=>r.id));
+  for(const group of groups)counts.set(group.feedback_id,group.n);
+ }
+ // Old open tabs still request embedded history. New clients fetch only a selected thread.
+ const history=legacy&&mailReady&&items.length?await db.query(
   `SELECT id,feedback_id,kind,request_id,body,status,error_code,attempts,created_at,updated_at FROM feedback_mail
    WHERE feedback_id IN (${items.map(()=>'?').join(',')}) ORDER BY created_at DESC LIMIT 1000`,
   items.map(row=>row.id)):[];
  const byId=new Map();
  for(const mail of history){
-  if(mail.status==='sending'&&mail.updated_at<Math.floor(Date.now()/1000)-60)mail.status='unknown';
   if(!byId.has(mail.feedback_id))byId.set(mail.feedback_id,[]);
-  byId.get(mail.feedback_id).push(mail);
+  byId.get(mail.feedback_id).push(displayStatus(mail));
  }
  return {
   ...summary,stateReady:table.stateReady,mailReady:mailReady&&mailConfigured(env),
   nextCursor:records.length>limit?String(items.at(-1).id):null,
-  items:items.map(row=>({...row,email:emails.get(row.user_id)||null,mail:byId.get(row.id)||[]}))
+  items:items.map(row=>({...row,email:emails.get(row.user_id)||null,...(legacy?{mail:byId.get(row.id)||[]}:{replyCount:counts.get(row.id)||0})}))
  };
 }

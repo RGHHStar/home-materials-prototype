@@ -43,6 +43,11 @@
     pendingNote:'Waiting for a response',doneNote:'Replied to or marked manually',emptyNote:'Try another keyword or clear the filters.',
     loading:'Loading feedback…',invalid_request:'Check the search filters and try again.'
   });
+  copy.zh.recipient_changed='原收件邮箱已变更或不可用，已停止重试。请刷新后核对。';
+  copy.en.recipient_changed='The original recipient has changed or is unavailable. Refresh before replying.';
+  const mailHistory=demo?null:window.EverDwellMailHistory.create({
+    api:window.AdminSession.api,onChange:renderDialog,onRetry:retryEmail,node,t:key=>t(key)
+  });
   const drafts=new Map();
   try{
     lang=localStorage.getItem(LANG)==='en'?'en':'zh';
@@ -124,7 +129,7 @@
     return {id:row.id,email:row.email||'',initials:row.email?row.email.slice(0,2).toUpperCase():'?',
       category:row.category,section:row.section,date:new Date(row.created_at*1000).toISOString(),
       status:row.status,version:row.version,message:{zh:row.message,en:row.message},
-      mail:row.mail||[],replies:(row.mail||[]).filter(m=>m.kind==='reply')};
+      replyCount:row.replyCount||0};
   }
   async function loadFeedback(append=false){
     if(demo||!window.AdminSession.current()||(append&&(!nextCursor||loading)))return;
@@ -159,7 +164,8 @@
       const category=node('td');category.append(node('span','tag '+row.category,t(row.category)));
       const content=node('td');content.append(node('span','section-label',t(row.section)),node('p','feedback-message',row.message[lang]));
       const action=node('td'),reply=node('button','reply-button');reply.type='button';reply.setAttribute('aria-label',t('replyFor',{email:row.email}));reply.append(node('span','',t('reply')),node('span',''));reply.lastChild.innerHTML="<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg>";reply.lastChild.setAttribute('aria-hidden','true');reply.addEventListener('click',()=>openReply(row.id,reply));action.append(reply);
-      if(row.replies.length)action.append(node('span','reply-number',t('replyCount',{n:row.replies.length})));
+      const replyCount=demo?row.replies.length:row.replyCount;
+      if(replyCount)action.append(node('span','reply-number',t('replyCount',{n:replyCount})));
       const status=node('td'),select=node('select','status-select '+row.status);select.setAttribute('aria-label',t('statusFor',{email:row.email}));
       for(const value of ['pending','done']){const option=node('option','',t(value));option.value=value;select.append(option)}select.value=row.status;
       select.disabled=!demo&&(!stateReady||!window.AdminSession.current()?.remoteWrites);
@@ -175,24 +181,52 @@
     $('result-count').textContent=demo||hasPage?t('results',{n:shown.length,total:demo?shown.length:matched}):'—';
     $('empty').hidden=shown.length>0||(!demo&&(!hasPage||loading));
   }
+  function updateSend(){
+    if(!demo)$('send-reply').disabled=busy||!mailReady||!liveReply?.email||
+      !window.AdminSession.current()?.remoteWrites||!mailHistory.canSend()||
+      mailHistory.failedDraft($('reply-message').value);
+  }
   function renderDialog(){
     const row=demo?rows.find(r=>r.id===activeId):liveReply;if(!row)return;
     $('recipient').textContent=row.email||t('missingUser');$('original-message').textContent=row.message[lang];
-    const history=$('history');history.replaceChildren();history.hidden=!row.replies.length;history.setAttribute('aria-label',t('history'));
+    const history=$('history');
+    if(demo){history.replaceChildren();history.hidden=!row.replies.length}
+    history.setAttribute('aria-label',t('history'));
     if(demo&&row.replies.length){history.append(node('h3','',t('history')));for(const reply of row.replies){const article=node('article');article.append(node('time','',date(reply.date)),node('p','',reply.text??reply.sample[lang]));history.append(article)}}
-    if(!demo){history.hidden=false;history.append(node('h3','',t('mailHistory')));if(!row.mail.some(m=>m.kind==='ack'))history.append(node('p','',t('noAck')));
-      for(const mail of row.mail){const article=node('article');article.append(node('strong','',t(mail.kind==='ack'?'ack':'manualMail')),node('time','',date(new Date(mail.created_at*1000))),node('p','',t({pending:'pendingMail',sending:'sendingMail',accepted:'acceptedMail',failed:'failedMail',unknown:'unknownMail'}[mail.status])),node('p','',mail.body));
-        if(['pending','failed'].includes(mail.status)&&mail.attempts<3){const retry=node('button','secondary',t('retryMail'));retry.type='button';retry.disabled=busy||!mailReady;retry.addEventListener('click',()=>retryEmail(mail.id));article.append(retry)}history.append(article)}
+    if(!demo){
+      const writable=!!(mailReady&&row.email&&window.AdminSession.current()?.remoteWrites);
+      mailHistory.render(history,busy,writable);
+      updateSend();
     }
     $('send-reply').querySelector('[data-i18n]').textContent=t(busy?'sending':'send');
-    if(!demo)$('send-reply').disabled=busy||!mailReady||!row.email||!window.AdminSession.current()?.remoteWrites||row.mail.some(m=>m.kind==='reply'&&['pending','sending','unknown'].includes(m.status));
+  }
+  function mailNotice(key){
+    $('reply-feedback').textContent=t(key);
+    $('reply-feedback').hidden=false;
+    $('reply-feedback').scrollIntoView({block:'nearest'});
+  }
+  async function afterMail(){
+    $('history').scrollTop=0;
+    await Promise.all([mailHistory.refresh(),loadFeedback()]);
   }
   async function retryEmail(id){
-    if(busy||!mailReady)return;busy=true;renderDialog();const revision=dataRevision;
-    try{const result=await window.AdminSession.api('mail/retry',{method:'POST',body:JSON.stringify({id})});if(revision!==dataRevision)return;
-      if(result.mail.status==='accepted'&&result.mail.kind==='reply'&&$('reply-message').value===result.mail.body){drafts.delete(activeId);replyRequests.delete(activeId);$('reply-message').value='';$('reply-count').textContent='0 / 5,000'}
-      toast(result.mail.status==='accepted'?(result.mail.kind==='ack'?'checkMail':'mailAccepted'):result.mail.status==='failed'?'mailFailed':'mailUnknown');await loadFeedback();
-    }catch(e){if(revision===dataRevision)toast(copy.zh[e.error]?e.error:'data_unavailable')}finally{busy=false;renderDialog()}
+    if(busy||!mailReady||!window.AdminSession.current()?.remoteWrites)return;
+    busy=true;renderDialog();const revision=dataRevision;
+    try{
+      const result=await window.AdminSession.api('mail/retry',{method:'POST',body:JSON.stringify({id})});
+      if(revision!==dataRevision)return;
+      if(result.mail.status==='accepted'&&result.mail.kind==='reply'&&$('reply-message').value===result.mail.body){
+        drafts.delete(activeId);replyRequests.delete(activeId);$('reply-message').value='';$('reply-count').textContent='0 / 5,000';
+      }
+      mailNotice(result.mail.status==='accepted'?(result.mail.kind==='ack'?'checkMail':'mailAccepted'):result.mail.status==='failed'?'mailFailed':'mailUnknown');
+    }catch(e){
+      if(revision===dataRevision)mailNotice(copy.zh[e.error]?e.error:'mailUnknown');
+    }finally{
+      if(revision===dataRevision){
+        await afterMail();
+        if(revision===dataRevision){busy=false;renderDialog()}
+      }
+    }
   }
   function render(){
     document.documentElement.lang=lang==='zh'?'zh-CN':'en';document.title='EverDwell · '+t('feedbackNav');
@@ -202,27 +236,42 @@
     document.querySelectorAll('[data-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.filter===filter)));
     if(!$('reply-error').hidden)$('reply-error').textContent=t('required');renderRows();renderDialog();renderDataStatus();
   }
-  function openReply(id,button){activeId=id;if(!demo)liveReply=rows.find(row=>row.id===id);returnButton=button;$('reply-message').value=drafts.get(id)||'';$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid');renderDialog();$('reply-dialog').showModal();$('reply-message').focus()}
+  function openReply(id,button){activeId=id;if(!demo)liveReply=rows.find(row=>row.id===id);returnButton=button;
+    $('reply-feedback').hidden=true;$('history').scrollTop=0;mailHistory?.open(id);
+    $('reply-message').value=drafts.get(id)||'';$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid');renderDialog();$('reply-dialog').showModal();$('reply-message').focus()}
   function closeReply(){if(!busy)$('reply-dialog').close()}
   $('close-reply').addEventListener('click',closeReply);$('cancel-reply').addEventListener('click',closeReply);
   $('reply-dialog').addEventListener('cancel',event=>{if(busy)event.preventDefault()});
-  $('reply-dialog').addEventListener('close',()=>{if(activeId!==null)drafts.set(activeId,$('reply-message').value);const target=returnButton?.isConnected?returnButton:$('feedback-rows').querySelector(`[data-id="${activeId}"] button`);(target||document.querySelector(`[data-filter="${filter}"]`)).focus();activeId=null;returnButton=null;liveReply=null});
-  $('reply-message').addEventListener('input',()=>{drafts.set(activeId,$('reply-message').value);$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid')});
+  $('reply-dialog').addEventListener('close',()=>{if(activeId!==null)drafts.set(activeId,$('reply-message').value);const target=returnButton?.isConnected?returnButton:$('feedback-rows').querySelector(`[data-id="${activeId}"] button`);(target||document.querySelector(`[data-filter="${filter}"]`)).focus();activeId=null;returnButton=null;liveReply=null;mailHistory?.reset();
+    $('history').replaceChildren();$('reply-feedback').hidden=true;
+  });
+  $('reply-message').addEventListener('input',()=>{updateSend();$('reply-feedback').hidden=true;drafts.set(activeId,$('reply-message').value);$('reply-count').textContent=`${$('reply-message').value.length} / 5,000`;$('reply-error').hidden=true;$('reply-message').removeAttribute('aria-invalid')});
   $('reply-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy||activeId===null)return;const text=$('reply-message').value;
     if(!text.trim()){$('reply-error').textContent=t('required');$('reply-error').hidden=false;$('reply-message').setAttribute('aria-invalid','true');$('reply-message').focus();return}
     if(!demo){
-      if(!mailReady){toast('mail_not_configured');return}
+      if(!mailReady){mailNotice('mail_not_configured');return}
+      if(!mailHistory.canSend()||mailHistory.failedDraft(text)||!window.AdminSession.current()?.remoteWrites)return;
       const row=liveReply,revision=dataRevision;
-      if(!row||row.id!==activeId)return;
+      if(!row?.email||row.id!==activeId)return;
       let request=replyRequests.get(row.id);if(!request||request.text!==text){request={id:row.id,text,requestId:crypto.randomUUID(),version:row.version};replyRequests.set(row.id,request)}
       busy=true;['send-reply','cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=true);renderDialog();
       try{const result=await window.AdminSession.api('reply',{method:'POST',body:JSON.stringify(request)});if(revision!==dataRevision)return;
-        if(result.mail.status==='accepted'){drafts.delete(row.id);replyRequests.delete(row.id);$('reply-message').value='';toast('mailAccepted')}
-        else toast(result.mail.status==='failed'?'mailFailed':'mailUnknown');
-        await loadFeedback();
-      }catch(e){if(revision===dataRevision){toast(copy.zh[e.error]?e.error:'mailUnknown');await loadFeedback()}}
-      finally{busy=false;['cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=false);if(revision===dataRevision)renderDialog()}
+        if(result.mail.status==='accepted'){
+          drafts.delete(row.id);replyRequests.delete(row.id);$('reply-message').value='';
+          $('reply-count').textContent='0 / 5,000';mailNotice('mailAccepted');
+        }else mailNotice(result.mail.status==='failed'?'mailFailed':'mailUnknown');
+      }catch(e){
+        if(revision===dataRevision){
+          if(e.error==='reply_conflict')replyRequests.delete(row.id);
+          mailNotice(copy.zh[e.error]?e.error:'mailUnknown');
+        }
+      }finally{
+        if(revision===dataRevision)await afterMail();
+        if(revision===dataRevision){
+          busy=false;['cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=false);renderDialog();
+        }
+      }
       return;
     }
     busy=true;$('reply-form').setAttribute('aria-busy','true');['send-reply','cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=true);renderDialog();
@@ -252,6 +301,8 @@
   window.addEventListener('admin-session-change',event=>{
     if(demo)return;
     dataRevision++;pageRevision++;rows=[];liveReply=null;totals=null;matched=0;hasPage=false;loading=false;
+    mailHistory?.reset();busy=false;
+    ['cancel-reply','close-reply','reply-message'].forEach(id=>$(id).disabled=false);
     clearFilters();drafts.clear();replyRequests.clear();nextCursor=null;stateReady=false;mailReady=false;dataError='';$('search').value='';$('reply-message').value='';if($('reply-dialog').open)$('reply-dialog').close();renderRows();renderDataStatus();
     if(event.detail)firstLoad();
     if(!event.detail){$('history').replaceChildren();$('recipient').textContent='';$('original-message').textContent='';}

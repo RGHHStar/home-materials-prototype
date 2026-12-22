@@ -20,7 +20,7 @@ export async function withPreview(test,offset=0){
   async function open(width=1440){
    const page=await browser.newPage({viewport:{width,height:width<600?844:950}});
    page.setDefaultTimeout(6500);
-   page.on('pageerror',e=>errors.push(e.message));
+   page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
    page.on('dialog',d=>d.accept());
    await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    return page;

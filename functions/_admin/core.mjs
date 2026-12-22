@@ -1,7 +1,7 @@
 import {feedbackSummary,feedbackPage,parseFeedbackFilters} from './feedback.mjs';
 import {fetchUserStats,fetchDirectory,userList} from './user-stats.mjs';
 import {adminSurveys} from '../_surveys/core.mjs';
-import {mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../_mail/mail-core.mjs';
+import {historyPage,mailConfigured,mailSchemaReady,deliverMail,retryMail,publicMail} from '../_mail/mail-core.mjs';
 import {validEmail} from '../_mail/smtp.mjs';
 export const AUTH_URL='https://bmyvzfxzrppajuntwfxg.supabase.co';
 export const PUBLIC_KEY='sb_publishable_3QXe2UKLqty40BY5SE4RQQ_7vcwwrz-';
@@ -67,6 +67,15 @@ export async function handleAdmin(request,env){
     if(path==='/api/admin/feedback/summary'&&request.method==='GET'){
       return response(200,await feedbackSummary(env.DB));
     }
+    if(path==='/api/admin/feedback/mail'&&request.method==='GET'){
+      const id=url.searchParams.get('id'),before=url.searchParams.get('before');
+      if(!/^[1-9]\d{0,14}$/.test(id)||(before!==null&&!/^[1-9]\d{0,14}$/.test(before))){
+        return response(400,{error:'invalid_request'});
+      }
+      if(!await mailSchemaReady(env.DB))return response(503,{error:'mail_not_configured'});
+      const data=await historyPage(env.DB,Number(id),before?Number(before):null);
+      return data?response(200,data):response(404,{error:'not_found'});
+    }
     const legacy=path==='/api/admin/feedback'&&request.method==='GET';
     if(legacy||(path==='/api/admin/feedback/search'&&request.method==='POST')){
       if(!env.SUPABASE_SECRET_KEY)return response(503,{error:'directory_not_configured'});
@@ -104,7 +113,21 @@ export async function handleAdmin(request,env){
       if(env.ALLOW_REMOTE_WRITES!==true)return response(503,{error:'writes_disabled'});
       let body;try{body=await bodyOf(request)}catch{return response(400,{error:'invalid_request'})}
       if(typeof body?.id!=='string'||!/^ack-[1-9]\d*$|^reply-[0-9a-f-]{36}$/i.test(body.id))return response(400,{error:'invalid_request'});
-      const mail=await retryMail(env.DB,env,body.id);return mail?response(200,{mail}):response(404,{error:'not_found'});
+      if(!env.SUPABASE_SECRET_KEY||!await mailSchemaReady(env.DB))return response(503,{error:'mail_not_configured'});
+      const [job]=await env.DB.query(
+        `SELECT m.feedback_id,m.kind,m.recipient,m.status,m.attempts,f.user_id FROM feedback_mail m
+         JOIN feedback f ON f.id=m.feedback_id WHERE m.id=?`,[body.id]);
+      if(!job)return response(404,{error:'not_found'});
+      if(!['pending','failed'].includes(job.status)||job.attempts>=3){
+        return response(200,{mail:await publicMail(env.DB,body.id)});
+      }
+      const current=await emailFor(job.user_id,env.SUPABASE_SECRET_KEY);
+      if(!validEmail(current)||current.toLowerCase()!==job.recipient.toLowerCase()){
+        return response(409,{error:'recipient_changed'});
+      }
+      const mail=await retryMail(env.DB,env,body.id);
+      if(mail?.status==='failed'&&mail.attempts===job.attempts)return response(409,{error:'reply_conflict'});
+      return mail?response(200,{mail}):response(404,{error:'not_found'});
     }
     if(path==='/api/admin/status'&&request.method==='PATCH'){
       if(env.ALLOW_REMOTE_WRITES!==true)return response(503,{error:'writes_disabled'});
