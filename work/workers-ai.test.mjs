@@ -196,6 +196,7 @@ test('six-turn regression: model authors the advice, server owns prices and arit
  ];
  const prompts=[];
  const {env}=setup(t,async(_,input)=>{
+   assert.match(input.messages[0].content,/Keep manufacturing impacts separate/);
    prompts.push(JSON.parse(input.messages[1].content)); return {response:replies[prompts.length-1]};
  });
  const history=[];
