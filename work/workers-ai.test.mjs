@@ -233,3 +233,13 @@ test('invalid source and invented figures have different, bounded diagnostics',a
    assert.match(r.answer,detail?/figures/:/citations/);assert.doesNotMatch(r.answer,/917|35%|Guaranteed/);
  }
 });
+
+test('window spelling and sentence openers do not hide unknown brands',()=>{
+ const messages=buildMessages('Compare double-pane and triple-pane windows',[],{});
+ for(const text of ['While Triple-Pane Windows cost more','Triple Pane Windows cost more','Choose Double-Pane Windows']){
+   assert.match(validateGroundedAnswer(text+' [1] [2]',messages,'en'),/Website sources/);
+ }
+ for(const text of ['Choose Acme Deluxe Triple-Pane Windows','Consider XYZ Double Pane Windows']){
+   assert.throws(()=>validateGroundedAnswer(text+' [1] [2]',messages,'en'),/unsupported_name/);
+ }
+});

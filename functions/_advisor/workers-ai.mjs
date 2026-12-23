@@ -46,7 +46,7 @@ export function buildMessages(question, history, rawContext, resolution=resolveQ
     assessment:Object.fromEntries(Object.entries(assessment?context.assessment:{}).map(([key,n])=>[key,n>=66?'needs attention':n>=33?'review':'lower reported impact']))};
   const current = () => ({role:'user',content:JSON.stringify({question:redact(question),
     project:advice.project,comparisonNote:advice.overlap?thermalNote(language):undefined,complex,pricing:pricingEvidence(advice,language),subjectOfFollowUp:resolution.followUp?resolution.materials:undefined,subjects:{intent,focus:resolved.recognized.focus,materials:resolved.materials,systems:resolved.systems,followUp:resolved.followUp},pageContext,references})});
-  const system = {role:'system',content:instructions+(needsWindowCount(advice)?' When deciding whether the window upgrade is worth it, use the budget if given. The site asks for the window count separately. Do not ask a question.':'')+`\nAnswer entirely in ${language==='fr'?'French':'English'}.`};
+  const system = {role:'system',content:instructions+(needsWindowCount(advice)?' When deciding whether the window upgrade is worth it, use the budget if given. Use lowercase common material names in sentences, no acronyms or brand names. The site asks for the window count separately. Do not ask a question.':'')+`\nAnswer entirely in ${language==='fr'?'French':'English'}.`};
   const assemble=()=>[{...system,content:system.content+' End with Sources: followed by the IDs used. Valid IDs: '+references.map(r=>r.id).join(', ')+'.'},current()];
   let messages = assemble();
   const size = () => new TextEncoder().encode(JSON.stringify(messages)).length;
@@ -141,7 +141,11 @@ export function validateGroundedAnswer(answer,messages,language) {
   const addedClaims=answer.toLowerCase().match(/\b(?:solvents?|pigments?|species|scratches|dents|cracks?|strength|replanting|harvesting|moso|bambusa)\b/g)||[];
   if(addedClaims.some(word=>!evidence.includes(word.replace(/s$/,''))))throw new Error('unsupported_expansion');
   // Reject newly introduced multiword names/acronyms, a common branded-product hallucination.
-  const names=answer.replace(/\b(Mineral Wool|Cellulose|Fibreglass) Insulation\b/g,'$1 insulation').replace(/\b(?:For|In|Both|Unlike|With|Regarding|Pour|Avec|Contrairement à) (?=[A-Z])/g,'').match(/\b(?:[A-Z][a-z’'-]+\s+){1,3}[A-Z][a-z’'-]+\b|\b[A-Z]{2,}\b/g)||[];
+  // Normalize common window spellings only for materials in this turn.
+  const nameText=answer.replace(/\b(double|triple)[ -]pane windows?\b/gi,(match,kind)=>
+    references.some(r=>r.material.toLowerCase()===kind.toLowerCase()+'-pane windows')
+      ? match.toLowerCase() : match);
+  const names=nameText.replace(/\b(Mineral Wool|Cellulose|Fibreglass) Insulation\b/g,'$1 insulation').replace(/\b(?:For|In|Both|Unlike|With|Regarding|Given|While|Choose|Consider|Although|Pour|Avec|Contrairement à) (?=[A-Z])/g,'').match(/\b(?:[A-Z][a-z’'-]+\s+){1,3}[A-Z][a-z’'-]+\b|\b[A-Z]{2,}\b/g)||[];
   if(names.some(name=>!evidence.includes(name.toLowerCase())))throw new Error('unsupported_name');
   if(/(?:zero[- ]voc|zero[- ]cov)[^.]*\b(?:contain\w* no|no volatile|no chemical|aucun|sans emission)/i.test(answer))throw new Error('unsupported_absolute');
   const ids=[...new Set([...answer.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1])))];
