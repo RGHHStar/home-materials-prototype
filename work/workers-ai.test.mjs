@@ -205,6 +205,7 @@ test('six-turn regression: model authors the advice, server owns prices and arit
    if(i===4){
      assert.equal(result.sources[0].id,5);
      assert.equal(result.answer.split('37.5%').length,2);
+     assert.match(result.answer,/How many windows/);
      assert.equal(prompts[i].project.city,'Toronto');
      assert.equal(prompts[i].project.budget,'limited');
    }
