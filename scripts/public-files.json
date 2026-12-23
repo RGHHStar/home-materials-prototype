@@ -202,5 +202,12 @@
   "styles.css",
   "survey.css",
   "survey.js",
-  "sustainable-materials-article.js"
+  "sustainable-materials-article.js",
+  "theme.css",
+  "assets/covers/learn-carbon.webp",
+  "assets/covers/learn-air.webp",
+  "assets/covers/learn-materials.webp",
+  "assets/covers/learn-housing.webp",
+  "assets/fonts/hanken-grotesk-latin.woff2",
+  "assets/fonts/hanken-grotesk-latin-ext.woff2"
 ]

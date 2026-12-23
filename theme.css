@@ -1,0 +1,92 @@
+/* The header, the learning section on the home page and the footer. Everything else keeps the original design. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+.site-header, .home-learning, body > footer {
+  --font: "Hanken Grotesk", Arial, Helvetica, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ink: #131c18; --muted: #53615a; --line: #dce3dd; --green: #1f6b50; --green-deep: #12392e; --sun: #f4b860; --page: 1388px;
+  font-family: var(--font);
+}
+.home-learning button, body > footer button { font-family: inherit; }
+
+/* ---------- Header: new surface, original positions ---------- */
+.site-header { --field: #f1f4f0; --green-soft: #e2ede5; border-bottom-color: transparent; background: #fffffff2; }
+.site-header button { font-family: inherit; }
+.site-header .brand { color: var(--ink); font-weight: 800; letter-spacing: -.025em; }
+.site-header .brand small { font-size: 14px; letter-spacing: 0; }
+.site-header .brand-mark { background: var(--green-deep); }
+.site-header .top-nav button { border-radius: 999px; color: var(--ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.site-header .top-nav button:hover { background: var(--field); color: var(--ink); }
+.site-header .top-nav button.active { background: var(--green-soft); color: var(--green-deep); }
+.site-header .language-switcher { border-color: transparent; border-radius: 999px; background: var(--field); }
+.site-header .language-switcher button { border-radius: 999px; font-size: 13px; }
+.site-header .language-switcher button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #12392e2e; }
+.site-header .auth-header-button { border-color: var(--green-deep); border-radius: 999px; background: var(--green-deep); font-size: 15px; }
+.site-header .auth-header-button:hover { background: var(--green); }
+
+/* Hold every control at the size it had before, so the new typeface moves nothing. */
+@media (min-width: 1181px) {
+  .site-header .brand > span:nth-child(2) { font-size: 1.14em; letter-spacing: -.012em; }
+  .site-header .brand small { margin-left: 5.9px; font-size: 12.6px; line-height: 14.4px; }
+  .site-header .top-nav button { box-sizing: border-box; height: 38.9px; padding: 0; font-size: 15px; }
+  .site-header .top-nav button:is(:hover, .active) { box-shadow: 4px 0 0 var(--green-soft), -4px 0 0 var(--green-soft); }
+  .site-header .top-nav button:not(.active):hover { box-shadow: 4px 0 0 var(--field), -4px 0 0 var(--field); }
+  .site-header .top-nav [data-route="assessment"] { width: 139.6px; }
+  .site-header .top-nav [data-route="house"] { width: 109.2px; }
+  html[lang^="fr"] .site-header .top-nav [data-route="assessment"] { width: 174.7px; }
+  html[lang^="fr"] .site-header .top-nav [data-route="house"] { width: 167.3px; }
+  .site-header .language-switcher button { box-sizing: border-box; height: 28.45px; padding-block: 0; }
+  .site-header .auth-header-button { box-sizing: border-box; height: 40px; min-width: 101.2px; padding: 0 12px; }
+  html[lang^="fr"] .site-header .auth-header-button { min-width: 124.7px; }
+}
+
+/* ---------- Understand the choices ---------- */
+.home-learning { display: block; border-top: 0; color: var(--ink); }
+.home-learning .home-section-label { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--green); }
+.home-learning-intro h2 { font-family: var(--font); font-weight: 700; font-size: clamp(38px, 4.3vw, 66px); line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; color: var(--ink); }
+.home-learning-intro p { max-width: 32em; font-size: 18px; line-height: 1.5; color: var(--muted); }
+.home-article-list { border: 0; }
+.home-article-row, .home-article-row:hover { background: none; }
+.home-article-row img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.home-article-row > span:first-of-type { display: none; }
+.home-article-row > i { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: var(--green); }
+.home-article-row > strong { font-family: var(--font); font-weight: 650; letter-spacing: -.02em; color: var(--ink); }
+
+@media (min-width: 701px) {
+  .home-learning-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 64px; align-items: end; margin-bottom: 48px; }
+  .home-learning-intro .home-section-label { grid-column: 1 / -1; }
+  .home-learning-intro h2 { margin-bottom: 0; }
+  .home-article-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .home-article-row { min-height: 0; padding: 0 0 6px; border: 0; border-radius: 18px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; gap: 0 8px; align-items: start; }
+  .home-article-row img { grid-column: 1 / -1; margin-bottom: 20px; transition: opacity .2s ease; }
+  .home-article-row:hover img { opacity: .88; }
+  .home-article-row > strong { grid-column: 1 / -1; max-width: 19em; font-size: 23px; line-height: 1.18; }
+  .home-article-row > :is(i, b) { margin-top: 18px; }
+}
+@media (min-width: 1000px) { .home-article-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------- Footer ---------- */
+footer, footer:has(#credits-open) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 44px 64px; border: 0; background: var(--green-deep); color: #b9d0c3; font-size: 14px; line-height: 1.6; padding: 64px max(28px, calc((100% - var(--page)) / 2)) 56px; }
+footer > div { font-size: 0; }
+footer > div > * { font-size: 16px; }
+footer b, footer > div > b { display: block; margin-bottom: 6px; color: #fff; font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1.1; }
+footer > p { grid-column: 1 / -1; max-width: 62em; margin: 0; padding-right: 220px; }
+footer button { color: #fff; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+.footer-nav button { min-height: 40px; font-size: 16px; font-weight: 550; text-decoration: none; }
+.footer-nav button:hover { text-decoration: underline; text-underline-offset: 5px; }
+footer #survey-entry { grid-column: 1 / -1; justify-self: start; margin: 0; }
+footer button:focus-visible { outline-color: var(--sun); box-shadow: none; }
+
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .home-learning-intro { margin-bottom: 22px; }
+  .home-learning-intro h2 { font-size: 36px; }
+  .home-article-row { grid-template-columns: 92px minmax(0, 1fr) 20px; min-height: 0; padding: 12px 0; gap: 16px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .home-article-row:last-child { border-bottom: 0; }
+  .home-article-row img { border-radius: 12px; }
+  .home-article-row > strong { font-size: 18px; line-height: 1.22; }
+  footer, footer:has(#credits-open) { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 44px 18px calc(150px + var(--safe-bottom)); }
+  footer > p { padding-right: 0; }
+  .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
+  .footer-nav button { min-height: 44px; text-align: left; }
+}

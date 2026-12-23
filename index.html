@@ -157,16 +157,16 @@
           </div>
           <div class="home-article-list">
             <button type="button" class="home-article-row" data-route="carbon-article">
-              <span>01</span><strong data-i18n="homeArticleOne">Why do buildings produce so much CO₂?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
+              <img src="assets/covers/learn-carbon.webp" width="960" height="720" fetchpriority="low" alt="" /><span>01</span><strong data-i18n="homeArticleOne">Why do buildings produce so much CO₂?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="indoor-air">
-              <span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
+              <img src="assets/covers/learn-air.webp" width="960" height="720" fetchpriority="low" alt="" /><span>02</span><strong data-i18n="homeArticleTwo">How building materials affect indoor air quality</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="sustainable-materials">
-              <span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
+              <img src="assets/covers/learn-materials.webp" width="960" height="720" fetchpriority="low" alt="" /><span>03</span><strong data-i18n="homeArticleThree">What makes a material more sustainable?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
             <button type="button" class="home-article-row" data-route="sustainable-housing">
-              <span>04</span><strong data-i18n="homeArticleFour">Why is sustainable housing important?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
+              <img src="assets/covers/learn-housing.webp" width="960" height="720" fetchpriority="low" alt="" /><span>04</span><strong data-i18n="homeArticleFour">Why is sustainable housing important?</strong><i data-i18n="homeReadArticle">Read article</i><b aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></b>
             </button>
           </div>
         </section>
@@ -430,6 +430,12 @@
 
     <footer>
       <div><b>EverDwell</b> · <span data-i18n="brandSubtitle">Home Material Guide</span></div>
+      <nav class="footer-nav" aria-label="Main navigation" data-i18n-aria-label="mainNavLabel">
+        <button type="button" data-route="build" data-i18n="navBuild">Material Explorer</button>
+        <button type="button" data-route="assessment" data-i18n="navAssessment">Home assessment</button>
+        <button type="button" data-route="house" data-i18n="navHouse">Build a home</button>
+        <button type="button" data-route="feedback" data-feedback-copy="open">Share your feedback</button>
+      </nav>
       <p><span data-i18n="footerDisclaimer">This prototype is for product evaluation only and does not replace professional inspection, medical advice, contractor quotes, or building codes.</span> · <button type="button" id="credits-open" data-i18n="imageCredits">Image credits</button></p>
     </footer>
 
@@ -509,6 +515,7 @@
     <script src="auth.js"></script>
     <script src="feedback.js"></script>
     <link rel="stylesheet" href="survey.css">
+    <link rel="stylesheet" href="theme.css">
     <script src="survey.js"></script>
     <script src="home-manifesto.js"></script>
     <script src="app.js"></script>

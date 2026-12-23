@@ -37,7 +37,7 @@ function browserBundle(src){
 }
 const verified=new Map();
 for(const name of files){
-  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
+  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);
@@ -49,7 +49,7 @@ for(const name of files){
     bytes=Buffer.from(bytes.toString().replace('<body>','<body>'+icons));
   }
   if(!bytes.length) throw Error('Empty '+name);
-  if(!/\.(jpg|png|webp)$/.test(name)){
+  if(!/\.(jpg|png|webp|woff2)$/.test(name)){
     const text=bytes.toString();
     if(secret.test(text)||privateFields.some(x=>text.toLowerCase().includes(x))) throw Error('Private value in '+name);
     if(name===authFile){
