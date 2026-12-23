@@ -31,7 +31,7 @@ Official sources: [model](https://developers.cloudflare.com/workers-ai/models/ll
 
 Chat stays in page memory; reload or Clear discards it. The same-origin endpoint resolves subjects from up to five recent user questions. Workers AI receives the current redacted question, canonical subjects, relevant design or assessment context and bounded references. It receives no prior chat transcript. Account email, authentication tokens and individual questionnaire answers are not collected for this request. Common email/credential patterns in typed messages are redacted; this is not a general personal-data detector, so the UI asks users not to include personal details. The endpoint does not log or store conversations.
 
-Prompts are capped at 12,000 UTF-8 bytes, user questions at 1,500 characters each and output at 320 tokens. Instructions request EN/FR grounded qualitative comparisons, no prices, numeric sustainability ratings or rankings, and no claimed browsing, image analysis or inspection. A narrow output check rejects obvious price/rating violations; it does not guarantee factual correctness.
+Prompts are capped at 12,000 UTF-8 bytes and questions at 1,500 characters. The server extracts bounded project preferences from the current and five recent questions. Clear the conversation to reset. Instructions support conditional recommendations. Reference amounts and differences come from the shared catalogue. The model may explain budget trade-offs but must not generate monetary amounts, percentages, numeric sustainability ratings or promised savings. Output checks are heuristic and cannot establish factual correctness.
 
 Isolated D1 tables `advisor_cf_usage` and `advisor_cf_state` store only salted visitor hashes, request IDs, timestamps and cooldown time. Existing feedback tables are untouched. Atomic reservations cap AI calls at 6/minute and 30/rolling 24 hours per visitor, and 100/UTC day across the site. These abuse caps are not estimates of Neuron consumption. Rows older than two days are removed on subsequent AI requests.
 
@@ -53,7 +53,7 @@ The user authorized this publishing assistant to configure free AI, upload to Gi
 
 ## Short answers and source grounding — 2026-10-19
 
-Simple questions can take one or two sentences. Comparisons focus on the requested trade-off. The model is asked to stay within 90 words. Validation caps the response at 100 words and generation is limited to 320 tokens. Catalogue and clarification messages are labelled separately from live answers.
+Simple responses target 90 words with a 100-word cap. Complex responses allow up to 180 words. Generation uses 320 tokens by default or 512 for whole-home, upgrade and larger comparisons. Quotas and automatic retry policy are unchanged. The public check field distinguishes bounded validation outcomes without exposing rejected model content.
 
 Website material records remain the main evidence. Relevant window questions can additionally use one reviewed US Department of Energy excerpt from `functions/_advisor/supplements.mjs`, with a separate external-source link. This is a curated reference, not live web search. No search API or paid service is added.
 

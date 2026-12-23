@@ -51,7 +51,7 @@ export function selectReferences(question,context={},limit=8) {
 const topics={
  moisture:/moist|humid|damp|water|wet|eau|mouill|étanch/i,
  fire:/fire|flam|feu|incendie/i,
- thermal:/thermal|heat|insulat|thermi|isolant|chaleur/i,
+ thermal:/thermal|heat|insulat|thermi|isolant|chaleur|\bR[-– ]?\d/i,
  acoustic:/noise|sound|acoustic|bruit|acoustique/i,
  installation:/install|pose|density|densité/i,
  durability:/durab|last|wear|usure|longévité/i,
@@ -105,7 +105,7 @@ export function referenceAnswer(question, rawContext={}) {
       const names=choices.slice(0,3).map(e=>e['name_'+lang]).join(', ');
       return fr?'Pour '+names+', ouvrez la fiche dans l’explorateur de matériaux pour voir le prix de référence et son unité. Le bilan de conception présente les quantités estimées.':'For '+names+', open the material details in Material Explorer to see the reference price and unit. The completed home design shows estimated quantities.';
     }
-    const focus=recognizeQuestion(question.split('\nSubjects:')[0]).focus.find(k=>topics[k]);
+    const focus=recognizeQuestion(question.split('\nSubjects:')[0].replace(/\binsulation\b/gi,'')).focus.find(k=>topics[k]);
     const introduction=(focus&&mentions.length)||choices.length===1?'':heading+'\n\n';
     return introduction+choices.map(e=>details(e,lang,focus)).join('\n\n');
   }

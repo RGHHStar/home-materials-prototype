@@ -28,6 +28,23 @@ function advance(question, previous) {
   };
   if (!previous || ["assessment", "design"].includes(recognized.intent))
     return fresh;
+  const quantity = question
+    .trim()
+    .match(/^([1-9]\d{0,2})(?:\s*(?:windows?|fenêtres?|扇窗户?))?[.!]?$/iu);
+  if (
+    quantity &&
+    previous.systems.includes("windows") &&
+    previous.group?.length === 2 &&
+    previous.group.every((name) => systemsByName.get(name) === "windows")
+  ) {
+    return {
+      ...previous,
+      recognized,
+      materials: previous.group,
+      windowCount: Number(quantity[1]),
+      followUp: true,
+    };
+  }
   const order = positions.findIndex((re) => re.test(q));
   const completesPair =
     previous.recognized.intent === "compare" &&

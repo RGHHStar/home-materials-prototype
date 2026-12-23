@@ -165,3 +165,23 @@ test('a simulated assessment answer receives the applicable evidence and a usabl
  assert.equal(result.mode,'ai');assert.equal(seen.references[0].category,'energy');
  assert.match(result.answer,/Heating and energy/);
 });
+test('an open Toronto project reaches inference, and pricing comes from the catalogue',async t=>{
+ let calls=0;
+ const {env}=setup(t,async(_,input)=>{
+ calls++;
+ const payload=JSON.parse(input.messages[1].content);
+ assert.equal(payload.project.city,'Toronto');
+ assert.equal(payload.references.length,4);
+ return {response:'In Toronto, compare installed insulation options for your budget [1, 2].'};
+ });
+ const result=await answerWithWorkersAI(request(),env,body({question:"I'm building a house in Toronto with a limited budget. What materials would you recommend and why?"}));
+ assert.equal(calls,1);assert.equal(result.mode,'ai');assert.match(result.answer,/CAD \$400/);
+});
+test('invalid citations or model prices are never shown and retain the same-unit comparison',async t=>{
+ for(const [response,check] of [['Triple glazing costs $88. [1]','answer_policy'],['Triple glazing helps. [9]','invalid_sources']]){
+ const {env}=setup(t,async()=>({response}));
+ const result=await answerWithWorkersAI(request(),env,body({question:'Is the latter really worth it?',history:[{role:'user',content:'Compare double-pane and triple-pane windows'}]}));
+ assert.equal(result.mode,'fallback');assert.equal(result.check,check);
+ assert.match(result.answer,/37\.5%/);assert.doesNotMatch(result.answer,/\$88|\[9\]/);
+ }
+});
