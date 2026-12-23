@@ -33,8 +33,8 @@ def share(value, labels, fr=False):
     suffix = ' %' if fr else '%'
     rows = [(labels[0], str(value)+suffix), (labels[1], str(100-value)+suffix)]
     key = ''.join(f'<div><b class="{tone}">{number}</b>{name}</div>'
-                  for tone, (name, number) in zip(['pine', 'sand'], rows))
-    strip = svg(rect(0, value, 'pine') + rect(value, 100-value, 'sand'))
+                  for tone, (name, number) in zip(['series-a', 'series-b'], rows))
+    strip = svg(rect(0, value, 'series-a') + rect(value, 100-value, 'series-b'))
     return (f'<div class="rf-share">{key}</div>' + strip + axis(100, 25, suffix)
             + table(['Catégorie', 'Part'] if fr else ['Category', 'Share'], rows, fr))
 
@@ -59,8 +59,8 @@ def trial(fr=False):
     label = 'Logements isolés' if fr else 'Insulated homes'
     ref = 'Groupe témoin' if fr else 'Comparison homes'
     ci = 'IC à 95 %' if fr else '95% CI'
-    marks = interval(mean, low, high, 120, 'pine')
-    marks += '<line x1="83.33333%" x2="83.33333%" y1="0" y2="34" stroke="#71471f" stroke-width="3" stroke-dasharray="5 3"/>'
+    marks = interval(mean, low, high, 120, 'series-a')
+    marks += '<line x1="83.33333%" x2="83.33333%" y1="0" y2="34" class="series-b" stroke-width="3" stroke-dasharray="5 3"/>'
     return (line(label, f'{mean} ({ci} {low}–{high})', marks) + axis(120, 20)
             + f'<div class="rf-ref">{ref} = 100</div>'
             + table(['Groupe', 'Indice', ci] if fr else ['Group', 'Index', ci],
@@ -71,7 +71,7 @@ def trial(fr=False):
 def air():
     rows = [('Low-emitting materials', 33, 22), ('Conventional materials', 45, 30)]
     chart = '<div>Mean ± 1 standard deviation (µg/m³)</div>'
-    for (name, mean, sd), tone in zip(rows, ['pine', 'sand']):
+    for (name, mean, sd), tone in zip(rows, ['series-a', 'series-b']):
         chart += line(name, f'{mean} ± {sd}', interval(mean, mean-sd, mean+sd, 80, tone))
     return chart + axis(80, 20) + table(['Materials', 'Mean (µg/m³)', 'SD (µg/m³)'], rows)
 
@@ -80,7 +80,7 @@ def air():
 def debris():
     rows = [('Aggregate', 313.07), ('Landfill', 143.78), ('Manufactured products', 131.59),
             ('Fuel', 7.54), ('Compost and mulch', 2.46), ('Soil amendment', 1.89)]
-    chart = ''.join(line(name, f'{v:.2f}', rect(0, v/350*100, 'sand' if name == 'Landfill' else 'pine'))
+    chart = ''.join(line(name, f'{v:.2f}', rect(0, v/350*100, 'series-b' if name == 'Landfill' else 'series-a'))
                     for name, v in rows)
     return chart + axis(350, 70) + table(['Destination', 'Million U.S. short tons'], rows)
 
