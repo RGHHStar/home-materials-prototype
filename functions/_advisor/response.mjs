@@ -60,3 +60,11 @@ export function numericPolicy(answer) {
     return "numeric_cost";
   return null;
 }
+
+// Capitalize English prose after validation, before appending catalogue prices.
+export function formatEnglishAdvice(text, city) {
+  const prose = text.replace(/(^|[.!?]\s+)([a-z])/g, (_, prefix, letter) => prefix + letter.toUpperCase())
+    .replace(/\bi(?=['’](?:d|ll|m|ve)\b)/g, 'I');
+  if (!city || !/^[A-Za-z]+(?: [A-Za-z]+)*$/.test(city)) return prose;
+  return prose.replace(new RegExp('\\b' + city + '\\b', 'gi'), () => city);
+}

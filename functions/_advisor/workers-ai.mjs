@@ -1,4 +1,4 @@
-import {normalizeCitations,numericPolicy} from './response.mjs';
+import {normalizeCitations,numericPolicy,formatEnglishAdvice} from './response.mjs';
 import {advicePlan,pricingEvidence,pricingText,projectGuide,asksPrice,thermalNote} from './project.mjs';
 import {assessmentEvidence,materialEvidence,selectedMaterials} from './evidence.mjs';
 import {sanitizeContext, referenceAnswer, isHazard} from './core.mjs';
@@ -198,7 +198,8 @@ export async function answerWithWorkersAI(request,env,body,{timeoutMs=20000,now=
     const followUp=needsWindowCount(advice) && !validated.includes('?')
       ? (context.language==='fr'?'Combien de fenêtres prévoyez-vous d’installer ?':'How many windows are you planning to install?')
       : '';
-    return {answer:[append(validated),followUp].filter(Boolean).join('\n\n'),sources,mode:'ai',aiAvailable:true};
+    const prose=context.language==='en'?formatEnglishAdvice(validated,input.project?.city):validated;
+    return {answer:[append(prose),followUp].filter(Boolean).join('\n\n'),sources,mode:'ai',aiAvailable:true};
   } catch(error) {
     try{await rememberFailure(env,error,now);}catch{/* Fail closed to catalogue if shared storage fails. */}
     const reason=failureReason(error);

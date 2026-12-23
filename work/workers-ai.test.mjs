@@ -243,3 +243,9 @@ test('window spelling and sentence openers do not hide unknown brands',()=>{
    assert.throws(()=>validateGroundedAnswer(text+' [1] [2]',messages,'en'),/unsupported_name/);
  }
 });
+
+test('English casing preserves citations and decimals',async()=>{
+ const {formatEnglishAdvice}=await import('../functions/_advisor/response.mjs');
+ assert.equal(formatEnglishAdvice("in toronto, i'd compare R-3.8. they overlap. [1] [2]",'Toronto'),
+   "In Toronto, I'd compare R-3.8. They overlap. [1] [2]");
+});
