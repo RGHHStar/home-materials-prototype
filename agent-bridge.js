@@ -89,7 +89,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
     const row = document.createElement("div");row.className="ed-agent-entry "+(role === "user" ? "user" : "assistant")+(isPending?" pending":"");
     const avatar=document.createElement("div");avatar.className="ed-agent-avatar";if(role === "user")avatar.textContent=copy().you;else avatar.innerHTML="<svg class=\"ui-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z\"/></svg>";
     const bubble=document.createElement("div");bubble.className="ed-agent-bubble";
-    if(role==='assistant'&&!isPending){const label=document.createElement('strong');label.textContent=(mode==='ai'?copy().connected:copy().guide)+'\n';bubble.append(label);}
+    if(role==='assistant'&&!isPending){const label=document.createElement('strong');label.textContent=(mode==='ai'?copy().connected:mode==='fallback'?copy().fallback:copy().guide)+'\n';bubble.append(label);}
     boldText(bubble, String(content||""));
     for(const source of sources){
       if(typeof source.url!=='string'||!source.url.startsWith('https://www.energy.gov/'))continue;
@@ -140,7 +140,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
     if (localFile) {lastError=copy().localOnly;updateView();return;}
     if (conversation.length >= 60) { lastError=copy().limit; updateView(); return; }
     const requestGeneration=generation;
-    const payload={question,context:collectContext(),history:conversation.slice(-10)};
+    const payload={question,context:collectContext(),history:conversation.filter(m=>m.role==='user').slice(-5).map(({role,content})=>({role,content}))};
     const fingerprint=JSON.stringify(payload);
     if(!retryRequest||retryRequest.fingerprint!==fingerprint)retryRequest={fingerprint,id:crypto.randomUUID()};
     const requestId=retryRequest.id;
@@ -158,7 +158,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
       if (requestGeneration !== generation) return;
       retryRequest=null;
       conversation.push({role:'user',content:question},{role:'assistant',content:data.answer,mode:data.mode,sources:Array.isArray(data.sources)?data.sources:[]});
-      serverMode=data.mode; powered=!!data.aiAvailable;
+      serverMode=data.mode==='guide'&&data.aiAvailable?'ready':data.mode; powered=!!data.aiAvailable;
     } catch (_) {
       if (requestGeneration !== generation) return;
       lastError=copy().offline;

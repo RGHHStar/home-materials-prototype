@@ -19,20 +19,20 @@ const aliases = {
   solar:['屋顶太阳能板|光伏板|solar panels','太阳能瓦','家用储能|家庭电池|home battery']
 };
 const categories = {
-  structural:'结构|承重|框架',exterior:'外墙|外立面',insulation:'保温材料|隔热材料|保温棉',roofing:'屋顶|屋面',windows:'窗户|窗|门窗',flooring:'地板|地面材料',paint:'油漆|涂料',adhesives:'胶水|粘合剂',sealants:'密封胶|填缝',waterproofing:'防水材料|防水膜',plumbing:'水管|管道',lighting:'照明|灯泡',solar:'太阳能|光伏|储能'
+  structural:'结构|承重|框架',exterior:'外墙|外立面',insulation:'保温材料|隔热材料|保温棉',roofing:'屋顶|屋面',windows:'窗户|窗|门窗',flooring:'flooring|floors|revêtement de sol|地板|地面材料',paint:'油漆|涂料',adhesives:'胶水|粘合剂',sealants:'密封胶|填缝',waterproofing:'防水材料|防水膜',plumbing:'水管|管道',lighting:'照明|灯泡',solar:'太阳能|光伏|储能'
 };
 const intents = {
   compare:'compare|comparison|comparer|comparaison|difference|differences|different|differ|versus|vs|区别|差异|不同|对比|比较|哪个好|哪种好',
   pros_cons:'pros and cons|advantages|disadvantages|avantages|inconvenients|优缺点|优势|缺点',
   recommend:'recommend|choose|suitable|recommendation|choisir|conseiller|推荐|适合|怎么选|选哪个',
   explain:'what is|what are|explain|tell me|expliquer|介绍|是什么|解释|讲讲',
-  assessment:'assessment|my scores|my score|questionnaire|evaluation|mon bilan|my results|评估结果|问卷结果',
-  design:'my design|my selections|current design|mes choix|ma conception|我的设计|我的选择'
+  assessment:'assessment|my scores|my score|questionnaire|evaluation|mon bilan|mes résultats|my results|评估结果|问卷结果',
+  design:'my chosen|my selected|my current choices|my current selections|my home design|my design|my selections|current design|mes choix|ma conception|我的设计|我的选择'
 };
 const focuses = {
   environment:'environment|eco friendly|sustainable|ecologique|durable|环保|环境|可持续',
   thermal:'thermal|insulation|warm|heat|cold|thermique|chaleur|保温|隔热|冷|热',
-  moisture:'moisture|damp|wet|humidity|humidite|humide|潮湿|防潮|受潮',
+  moisture:'moisture|damp|dampness|wet|humidity|humidite|humide|潮湿|防潮|受潮',
   health:'health|indoor air|voc|sante|air interieur|健康|室内空气|甲醛',
   fire:'fire|flammable|feu|incendie|防火|耐火|燃烧',
   acoustic:'sound|noise|acoustic|bruit|acoustique|隔音|噪音',
@@ -66,7 +66,7 @@ export function recognizeQuestion(question) {
   const materials=[...new Set(spans.map(s=>s.name))];
   const systems=[...new Set([...spans.map(s=>s.system),...Object.entries(categories).filter(([id,value])=>[...(SYSTEM_KEYWORDS[id]||[]),...value.split('|')].some(a=>occurrences(q,a).length)).map(([id])=>id)])];
   const detectedIntents=keys(q,intents);
-  const intent=materials.length>=2?'compare':detectedIntents[0]||'explain';
+  const intent=materials.length>=2?'compare':detectedIntents.find(i=>i==='assessment'||i==='design')||detectedIntents[0]||'explain';
   const focus=keys(q,focuses);
   // Stable lookup key for the forthcoming authored answer library; input order stays above.
   const answerKey=JSON.stringify({subjects:[...(materials.length?materials:systems)].sort(),intent,focus:[...focus].sort()});

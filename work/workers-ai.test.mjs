@@ -147,3 +147,21 @@ test('external sources are server-owned, cited separately and added only for rel
   const unrelated=buildMessages('Compare cellulose and mineral wool',[],{});
   assert.ok(JSON.parse(unrelated.at(-1).content).references.every(r=>r.kind==='website'));
 });
+test('incomplete, unsupported and sensitive questions do not consume inference quota',async t=>{
+ let calls=0;
+ const {env,sqlite}=setup(t,async()=>{calls++;return {response:'Should not run.'}});
+ for(const [question,reason] of [['Compare cork','missing_comparison'],['How much does bamboo cost?','catalogue_pricing'],['Explain my assessment','no_evidence'],['Improve my current design','no_evidence'],['Is this asbestos?','safety'],['Who won the football game?','no_evidence']]){
+ const result=await answerWithWorkersAI(request(),env,body({question}));
+ assert.equal(result.mode,'guide',question);
+ assert.equal(result.reason,reason,question);
+ }
+ assert.equal(calls,0);
+ assert.equal(sqlite.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name='advisor_cf_usage'").get().n,0);
+});
+test('a simulated assessment answer receives the applicable evidence and a usable source',async t=>{
+ let seen;
+ const {env}=setup(t,async(_,input)=>{seen=JSON.parse(input.messages[1].content);return {response:'Review the thermostat settings first. [1]'}});
+ const result=await answerWithWorkersAI(request(),env,body({question:'Explain my assessment',context:{assessment:{energy:87}}}));
+ assert.equal(result.mode,'ai');assert.equal(seen.references[0].category,'energy');
+ assert.match(result.answer,/Heating and energy/);
+});
