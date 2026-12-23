@@ -270,3 +270,46 @@ export function projectGuide(plan, lang) {
   }
   return "";
 }
+
+// Build relative comparisons from matching catalogue units. Keep the actual
+// prices in pricingText(), outside the generative model.
+export function pricingEvidence(plan, lang) {
+  const comparisons = [];
+  for (let index = 0; index < plan.options.length; index++) {
+    const a = plan.options[index];
+    for (const b of plan.options.slice(index + 1)) {
+      if (a.system !== b.system) continue;
+      const first = installed.get(normalize(a.en))?.installedCentsPerSqFt;
+      const second = installed.get(normalize(b.en))?.installedCentsPerSqFt;
+      if (first && second) {
+        const overlap =
+          Math.max(first[0], second[0]) <= Math.min(first[1], second[1]);
+        comparisons.push(
+          a[lang] +
+            " / " +
+            b[lang] +
+            (overlap
+              ? ": installed ranges overlap. Compare bids at the same target R-value."
+              : ": compare installed bids for the same area."),
+        );
+      } else if (
+        !first &&
+        !second &&
+        a.purchase.per[0] === b.purchase.per[0] &&
+        a.purchase.cents !== b.purchase.cents
+      ) {
+        const [base, upgrade] =
+          a.purchase.cents < b.purchase.cents ? [a, b] : [b, a];
+        comparisons.push(
+          base[lang] +
+            " has a lower reference purchase cost than " +
+            upgrade[lang] +
+            " for the same unit. No payback data.",
+        );
+      }
+    }
+  }
+  if (comparisons.length) return comparisons.join(" ");
+  if (plan.pricing)
+    return "The site displays its own estimates. Do not compare unlike units.";
+}

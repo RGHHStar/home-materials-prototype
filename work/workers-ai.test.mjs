@@ -185,3 +185,49 @@ test('invalid citations or model prices are never shown and retain the same-unit
  assert.match(result.answer,/37\.5%/);assert.doesNotMatch(result.answer,/\$88|\[9\]/);
  }
 });
+test('six-turn regression: model authors the advice, server owns prices and arithmetic',async t=>{
+ const questions=['Compare cellulose and mineral wool insulation.','Which one is better for a cold Canadian winter?', "I'm building a house in Toronto with a limited budget. What materials would you recommend and why?",'What is the difference between double-pane and triple-pane windows?','Is the latter really worth it?','10'];
+ const replies=[
+ 'The ranges overlap. [1, 2]',
+ 'For a cold winter, compare both options at the same target R-value. Sources: 1, 2',
+ 'In Toronto, compare installed bids for your budget and start with double glazing. (Sources: 1, 2, 3)',
+ 'Double-pane windows cost less upfront. Triple glazing further reduces heat transfer. [1] [2]',
+ 'Given your budget, compare the extra cost with the improvement in comfort. [Sources: 1; 2] [5]'
+ ];
+ const prompts=[];
+ const {env}=setup(t,async(_,input)=>{
+   prompts.push(JSON.parse(input.messages[1].content)); return {response:replies[prompts.length-1]};
+ });
+ const history=[];
+ for(const [i,question] of questions.entries()){
+   const result=await answerWithWorkersAI(request(),env,body({question,history}));
+   if(i<5)assert.equal(result.mode,'ai',question+' '+result.check);
+   if(i===4){
+     assert.equal(result.sources[0].id,5);
+     assert.equal(result.answer.split('37.5%').length,2);
+     assert.equal(prompts[i].project.city,'Toronto');
+     assert.equal(prompts[i].project.budget,'limited');
+   }
+   if(i===5){assert.equal(result.reason,'catalogue_calculation');assert.match(result.answer,/1,500/)}
+   history.push({role:'user',content:question});
+ }
+ assert.equal(prompts.length,5);
+ for(const p of prompts)assert.doesNotMatch(JSON.stringify(p),/\$400|550|37\.5%|CAD \$/);
+ assert.match(prompts[3].pricing,/lower reference purchase cost/);
+});
+test('invalid source and invented figures have different, bounded diagnostics',async t=>{
+ for(const [response,check,detail] of [
+ ['Missing sources.','invalid_sources'],
+ ['Unknown. Sources: 1, 99','invalid_sources'],
+ ['Unclosed reference [1] [9','invalid_sources'],
+ ['Triple glazing costs $917. [1]','answer_policy','money_or_percentage'],
+ ['Triple glazing costs 917. [1]','answer_policy','numeric_cost'],
+ ['Guaranteed savings of 35%. [1]','answer_policy','money_or_percentage'],
+ ['A rating of 4/5. [1]','answer_policy','rating']
+ ]){
+   const {env}=setup(t,async()=>({response}));
+   const r=await answerWithWorkersAI(request(),env,body({question:'Compare double-pane and triple-pane windows'}));
+   assert.equal(r.mode,'fallback');assert.equal(r.check,check);assert.equal(r.detail,detail);
+   assert.match(r.answer,detail?/figures/:/citations/);assert.doesNotMatch(r.answer,/917|35%|Guaranteed/);
+ }
+});
