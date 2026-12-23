@@ -181,22 +181,12 @@ const housingLearningCopy = {
 };
 
 function housingEnergyChart(c, lang) {
-  const percent = n => lang === 'fr' ? `${n} %` : `${n}%`;
-  return `<figure class="learning-figure"><header><span class="learning-chart-number">01</span><div><h3>${c.energyChartTitle}</h3><p>${c.energyChartSub}</p></div></header>
-    <div class="learning-donut-layout"><svg class="learning-donut" viewBox="0 0 240 240" role="img" aria-labelledby="housing-energy-chart-title"><title id="housing-energy-chart-title">${c.energyAlt}</title><circle cx="120" cy="120" r="94" fill="none" stroke="#dce1d7" stroke-width="27"/><circle cx="120" cy="120" r="94" fill="none" stroke="#246b59" stroke-width="27" pathLength="100" stroke-dasharray="79 21" transform="rotate(-90 120 120)"/><text x="120" y="135" text-anchor="middle" fill="#173d36" font-size="45" font-weight="650">${percent(79)}</text></svg>
-    <div class="learning-chart-legend"><div><span class="learning-chart-key heating"></span><p><strong>${percent(79)} · ${c.heating}</strong><small>${c.heatingNote}</small></p></div><div><span class="learning-chart-key other"></span><p><strong>${percent(21)} · ${c.other}</strong><small>${c.otherNote}</small></p></div></div></div><figcaption>${c.energyCaption}</figcaption></figure>`;
+  return researchFigure('01', c.energyChartTitle, c.energyChartSub, lang === 'fr' ? 'energyFr' : 'energy', `${c.energyCaption}`);
 }
 
-function housingTrialChart(c) {
-  // Baseline-adjusted ratio 0.81 (95% CI 0.72–0.91), BMJ 2007 Table 4.
-  // The control is indexed to 100; this is not a before/after comparison.
-  return `<figure class="learning-figure"><header><span class="learning-chart-number">02</span><div><h3>${c.trialChartTitle}</h3><p>${c.trialChartSub}</p></div></header>
-    <div class="learning-trial" role="img" aria-label="${c.trialAlt}"><p class="learning-axis-caption">${c.trialAxis}</p>
-      <div class="learning-bar-label">${c.trialControl}<b>100</b></div><div class="learning-bar-track"><div class="learning-bar control" style="width:100%"></div></div>
-      <div class="learning-bar-label">${c.trialInsulated}<b>81</b></div><div class="learning-bar-track"><div class="learning-bar insulated" style="width:81%"></div><span class="learning-confidence" style="left:72%;width:19%"></span></div>
-      <div class="learning-chart-axis"><span>0</span><span>50</span><span>100</span></div>
-      <div class="learning-temperature"><strong>${c.trialCallout}</strong><span>${c.trialCalloutLabel}</span></div>
-    </div><figcaption>${c.trialCaption}</figcaption></figure>`;
+function housingTrialChart(c, lang) {
+  return researchFigure('02', c.trialChartTitle, c.trialChartSub, lang === 'fr' ? 'trialFr' : 'trial', `${c.trialCaption}`,
+    c.trialAxis, `<div class="rf-temp"><b>${c.trialCallout}</b> ${c.trialCalloutLabel}</div>`);
 }
 
 function renderSustainableHousingArticle(lang) {
@@ -205,7 +195,7 @@ function renderSustainableHousingArticle(lang) {
   container.innerHTML = `<header class="learning-story-header"><span class="learning-eyebrow">${c.eyebrow}</span><h1 id="sustainable-housing-title">${c.title}</h1><p class="learning-deck">${c.deck}</p><p class="learning-meta">${c.meta}</p></header>
     <div class="learning-prose">${c.introduction}
       <section><h2>${c.energyTitle}</h2>${c.energyText}${housingEnergyChart(c, lang)}${c.energyAfter}</section>
-      <section><h2>${c.healthTitle}</h2>${c.healthText}${housingTrialChart(c)}${c.healthAfter}</section>
+      <section><h2>${c.healthTitle}</h2>${c.healthText}${housingTrialChart(c, lang)}${c.healthAfter}</section>
       <section><h2>${c.materialsTitle}</h2>${c.materialsText}</section>
       <section><h2>${c.futureTitle}</h2>${c.futureText}</section>
       <section><h2>${c.conclusionTitle}</h2>${c.conclusion}</section>

@@ -197,11 +197,7 @@ const carbonArticleUI = {
 };
 
 function carbonShareFigure(ui, lang) {
-  const percent = number => `${number}${lang === 'fr' ? ' ' : ''}%`;
-  return `<figure class="learning-figure"><header><span class="learning-chart-number">01</span><div><h3>${ui.chartTitle}</h3><p>${ui.chartSubtitle}</p></div></header>
-    <div class="learning-donut-layout"><svg class="learning-donut" viewBox="0 0 240 240" role="img" aria-labelledby="carbon-share-chart-title"><title id="carbon-share-chart-title">${ui.chartAlt}</title><circle cx="120" cy="120" r="94" fill="none" stroke="#dce1d7" stroke-width="27"/><circle cx="120" cy="120" r="94" fill="none" stroke="#246b59" stroke-width="27" pathLength="100" stroke-dasharray="37 63" transform="rotate(-90 120 120)"/><text x="120" y="135" text-anchor="middle" fill="#173d36" font-size="45" font-weight="650">${percent(37)}</text></svg>
-    <div class="learning-chart-legend"><div><span class="learning-chart-key heating"></span><p><strong>${percent(37)} · ${ui.sector}</strong><small>${ui.sectorNote}</small></p></div><div><span class="learning-chart-key other"></span><p><strong>${percent(63)} · ${ui.other}</strong><small>${ui.otherNote}</small></p></div></div></div>
-    <figcaption>${ui.chartCaption} ${carbonLink(carbonArticleSources[0].url, ui.source)}.</figcaption></figure>`;
+  return researchFigure('01', ui.chartTitle, ui.chartSubtitle, lang === 'fr' ? 'carbonFr' : 'carbon', `${ui.chartCaption} ${carbonLink(carbonArticleSources[0].url, ui.source)}.`);
 }
 
 function carbonLifeFigure(ui) {

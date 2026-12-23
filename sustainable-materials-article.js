@@ -1,16 +1,6 @@
 /* User-supplied English article; figures follow the supplied EPA data and captions. */
-const materialDestinations = [
-  ['Aggregate', 313.07], ['Landfill', 143.78], ['Manufactured products', 131.59],
-  ['Fuel', 7.54], ['Compost and mulch', 2.46], ['Soil amendment', 1.89]
-];
-
 function sustainableMaterialsDestinations(title, subtitle, caption) {
-  // EPA 2018 table: thousands of U.S. short tons / 1,000 = millions.
-  // All bars use the same zero-based 0–350 scale; no minimum-width distortion.
-  return `<figure class="learning-figure materials-destinations"><header><span class="learning-chart-number">01</span><div><h3>${carbonEscape(title)}</h3><p>United States · 2018 · million U.S. short tons</p></div></header>
-    <div class="materials-bars">${materialDestinations.map(([label, value]) => `<div class="materials-bar-row"><div class="materials-bar-name">${label}</div><div class="materials-bar-plot"><div class="materials-bar${label === 'Landfill' ? ' landfill' : ''}" style="width:${value / 350 * 100}%"></div><strong class="materials-bar-value" style="left:${value / 350 * 100}%">${value.toFixed(2)}</strong></div></div>`).join('')}
-    <div class="materials-axis" aria-hidden="true">${[0,50,100,150,200,250,300,350].map(value => `<span style="left:${value / 350 * 100}%">${value}</span>`).join('')}</div><p class="materials-axis-unit">million U.S. short tons</p></div>
-    <figcaption>${indoorAirInline(caption)} ${carbonLink('https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/construction-and-demolition-debris-material', 'EPA · 2018 source table')}.</figcaption></figure>`;
+  return researchFigure('01', title, subtitle, 'debris', `${indoorAirInline(caption)} ${carbonLink('https://www.epa.gov/facts-and-figures-about-materials-waste-and-recycling/construction-and-demolition-debris-material', 'EPA · 2018 source table')}.`);
 }
 
 function sustainableMaterialsValue(title, subtitle, caption) {

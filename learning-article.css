@@ -104,3 +104,41 @@
   .learning-closing { font-size: 24px; padding-left: 18px; }
   .learning-temperature { gap: 12px; font-size: 14px; }
 }
+
+/* Quantitative figures. Keep text independent of SVG width on narrow screens. */
+.research-figure { background: #fff; border: 1px solid #ced8cd; border-top: 3px solid #246b59; }
+.research-figure h3, .rf-plot { font-family: "Times New Roman", Times, serif; font-weight: 700; color: #163a33; }
+.rf-plot { margin: 26px 0 16px; font-size: 18px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.rf-plot svg { display: block; overflow: visible; background: linear-gradient(to bottom, transparent 16px,#b5c3bd 16px 18px,transparent 18px); }
+.rf-plot .pine { fill: #a7dacb; stroke: #146250; color: #146250; }
+.rf-plot .sand { fill: #f7d9a4; stroke: #89551d; color: #80501c; }
+.rf-line, .rf-share { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; align-items: baseline; }
+.rf-line b { white-space: nowrap; }
+.rf-share { margin-bottom: 14px; }
+.rf-share div { flex: 1; }
+.rf-share div:last-child { text-align: right; }
+.rf-share b { display: block; font-size: 38px; }
+.rf-axis { display: flex; justify-content: space-between; margin: 4px 0 14px; font-size: 16px; }
+.rf-axis span { width: 0; display: flex; justify-content: center; }
+.rf-axis span:first-child { justify-content: start; }
+.rf-axis span:last-child { justify-content: end; }
+.rf-ref { text-align: right; color: #71471f; }
+.rf-ref::before { content: ""; display: inline-block; height: 1em; border-left: 3px dashed; vertical-align: middle; margin-right: 8px; }
+.rf-temp { background: #edf5ef; padding: 10px 14px; margin: 12px 0; }
+.rf-temp b { font-size: 24px; margin-right: 6px; }
+.rf-debris .rf-line { margin-top: 8px; }
+.rf-debris svg { background: linear-gradient(#f3f6f4,#f3f6f4) center / 100% 24px no-repeat; }
+.rf-plot details { margin-top: 16px; font-size: 16px; }
+.rf-plot summary { cursor: pointer; color: #165b49; padding-block: 10px; }
+.rf-plot table { width: 100%; border-collapse: collapse; font: inherit; }
+.rf-plot th, .rf-plot td { text-align: right; padding: 8px 4px; border-bottom: 1px solid #cfdbd5; }
+.rf-plot th:first-child { text-align: left; }
+.rf-plot thead { background: #eef3ef; }
+@media (max-width: 580px) {
+  .rf-plot { font-size: 16px; }
+  .rf-axis, .rf-plot details { font-size: 15px; }
+  .rf-line { flex-wrap: wrap; gap: 4px 8px; }
+  .rf-line b { margin-left: auto; }
+  .rf-share b { font-size: 30px; }
+}
+.rf-axis span, .rf-plot td { white-space: nowrap; }

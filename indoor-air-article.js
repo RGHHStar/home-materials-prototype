@@ -1,14 +1,7 @@
 /* User-supplied English article, preserved verbatim as the content source. */
 // The shared article helpers escape text and allow only HTTPS source links.
 function indoorAirMeasurements(title, subtitle, caption) {
-  // Mean ± one standard deviation, verified against Hult et al. (2015):
-  // https://pubmed.ncbi.nlm.nih.gov/25252109/ — not confidence intervals.
-  const groups = [['Low-emitting materials', 33, 22, 'insulated'], ['Conventional materials', 45, 30, 'control']];
-  return `<figure class="learning-figure"><header><span class="learning-chart-number">01</span><div><h3>${carbonEscape(title)}</h3><p>${carbonEscape(subtitle)}</p></div></header>
-    <div class="learning-trial">${groups.map(([label, mean, sd, color]) => `<div class="learning-bar-label"><span>${label}</span><b>${mean} µg/m³</b></div><div class="learning-bar-track" aria-hidden="true"><div class="learning-bar ${color}" style="width:${mean / 80 * 100}%"></div><span class="learning-confidence" style="left:${(mean - sd) / 80 * 100}%;width:${2 * sd / 80 * 100}%"></span></div>`).join('')}
-    <div class="learning-chart-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80 µg/m³</span></div>
-    <p class="indoor-air-variation">Standard deviation: 22 µg/m³ (low-emitting); 30 µg/m³ (conventional).</p></div>
-    <figcaption>${indoorAirInline(caption)} ${carbonLink('https://doi.org/10.1111/ina.12160', 'Hult et al. (2015)')}.</figcaption></figure>`;
+  return researchFigure('01', title, subtitle, 'air', `${indoorAirInline(caption)} ${carbonLink('https://doi.org/10.1111/ina.12160', 'Hult et al. (2015)')}.`);
 }
 
 function indoorAirPathway(title, labels, caption) {
