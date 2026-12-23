@@ -1,3 +1,4 @@
+import {scoreAssessment} from "./assessment-score.mjs";
 import { state, qs, qsa, t } from "./session.mjs";
 import { assessmentCategories, assessmentQuestions } from "./questions.mjs";
 function renderAssessment() {
@@ -67,35 +68,7 @@ function moveAssessment(direction) {
 }
 
 function showAssessmentResults() {
-  const scoredCategories = [
-    "energy",
-    "envelope",
-    "materials",
-    "indoor",
-    "water",
-    "circularity",
-  ];
-  const results = scoredCategories.map((categoryId) => {
-    const category = assessmentCategories[categoryId];
-    const selectedScores = assessmentQuestions
-      .filter((question) => question.category === categoryId)
-      .map(
-        (question) =>
-          question.options[state.assessmentAnswers[question.id]]?.[2],
-      )
-      .filter(Number.isFinite);
-    const score = selectedScores.reduce((sum, value) => sum + value, 0);
-    const max = selectedScores.length * 2;
-    return {
-      section: category,
-      score,
-      max,
-      percent: max ? Math.round((score / max) * 100) : 0,
-    };
-  });
-  const total = results.reduce((sum, item) => sum + item.score, 0);
-  const max = results.reduce((sum, item) => sum + item.max, 0);
-  const ratio = total / max;
+  const {results,ratio}=scoreAssessment(state.assessmentAnswers);
   const level = ratio <= 0.33 ? "Low" : ratio <= 0.66 ? "Moderate" : "High";
   const top = [...results].sort((a, b) => b.percent - a.percent).slice(0, 3);
   qs("#assessment-card").hidden = true;

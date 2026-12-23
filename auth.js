@@ -112,7 +112,7 @@
   function open(options = {}) {
     if(isConfigured()&&!clientPromise)getClient().catch(error=>report(error,'network'));
     reauthenticating=!!options.reauthenticate;
-    authContext=['survey','feedback'].includes(options.context)?options.context:'';
+    authContext=['survey','feedback','saves'].includes(options.context)?options.context:'';
     returnFocus=options.returnFocus instanceof HTMLElement ? options.returnFocus : $('auth-open');
     render(); if(!dialog.open)dialog.showModal(); if(!user || reauthenticating)$('auth-email').focus();
   }
@@ -169,6 +169,7 @@
       authContext='';resumeSurvey=true;
       if(dialog.open)dialog.close();
     }
+    if(user && authContext==='saves'){authContext='';if(dialog.open)dialog.close();}
     notifyAuth(!!previous && previous.id!==user?.id);
     if(user && authContext==='feedback'){
       const target=returnFocus || $('feedback-message');

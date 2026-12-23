@@ -9,7 +9,7 @@
     "build": "node scripts/build.mjs",
     "test": "node --test \"work/*.test.mjs\"",
     "preview": "node scripts/build.mjs && node work/survey-preview.mjs",
-    "smoke": "node scripts/smoke.mjs && node work/check-surveys.mjs && node work/check-inbox.mjs && node work/check-auth-return.mjs && node work/check-performance.mjs && node work/check-auth-client.mjs && node work/check-phase4.mjs",
+    "smoke": "node scripts/smoke.mjs && node work/check-surveys.mjs && node work/check-inbox.mjs && node work/check-auth-return.mjs && node work/check-performance.mjs && node work/check-auth-client.mjs && node work/check-phase4.mjs && node work/check-saves.mjs",
     "check": "pnpm test && node work/check-catalog.mjs && pnpm build && pnpm smoke"
   },
   "devDependencies": {

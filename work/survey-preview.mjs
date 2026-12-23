@@ -1,3 +1,4 @@
+import {accountSaves} from '../functions/_saves.mjs';
 // Isolated local preview: no cloud credentials, no email, no production writes.
 import {summarizeUsers} from '../functions/_admin/user-stats.mjs';
 import {onRequest} from '../functions/api/advisor.js';
@@ -14,6 +15,7 @@ database.exec(await readFile(path.join(root,'migrations/0004_surveys.sql'),'utf8
 if(!database.prepare("PRAGMA table_info(survey_responses)").all().some(c=>c.name==='user_id')){
  database.exec(await readFile(path.join(root,'migrations/0005_survey_accounts.sql'),'utf8'));
 }
+database.exec(await readFile(path.join(root,'migrations/0006_account_saves.sql'),'utf8'));
 const localAccount=async auth=>auth==='Bearer local-demo'?{
  id:'00000000-0000-4000-8000-000000000001',email:'demo@example.invalid',email_confirmed_at:'2026-01-01'
 }:null;
@@ -28,10 +30,10 @@ const server=http.createServer(async(req,res)=>{
    const users=Array.from({length:12},(_,i)=>({id:'demo-'+i,email_confirmed_at:new Date(Date.now()-i*86400000).toISOString()}));
    res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(summarizeUsers(users)));return;
   }
-  if(['/api/advisor','/api/local-surveys','/api/surveys'].includes(url.pathname)){
+  if(['/api/saves','/api/advisor','/api/local-surveys','/api/surveys'].includes(url.pathname)){
    const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>(url.pathname==='/api/advisor'?40000:SURVEY_MAX_BYTES)){res.writeHead(413).end();return}chunks.push(chunk)}
    const request=new Request(url,{method:req.method,headers:req.headers,...(!['GET','HEAD'].includes(req.method)?{body:Buffer.concat(chunks)}:{})});
-   const result=url.pathname==='/api/advisor'?await onRequest({request,env:{}}):url.pathname==='/api/local-surveys'?await adminSurveys(request,{DB,ALLOW_REMOTE_WRITES:true}):await publicSurveys(request,DB,localAccount);
+   const result=url.pathname==='/api/saves'?await accountSaves(request,DB,localAccount):url.pathname==='/api/advisor'?await onRequest({request,env:{}}):url.pathname==='/api/local-surveys'?await adminSurveys(request,{DB,ALLOW_REMOTE_WRITES:true}):await publicSurveys(request,DB,localAccount);
    res.writeHead(result.status,Object.fromEntries(result.headers)).end(await result.text());return;
   }
   if(url.pathname.startsWith('/api/')){res.writeHead(503,{'Content-Type':'application/json'}).end('{"error":"preview_only"}');return}

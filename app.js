@@ -1,3 +1,4 @@
+import { initSaves } from "./src/saves.mjs";
 import { collectContext } from "./src/advisor-context.mjs";
 import { state, qs, qsa } from "./src/session.mjs";
 import { applyLanguage, routeTo, locationFromHash } from "./src/router.mjs";
@@ -50,3 +51,5 @@ window.addEventListener("popstate", () => {
   state.planSystem = nextLocation.planSystem;
   routeTo(nextLocation.route, "none", { preservePlan: true });
 });
+
+initSaves();
