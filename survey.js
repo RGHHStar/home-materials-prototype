@@ -67,6 +67,24 @@
   }
   const actions=element('div','survey-actions'),submit=element('button','survey-primary',t('submit'));submit.type='submit';actions.append(submit);form.prepend(element('p','survey-footnote',t('privacy')));form.append(actions);render();
  }
+ // The account, not only this browser, remembers that it has been shown a survey.
+ async function account(method,body){
+  const token=await auth?.getAccessToken();
+  if(!token)return null;
+  const r=await fetch('/api/surveys',{method,headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(10000)});
+  return r.ok?r.json():null;
+ }
+ const remember=()=>account('PUT',{surveyId:invitation.id}).catch(()=>{});
+ // A returning visitor's session takes a moment to restore after the page loads.
+ const restored=()=>new Promise(done=>{
+  let saved=false;try{saved=Object.keys(localStorage).some(key=>/^sb-.+-auth-token$/.test(key))}catch{}
+  if(auth?.isSignedIn()||!saved)return done();
+  window.addEventListener('everdwell:auth-change',done,{once:true});setTimeout(done,4000);
+ });
+ async function shownElsewhere(){
+  await restored();
+  try{const own=(await account('GET'))?.survey;return !!own&&own.id===invitation.id&&(own.seen||own.answered)}catch{return false}
+ }
  function login(){
   dismiss();
   auth.open({context:'survey',returnFocus:entry,reauthenticate:auth.isSignedIn()});
@@ -95,7 +113,7 @@
   document.documentElement.style.overflow='hidden';
   if(!survey.questions)view='invite';else if(view==='hint')view='form';
   render();dialog.showModal();title.focus();put('ed-survey-seen-'+survey.id,'1');
-  if(auth?.isSignedIn()&&!survey.questions)loadQuestions();
+  if(auth?.isSignedIn()){remember();if(!survey.questions)loadQuestions()}
  }
  function dismiss(){dialog.close()}
  function requestClose(){if(busy)return;if(['form','invite'].includes(view)&&!get('ed-survey-hint')){returnView=view;view='hint';render();title.focus()}else {if(view==='hint')put('ed-survey-hint','1');dismiss()}}
@@ -147,13 +165,13 @@
    form.replaceChildren();survey=invitation;view='invite';render();
   }
   if(auth?.isSignedIn()&&auth.takeSurveyReturn?.()){
-   if(dialog.open)loadQuestions();else open();
+   if(dialog.open){remember();loadQuestions()}else open();
   }else if(dialog.open&&view==='invite'&&auth?.isSignedIn())loadQuestions();
  }
  window.addEventListener('everdwell:auth-change',syncAccount);
  // One public invitation check. Only a signed-in user receives questions.
  async function start(){try{const r=await fetch('/api/surveys',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)return;const data=await r.json();if(!data.survey)return;invitation=survey=data.survey;view='invite';render();entry.hidden=false;syncAccount();
-  if(!dialog.open&&!get('ed-survey-seen-'+survey.id)){
+  if(!dialog.open&&!get('ed-survey-seen-'+survey.id)&&!await shownElsewhere()){
    const showWhenFree=()=>{if(document.querySelector('dialog[open]')||document.visibilityState!=='visible')return;observer.disconnect();document.removeEventListener('visibilitychange',showWhenFree);open()};
    const observer=new MutationObserver(showWhenFree);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});document.addEventListener('visibilitychange',showWhenFree);showWhenFree();
   }}catch{/* Survey availability must never block the main site. */}}

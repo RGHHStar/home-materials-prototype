@@ -11,7 +11,7 @@ async function asAccount(req,db,account){
  return publicSurveys(req,db,async()=>verified(account||id()));
 }
 const draft=()=>({title:'Your experience',description:'A short survey',questions:[{id:id(),type:'rating',label:'Rate your visit',required:true},{id:id(),type:'multiple',label:'Useful tools',required:false,options:['Materials','Assessment']},{id:id(),type:'text',label:'Ideas',required:false}]});
-function setup(){const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('../migrations/0004_surveys.sql',import.meta.url),'utf8'));sqlite.exec(readFileSync('migrations/0005_survey_accounts.sql','utf8'));return {DB:{async query(sql,p){return sqlite.prepare(sql).all(...p)}},ALLOW_REMOTE_WRITES:true}}
+function setup(){const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('../migrations/0004_surveys.sql',import.meta.url),'utf8'));sqlite.exec(readFileSync('migrations/0005_survey_accounts.sql','utf8'));sqlite.exec(readFileSync('migrations/0007_survey_seen.sql','utf8'));sqlite.exec(readFileSync('migrations/0007_survey_seen.sql','utf8'));return {DB:{async query(sql,p){return sqlite.prepare(sql).all(...p)}},ALLOW_REMOTE_WRITES:true}}
 const request=(body,path='/api/admin/surveys',method=body?'POST':'GET')=>new Request('https://example.test'+path,{method,headers:{'Content-Type':'application/json',Origin:'https://example.test'},...(body?{body:JSON.stringify(body)}:{})});
 async function saved(env,d=draft()){const key=id();assert.equal((await adminSurveys(request({action:'save',id:key,version:0,draft:d}),env)).status,200);return {key,d}}
 test('draft is private; publish snapshot is immutable; close retains answers',async()=>{

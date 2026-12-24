@@ -16,6 +16,7 @@ if(!database.prepare("PRAGMA table_info(survey_responses)").all().some(c=>c.name
  database.exec(await readFile(path.join(root,'migrations/0005_survey_accounts.sql'),'utf8'));
 }
 database.exec(await readFile(path.join(root,'migrations/0006_account_saves.sql'),'utf8'));
+database.exec(await readFile(path.join(root,'migrations/0007_survey_seen.sql'),'utf8'));
 const localAccount=async auth=>auth==='Bearer local-demo'?{
  id:'00000000-0000-4000-8000-000000000001',email:'demo@example.invalid',email_confirmed_at:'2026-01-01'
 }:null;

@@ -37,7 +37,7 @@ function browserBundle(src){
 }
 const verified=new Map();
 for(const name of files){
-  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
+  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|(?:privacy|terms)\.html|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);

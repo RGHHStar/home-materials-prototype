@@ -1,0 +1,228 @@
+{
+ "privacy": {
+  "en": {
+   "intro": "This policy explains what the EverDwell app and website collect, why, who helps us process it, and how you can delete it. We do not sell personal information, show advertising, or track you across other apps and websites.",
+   "sections": [
+    {
+     "title": "What we collect",
+     "items": [
+      "Account: your email address and an account ID. If you sign in with Google or Apple, they confirm your identity and may also give us your name and profile picture. We never see your Google or Apple password. Apple lets you hide your real email address.",
+      "Things you choose to save: your home design and the answers and date of each home assessment you save.",
+      "Survey answers: your answers, language and verified email address.",
+      "Feedback: your message, the subject you chose, your language and email address, and any emails we send you about it.",
+      "AI advisor: your question, up to five previous questions, the materials in your design and a summary of your assessment scores. This is sent only after you agree.",
+      "Technical information: our hosting providers process IP addresses and basic request details to deliver and protect the service. We use scrambled (hashed) versions of IP addresses to limit abuse."
+     ]
+    },
+    {
+     "title": "What stays on your device",
+     "text": "Until you sign in and save, your design and assessment stay on your device. Your sign-in session, language and consent choices are also stored there. Signing out removes the design and assessment from the device."
+    },
+    {
+     "title": "Why we use it",
+     "items": [
+      "To sign you in and keep your saved work the same on the app and website",
+      "To answer feedback and questions",
+      "To understand survey results and improve EverDwell",
+      "To prevent abuse and keep the service secure"
+     ]
+    },
+    {
+     "title": "Who can see it",
+     "text": "The EverDwell administrators can see feedback and survey answers together with the email address of the account that sent them. We use these service providers, who process information for us:",
+     "items": [
+      "Supabase: accounts and sign-in",
+      "Cloudflare: website hosting, database and the AI model that answers advisor questions",
+      "Google: Google sign-in and email through Gmail",
+      "Apple: Sign in with Apple and distribution of the app"
+     ]
+    },
+    {
+     "title": "Where it is processed",
+     "text": "Our providers may process information outside your province or country, including in the United States, where local laws apply to it. We may also disclose information when the law requires it."
+    },
+    {
+     "title": "How long we keep it",
+     "text": "We keep account information, saved work, survey answers and feedback until you delete your account or ask us to delete them. EverDwell does not save advisor conversations. Hashed IP records used for limits are cleared after a few days. Backups and security logs held by our providers may last for a limited time after that."
+    },
+    {
+     "title": "Your choices",
+     "items": [
+      "Delete your account in the app under Account, then Delete account. This also deletes your saved work, survey answers and feedback.",
+      "Ask us for a copy of your information, or ask us to correct or delete it, by email.",
+      "Stop sharing with the AI advisor at any time from the advisor screen.",
+      "Use most of EverDwell without an account."
+     ]
+    },
+    {
+     "title": "Children",
+     "text": "EverDwell is not directed to children under 14, and we do not knowingly collect their information. If you believe a child has given us information, contact us and we will delete it."
+    },
+    {
+     "title": "Changes and contact",
+     "text": "If we make an important change to this policy, we will update the date above and ask you to accept it again when needed. For any privacy question or complaint, write to everdwellsupport@gmail.com. You may also contact the privacy regulator where you live."
+    }
+   ]
+  },
+  "fr": {
+   "intro": "Cette politique explique ce que l’application et le site EverDwell recueillent, pourquoi, qui nous aide à traiter ces renseignements et comment les supprimer. Nous ne vendons pas de renseignements personnels, n’affichons pas de publicité et ne vous suivons pas dans d’autres applications ou sites.",
+   "sections": [
+    {
+     "title": "Ce que nous recueillons",
+     "items": [
+      "Compte : votre adresse courriel et un identifiant de compte. Si vous vous connectez avec Google ou Apple, ces services confirment votre identité et peuvent aussi nous transmettre votre nom et votre photo de profil. Nous ne voyons jamais votre mot de passe Google ou Apple. Apple vous permet de masquer votre véritable adresse courriel.",
+      "Ce que vous choisissez d’enregistrer : votre projet de maison ainsi que les réponses et la date de chaque évaluation enregistrée.",
+      "Questionnaires : vos réponses, votre langue et votre adresse courriel vérifiée.",
+      "Commentaires : votre message, le sujet choisi, votre langue, votre adresse courriel et les courriels que nous vous envoyons à ce sujet.",
+      "Conseiller IA : votre question, jusqu’à cinq questions précédentes, les matériaux de votre projet et un résumé des résultats de votre évaluation. Ces éléments ne sont transmis qu’avec votre accord.",
+      "Renseignements techniques : nos hébergeurs traitent les adresses IP et les détails de base des requêtes pour fournir et protéger le service. Nous utilisons des versions brouillées (hachées) des adresses IP pour limiter les abus."
+     ]
+    },
+    {
+     "title": "Ce qui reste sur votre appareil",
+     "text": "Tant que vous n’êtes pas connecté et n’avez rien enregistré, votre projet et votre évaluation restent sur votre appareil. Votre session, votre langue et vos choix de consentement y sont aussi conservés. La déconnexion retire le projet et l’évaluation de l’appareil."
+    },
+    {
+     "title": "Pourquoi nous les utilisons",
+     "items": [
+      "Vous connecter et garder votre travail identique dans l’application et sur le site",
+      "Répondre aux commentaires et aux questions",
+      "Comprendre les résultats des questionnaires et améliorer EverDwell",
+      "Prévenir les abus et assurer la sécurité du service"
+     ]
+    },
+    {
+     "title": "Qui peut les voir",
+     "text": "Les administrateurs d’EverDwell peuvent voir les commentaires et les réponses aux questionnaires avec l’adresse courriel du compte qui les a envoyés. Nous faisons appel aux fournisseurs suivants, qui traitent des renseignements pour nous :",
+     "items": [
+      "Supabase : comptes et connexion",
+      "Cloudflare : hébergement du site, base de données et modèle d’IA qui répond aux questions",
+      "Google : connexion avec Google et courriels par Gmail",
+      "Apple : connexion avec Apple et distribution de l’application"
+     ]
+    },
+    {
+     "title": "Où ils sont traités",
+     "text": "Nos fournisseurs peuvent traiter des renseignements à l’extérieur de votre province ou de votre pays, notamment aux États-Unis, où les lois locales s’appliquent. Nous pouvons aussi communiquer des renseignements lorsque la loi l’exige."
+    },
+    {
+     "title": "Durée de conservation",
+     "text": "Nous conservons les renseignements du compte, le travail enregistré, les réponses aux questionnaires et les commentaires jusqu’à ce que vous supprimiez votre compte ou nous demandiez de les supprimer. EverDwell n’enregistre pas les conversations avec le conseiller. Les adresses IP hachées servant aux limites sont effacées après quelques jours. Les sauvegardes et journaux de sécurité de nos fournisseurs peuvent subsister pendant une durée limitée."
+    },
+    {
+     "title": "Vos choix",
+     "items": [
+      "Supprimer votre compte dans l’application : Compte, puis Supprimer le compte. Votre travail enregistré, vos réponses et vos commentaires sont aussi supprimés.",
+      "Nous demander par courriel une copie de vos renseignements, leur correction ou leur suppression.",
+      "Cesser à tout moment le partage avec le conseiller IA depuis son écran.",
+      "Utiliser la plus grande partie d’EverDwell sans compte."
+     ]
+    },
+    {
+     "title": "Enfants",
+     "text": "EverDwell ne s’adresse pas aux enfants de moins de 14 ans et nous ne recueillons pas sciemment leurs renseignements. Si vous pensez qu’un enfant nous en a transmis, écrivez-nous et nous les supprimerons."
+    },
+    {
+     "title": "Modifications et contact",
+     "text": "En cas de changement important, nous mettrons à jour la date ci-dessus et redemanderons votre accord au besoin. Pour toute question ou plainte, écrivez à everdwellsupport@gmail.com. Vous pouvez aussi vous adresser à l’autorité de protection de la vie privée de votre lieu de résidence."
+    }
+   ]
+  }
+ },
+ "terms": {
+  "en": {
+   "intro": "These terms apply when you use the EverDwell app or website. By creating an account, you agree to them.",
+   "sections": [
+    {
+     "title": "What EverDwell is",
+     "text": "EverDwell is a free educational guide to more sustainable homes. Scores, assessments, prices and AI answers are general estimates. They do not replace a building inspection, energy audit, medical advice, contractor quote or building code. Check important decisions with a qualified professional."
+    },
+    {
+     "title": "Your account",
+     "text": "Use an email address you control and keep access to it secure. You are responsible for what is done through your account. If you are under the age of majority where you live, use EverDwell with the permission of a parent or guardian."
+    },
+    {
+     "title": "Using EverDwell fairly",
+     "text": "Please do not:",
+     "items": [
+      "break the law or harm other people through the service",
+      "try to access other people’s accounts or information",
+      "overload, disrupt or copy the service with automated tools",
+      "send abusive content, or passwords and other sensitive information, in feedback, surveys or AI questions"
+     ]
+    },
+    {
+     "title": "What you send us",
+     "text": "Your content stays yours. You allow us to store and use it to run EverDwell, answer you and improve the service. We may use ideas from feedback without owing payment."
+    },
+    {
+     "title": "AI advisor",
+     "text": "AI answers can be wrong or incomplete. Do not rely on them alone for safety, structural, electrical, legal or health decisions."
+    },
+    {
+     "title": "Our content and other sites",
+     "text": "EverDwell’s own text and design belong to EverDwell. Photos belong to their creators and are listed under Photo credits. We link to other websites but do not control them."
+    },
+    {
+     "title": "Changes and ending",
+     "text": "We may change or stop parts of the service. You can stop using EverDwell or delete your account at any time. We may suspend an account that breaks these terms. If these terms change in an important way, we will ask you to accept them again."
+    },
+    {
+     "title": "Responsibility",
+     "text": "EverDwell is provided as it is, without a promise that it will always be available or free of errors. To the extent the law allows, we are not responsible for losses that come from relying on its general information. Nothing here removes rights that the law gives you."
+    },
+    {
+     "title": "Contact",
+     "text": "Questions about these terms: everdwellsupport@gmail.com."
+    }
+   ]
+  },
+  "fr": {
+   "intro": "Ces conditions s’appliquent lorsque vous utilisez l’application ou le site EverDwell. En créant un compte, vous les acceptez.",
+   "sections": [
+    {
+     "title": "Ce qu’est EverDwell",
+     "text": "EverDwell est un guide éducatif gratuit sur les maisons plus durables. Les scores, évaluations, prix et réponses de l’IA sont des estimations générales. Ils ne remplacent pas une inspection, un audit énergétique, un avis médical, la soumission d’un entrepreneur ou le code du bâtiment. Vérifiez les décisions importantes auprès d’un professionnel qualifié."
+    },
+    {
+     "title": "Votre compte",
+     "text": "Utilisez une adresse courriel qui vous appartient et protégez-en l’accès. Vous êtes responsable de ce qui est fait avec votre compte. Si vous n’avez pas atteint l’âge de la majorité là où vous vivez, utilisez EverDwell avec la permission d’un parent ou tuteur."
+    },
+    {
+     "title": "Bon usage",
+     "text": "Il ne faut pas :",
+     "items": [
+      "enfreindre la loi ou nuire à autrui au moyen du service",
+      "tenter d’accéder aux comptes ou aux renseignements d’autres personnes",
+      "surcharger, perturber ou copier le service avec des outils automatisés",
+      "envoyer des contenus abusifs, des mots de passe ou d’autres renseignements sensibles dans les commentaires, les questionnaires ou les questions à l’IA"
+     ]
+    },
+    {
+     "title": "Ce que vous nous envoyez",
+     "text": "Votre contenu vous appartient. Vous nous autorisez à le conserver et à l’utiliser pour faire fonctionner EverDwell, vous répondre et améliorer le service. Nous pouvons utiliser les idées de vos commentaires sans rémunération."
+    },
+    {
+     "title": "Conseiller IA",
+     "text": "Les réponses de l’IA peuvent être fausses ou incomplètes. Ne vous y fiez pas uniquement pour des décisions de sécurité, de structure, d’électricité, de droit ou de santé."
+    },
+    {
+     "title": "Notre contenu et les autres sites",
+     "text": "Les textes et la conception propres à EverDwell appartiennent à EverDwell. Les photos appartiennent à leurs auteurs et figurent dans Sources des photos. Nous proposons des liens vers d’autres sites que nous ne contrôlons pas."
+    },
+    {
+     "title": "Modifications et fin",
+     "text": "Nous pouvons modifier ou interrompre des parties du service. Vous pouvez cesser d’utiliser EverDwell ou supprimer votre compte à tout moment. Nous pouvons suspendre un compte qui enfreint ces conditions. En cas de changement important, nous redemanderons votre accord."
+    },
+    {
+     "title": "Responsabilité",
+     "text": "EverDwell est fourni tel quel, sans garantie de disponibilité permanente ni d’absence d’erreurs. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes liées à l’utilisation de ses informations générales. Rien ici ne supprime les droits que la loi vous accorde."
+    },
+    {
+     "title": "Contact",
+     "text": "Questions sur ces conditions : everdwellsupport@gmail.com."
+    }
+   ]
+  }
+ }
+}

@@ -55,7 +55,7 @@ export async function publicSurveys(request,DB,verify=verifyAccount){
  if(!DB)return reply(503,{error:'database_not_configured'});
  try{
   const auth=request.headers.get('Authorization');
-  if(!['GET','POST'].includes(request.method))return reply(405,{error:'method_not_allowed'});
+  if(!['GET','POST','PUT'].includes(request.method))return reply(405,{error:'method_not_allowed'});
   if(request.method==='GET'&&!auth){
    const [row]=await DB.query("SELECT id,json_extract(published,'$.title') AS title,published_at AS publishedAt FROM surveys WHERE active=1",[]);
    return reply(200,{survey:row||null});
@@ -69,8 +69,14 @@ export async function publicSurveys(request,DB,verify=verifyAccount){
    const [row]=await DB.query('SELECT id,published,published_at FROM surveys WHERE active=1',[]);
    if(!row)return reply(200,{survey:null});
    const [saved]=await DB.query('SELECT 1 FROM survey_responses WHERE survey_id=? AND user_id=?',[row.id,user.id]);
+   const [shown]=await DB.query('SELECT 1 FROM survey_seen WHERE survey_id=? AND user_id=?',[row.id,user.id]);
    const {title,...fields}=JSON.parse(row.published);
-   return reply(200,{survey:{id:row.id,title,publishedAt:row.published_at,answered:!!saved,...(saved?{}:fields)}});
+   return reply(200,{survey:{id:row.id,title,publishedAt:row.published_at,answered:!!saved,seen:!!saved||!!shown,...(saved?{}:fields)}});
+  }
+  if(request.method==='PUT'){
+   let shown;try{shown=await readBody(request);if(!uuid.test(shown?.surveyId))fail()}catch(error){return bodyError(error)}
+   await DB.query('INSERT INTO survey_seen(survey_id,user_id) SELECT id,? FROM surveys WHERE id=? AND active=1 ON CONFLICT DO NOTHING',[user.id,shown.surveyId]);
+   return reply(200,{ok:true});
   }
   let input;try{input=await readBody(request);if(!uuid.test(input?.surveyId)||!uuid.test(input?.requestId)||!['en','fr'].includes(input.locale))fail()}catch(error){return bodyError(error)}
   input.userId=user.id;
