@@ -17,14 +17,14 @@
   const translations = {
     en: {
       launcher:"Ask EverDwell",title:"EverDwell Advisor",connected:"Cloudflare AI response",ready:"Ask a question to start",guide:"Catalogue reference · not AI",fallback:"AI unavailable · reference only",loading:"Connecting…",
-      greeting:"Your home, better informed.",intro:"Compare building materials, explore greener options and get advice based on your current home design.",
+      eyebrow:"Home guidance",greeting:"Ask about materials for your home",intro:"Compare building materials, explore greener options and get advice based on your current home design.",
       suggestions:["Compare cellulose and mineral wool", "Low-VOC paint options", "Best sustainable roofing", "Improve my current design"],
       placeholder:"Ask about your home or materials…",thinking:"Reviewing your question…",offline:"The advisor could not connect. Your question is still in the input; please try again.",you:"You",guideHint:"Catalogue guidance, not live AI. Questions and selected materials are processed by this site; chat is kept only in this tab. Reference scores and prices need professional verification.",limit:"This conversation has reached 30 questions. Clear it to start again.",
-      hint:"AI mode: Cloudflare processes your question, short chat history, selected materials and assessment summary. This site does not save chat. Do not include personal details. Verify professional advice.",reset:"Clear conversation",dismiss:"Close AI advisor",send:"Send question",hello:"Hi! Ask me anything about sustainable-home materials.",
+      hint:"AI mode: Cloudflare processes your question, short chat history, selected materials and assessment summary. This site does not save chat. Do not include personal details. Verify professional advice.",reset:"Clear conversation",dismiss:"Close AI advisor",send:"Send question",hello:"Ask me anything about sustainable-home materials.",
     },
     fr: {
       launcher:"Demander à EverDwell",title:"Conseiller EverDwell",connected:"Réponse de Cloudflare AI",ready:"Posez une question pour commencer",guide:"Référence du catalogue · sans IA",fallback:"IA indisponible · référence seulement",loading:"Connexion…",
-      greeting:"Mieux connaître votre maison.",intro:"Comparez les matériaux, explorez des options écologiques et obtenez des conseils adaptés à votre projet.",
+      eyebrow:"Conseils pour la maison",greeting:"Vos questions sur les matériaux",intro:"Comparez les matériaux, explorez des options écologiques et obtenez des conseils adaptés à votre projet.",
       suggestions:["Comparer la cellulose et la laine minérale", "Peintures à faible COV", "Une toiture plus durable", "Améliorer ma conception actuelle"],
       placeholder:"Question sur la maison ou les matériaux…",thinking:"J'examine votre question…",offline:"Le conseiller ne peut pas se connecter. Votre question reste dans le champ ; réessayez.",you:"Vous",guideHint:"Guide du catalogue, sans IA en ligne. Ce site traite vos questions et choix de matériaux ; la conversation reste dans cet onglet. Vérifiez les scores et prix auprès de professionnels.",limit:"Cette conversation a atteint 30 questions. Effacez-la pour recommencer.",
       hint:"Mode IA : Cloudflare traite la question, un court historique, les matériaux choisis et le bilan. Ce site ne conserve pas la conversation. Évitez les données personnelles. Consultez des professionnels.",reset:"Effacer la conversation",dismiss:"Fermer le conseiller",send:"Envoyer",hello:"Bonjour ! Posez vos questions sur les matériaux pour une maison durable.",
@@ -104,7 +104,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
     transcript.replaceChildren();
     const welcome = document.createElement("section");
     welcome.className="ed-agent-welcome";
-    const eyebrow=document.createElement("span");eyebrow.className="ed-agent-eyebrow";eyebrow.textContent="EVERDWELL · HOME GUIDANCE";
+    const eyebrow=document.createElement("span");eyebrow.className="ed-agent-eyebrow";eyebrow.textContent=copy().eyebrow;
     const greeting=document.createElement("h3");greeting.id="ed-agent-greeting";greeting.textContent=copy().greeting;
     const intro=document.createElement("p");intro.id="ed-agent-intro";intro.textContent=copy().intro;
     welcome.append(eyebrow,greeting,intro);transcript.append(welcome);

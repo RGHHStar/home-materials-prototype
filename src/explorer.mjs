@@ -5,6 +5,7 @@ import {
   planSystemImages,
   planRatingCategories,
   planImageFor,
+  planSampleFor,
 } from "./material-view.mjs";
 function renderPlan() {
   const systemsView = qs("#plan-systems-view");
@@ -30,8 +31,8 @@ function renderPlan() {
     `<button type="button" data-plan-root>${t("planRoot")}</button>${active ? `<span class="breadcrumb-chevron" aria-hidden="true"></span><b>${active[state.lang]}</b>` : ""}`;
   qs("#plan-system-grid").innerHTML = planSystems
     .map(
-      (system, index) =>
-        `<button type="button" class="plan-system-card" data-plan-system="${system.id}"><span class="plan-system-number">${String(index + 1).padStart(2, "0")}</span><span><b>${system[state.lang]}</b><small>${t("optionCount")(system.items.length)}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
+      (system) =>
+        `<button type="button" class="plan-system-card" data-plan-system="${system.id}"><img src="${planSampleFor(system)}" width="88" height="88" loading="lazy" decoding="async" alt=""><span><b>${system[state.lang]}</b><small>${t("optionCount")(system.items.length)}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
     )
     .join("");
   if (!active) return;

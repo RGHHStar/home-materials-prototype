@@ -4,8 +4,8 @@
   --panel-radius: 22px;
   --control-gap: 8px;
   --control-target: 44px;
-  --focus-ring: #237456;
-  --control-hover: #dce8e1;
+  --focus-ring: var(--green);
+  --control-hover: var(--green-soft);
   --backdrop: rgb(12 31 25 / 54%);
 }
 :is(
@@ -33,7 +33,7 @@
   .close
 ):hover {
   background: var(--control-hover);
-  color: #173f2d;
+  color: var(--ink);
 }
 :is(button, a, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -88,21 +88,21 @@ button > .ui-icon {
 }
 
 /* Account saves */
-.save-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:18px 22px;margin:0 auto 24px;background:#f1f6f2;border:1px solid #d6e4db;border-radius:20px;color:#153e33;max-width:1400px}
+.save-panel{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:18px 22px;margin:0 auto 24px;background:var(--stone);border:1px solid var(--line);border-radius:16px;color:var(--ink);max-width:1400px}
 #save-assessment{max-width:940px}
-.save-panel .save-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#dfede4;color:#246248}
+.save-panel .save-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green-soft);color:var(--green)}
 .save-panel strong,.save-panel span{display:block;line-height:1.45}
-.save-panel strong{font-size:16px;font-weight:650}
-.save-panel span{font-size:14px;color:#486158;margin-top:3px}
+.save-panel strong{font-size:16px;font-weight:600}
+.save-panel span{font-size:14px;color:var(--muted);margin-top:3px}
 .save-actions,.save-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.save-panel button{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 16px;border:1px solid #b5cebf;border-radius:12px;background:transparent;color:#183f33;cursor:pointer}
-.save-panel .save-main{background:#164638;border-color:#164638;color:white}
-.save-panel button:hover:enabled{background:#dcebe1}
-.save-panel .save-main:hover:enabled{background:#23674e}
+.save-panel button{font:inherit;font-weight:600;font-size:14px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}
+.save-panel .save-main{background:var(--green-deep);border-color:var(--green-deep);color:white}
+.save-panel button:hover:enabled{background:var(--green-soft)}
+.save-panel .save-main:hover:enabled{background:var(--green)}
 .save-panel button:disabled{opacity:.55;cursor:default}
 .save-list{grid-column:1/-1}
 .save-list:empty{display:none}
-.save-row{border-top:1px solid #cddfd2;padding:14px 0 4px}
+.save-row{border-top:1px solid var(--line);padding:14px 0 4px}
 .save-row>div{flex:1 1 180px}
 @media(max-width:850px){
  .save-panel{grid-template-columns:auto 1fr;gap:12px;padding:16px}

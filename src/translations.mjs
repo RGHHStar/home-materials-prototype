@@ -37,13 +37,13 @@ const copy = {
     homeAssessmentImageAlt:
       "A modern energy-efficient home surrounded by greenery",
     homeManifestoEyebrow: "Why choices matter",
-    homeManifestoLineOne: "Every home leaves a footprint.",
+    homeManifestoLineOne: "Every home leaves a footprint",
     homeManifestoLineTwo:
-      "The choices inside it determine how large that footprint becomes.",
+      "The choices inside it determine how large that footprint becomes",
     homeManifestoBody:
       "Materials, energy, water, and durability all shape the long-term impact of a home. Better information makes better choices possible.",
     homeToolsEyebrow: "Planning tools",
-    homeToolsTitle: "Turn better information into a better home.",
+    homeToolsTitle: "Turn better information into a better home",
     homeArticleFour: "Why is sustainable housing important?",
     homeLearningEyebrow: "Learning",
     homeLearningTitle: "Understand the choices behind a sustainable home.",
@@ -58,6 +58,7 @@ const copy = {
     existingIntro:
       "Not sure what material you have? Describe what it looks like or enter a name, and we’ll suggest likely matches.",
     startIdentify: "Identify a material",
+    buildingTag: "Materials library",
     buildingTitle: "Material Explorer",
     buildingIntro:
       "Explore materials by house system and compare their environmental impact, health considerations, durability, and Canadian reference prices.",
@@ -103,11 +104,11 @@ const copy = {
     houseParts: "Parts of the home",
     currentCategory: "Current category",
     compareLegend: "Add up to 3 items to compare",
-    planLevelTwo: "Level 2 · House systems",
+    planLevelTwo: "House systems",
     chooseSystem: "Choose a system",
     systemNote:
       "Common conventional choices appear beside better-performing alternatives, making the differences easy to compare.",
-    planLevelThree: "Level 3 · Materials, equipment, and technologies",
+    planLevelThree: "Materials, equipment, and technologies",
     backSystems: "All house systems",
     planRoot: "Material Explorer",
     viewMode: "View",
@@ -289,14 +290,14 @@ const copy = {
     homeAssessmentCta: "Évaluer ma maison",
     homeAssessmentImageAlt: "Maison moderne écoénergétique entourée de verdure",
     homeManifestoEyebrow: "Pourquoi les choix comptent",
-    homeManifestoLineOne: "Chaque maison laisse une empreinte.",
+    homeManifestoLineOne: "Chaque maison laisse une empreinte",
     homeManifestoLineTwo:
-      "Les choix faits à l’intérieur déterminent l’ampleur de cette empreinte.",
+      "Les choix faits à l’intérieur déterminent l’ampleur de cette empreinte",
     homeManifestoBody:
       "Les matériaux, l’énergie, l’eau et la durabilité façonnent tous l’impact à long terme d’une maison. Une meilleure information permet de faire de meilleurs choix.",
     homeToolsEyebrow: "Outils de planification",
     homeToolsTitle:
-      "Transformez une meilleure information en une meilleure maison.",
+      "Transformez une meilleure information en une meilleure maison",
     homeArticleFour: "Pourquoi l’habitat durable est-il important ?",
     homeLearningEyebrow: "Comprendre",
     homeLearningTitle: "Comprenez les choix qui façonnent une maison durable.",
@@ -312,6 +313,7 @@ const copy = {
     existingIntro:
       "Vous ignorez quel matériau est présent ? Décrivez son aspect ou saisissez un nom pour obtenir des correspondances probables.",
     startIdentify: "Identifier un matériau",
+    buildingTag: "Bibliothèque de matériaux",
     buildingTitle: "Explorateur de matériaux",
     buildingIntro:
       "Explorez les matériaux par système de la maison et comparez leur impact environnemental, leurs effets sur la santé, leur durabilité et leurs prix de référence au Canada.",
@@ -358,11 +360,11 @@ const copy = {
     houseParts: "Parties de la maison",
     currentCategory: "Catégorie actuelle",
     compareLegend: "Ajoutez jusqu’à 3 matériaux à comparer",
-    planLevelTwo: "Niveau 2 · Systèmes de la maison",
+    planLevelTwo: "Systèmes de la maison",
     chooseSystem: "Choisissez un système",
     systemNote:
       "Les choix conventionnels courants sont présentés avec des solutions plus performantes afin de faciliter la comparaison.",
-    planLevelThree: "Niveau 3 · Matériaux, appareils et technologies",
+    planLevelThree: "Matériaux, appareils et technologies",
     backSystems: "Tous les systèmes",
     planRoot: "Explorateur de matériaux",
     viewMode: "Affichage",

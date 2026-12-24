@@ -231,4 +231,24 @@ function planImageFor(system, item) {
   return `assets/material-placeholders/${number}.jpg`;
 }
 
-export { starRow, planSystemImages, planRatingCategories, planImageFor };
+// One recognisable material stands for each house system on the small cards.
+const sampleItem = {
+  structural: 4,
+  exterior: 2,
+  insulation: 1,
+  roofing: 3,
+  flooring: 1,
+  paint: 1,
+  adhesives: 1,
+  sealants: 0,
+  waterproofing: 4,
+  plumbing: 0,
+  lighting: 2,
+  solar: 0,
+};
+function planSampleFor(system) {
+  const item = system.items[sampleItem[system.id]];
+  return item ? planImageFor(system, item) : planSystemImages[system.id];
+}
+
+export { starRow, planSampleFor, planSystemImages, planRatingCategories, planImageFor };

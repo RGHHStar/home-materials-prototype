@@ -1,4 +1,4 @@
-/* The header, the learning section on the home page and the footer. Everything else keeps the original design. */
+/* Fonts, the header, the learning section, the footer, and the details shared by every page. Loaded last. */
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113; }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
@@ -89,4 +89,86 @@ footer button:focus-visible { outline-color: var(--sun); box-shadow: none; }
   footer > p { padding-right: 0; }
   .footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 16px; }
   .footer-nav button { min-height: 44px; text-align: left; }
+}
+
+/* ---------- Articles and the two large homepage images keep their original type and colours ---------- */
+.learning-article-view, .home-cinematic {
+  --ink: #17342c; --muted: #617069; --line: #d9dfda; --green: #236a52; --green-deep: #103f34; --green-soft: #dfeae3;
+  color: var(--ink);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-variant-numeric: normal;
+}
+
+/* ---------- Labels ---------- */
+.ui-icon { stroke-width: 1.5; }
+.home-section-label.dark { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; line-height: 1.4; }
+:is(.eyebrow, .step-tag, .modal-eyebrow, .path-number, .plan-section-heading > div > span, .auth-eyebrow, .survey-kicker, .ed-agent-eyebrow) { font-size: 15px; line-height: 1.4; }
+.plan-system-number, .plan-item-index, .builder-system-card small { color: var(--muted); font-weight: 400; }
+
+/* ---------- Tape measure: every score and progress bar is a rule marked in tenths ---------- */
+.progress-track, .category-bar > i, .builder-score-hero > i, .builder-impact-card > i, .builder-progress-card > i {
+  --tick: var(--line-strong); --track: #ece8dd;
+  position: relative; height: 14px; border-radius: 0; overflow: visible;
+  background: linear-gradient(var(--track), var(--track)) 0 0 / 100% 6px no-repeat;
+}
+.progress-track::after, .category-bar > i::after, .builder-score-hero > i::after, .builder-impact-card > i::after, .builder-progress-card > i::after {
+  content: ""; position: absolute; inset: 8px 0 0;
+  background:
+    linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 10) 4px repeat-x,
+    linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 2) 6px repeat-x;
+}
+.progress-track > i, .category-bar > i > em, .builder-score-hero > i > em, .builder-impact-card > i > em, .builder-progress-card > i > em { height: 6px; border-radius: 0; transition: none; }
+.builder-progress-card > i::after { background: linear-gradient(90deg, var(--tick) 1px, transparent 1px) 0 0 / calc((100% - 1px) / 13) 4px repeat-x; }
+.builder-score-hero > i { --tick: #ffffff59; --track: #ffffff2e; }
+.builder-score-hero > i > em { background: var(--amber); }
+.impact-environment > i > em { background: #c98a3a; }
+.impact-health > i > em { background: #b9674e; }
+
+/* ---------- Surfaces and controls ---------- */
+.primary-btn, .secondary-btn, .search-box button, .survey-primary, .survey-secondary, .save-panel button, .feedback-submit, .auth-submit, .auth-send, .auth-google { border-radius: 10px; }
+.primary-btn, .search-box button, .feedback-submit, .auth-submit { background: var(--green-deep); border-color: var(--green-deep); transition: background-color .16s cubic-bezier(.22, 1, .36, 1); }
+.primary-btn.dark { background: var(--green-deep); }
+:is(.primary-btn, .primary-btn.dark, .search-box button, .feedback-submit, .auth-submit):hover { background: var(--green); }
+.builder-promo .primary-btn, .builder-promo .primary-btn.dark { background: var(--amber); color: var(--ink); }
+.builder-promo .primary-btn:hover, .builder-promo .primary-btn.dark:hover { background: #f6c78b; }
+.plan-breadcrumb button { border-radius: 8px; background: none; padding: 4px 0; color: var(--muted); }
+.plan-breadcrumb button:hover { color: var(--green); }
+.save-panel { border-radius: 16px; background: var(--stone); }
+.save-panel .save-icon { background: #fff; color: var(--green); }
+.search-panel, .help-card { border-radius: 16px; }
+.help-card { border-color: transparent; }
+.feedback-form select, .feedback-form textarea { border-color: var(--line-strong); border-radius: 10px; }
+.review-item > span { border-radius: 8px; }
+.home-tool-grid .path-card { background: var(--stone); }
+
+.impact-gauge { width: 156px; height: 156px; }
+.impact-gauge strong { color: var(--green-deep); font: 400 48px/1 var(--serif); }
+.design-builder-shell .builder-tabs .builder-system-card, .builder-material-card { padding: 8px 12px 8px 8px; }
+.builder-system-card img, .builder-material-card img { border-radius: 6px; }
+
+.modal-sheet:focus { outline: none; }
+.auth-mark { background: var(--green-deep); }
+/* The handle stops exactly above each answer. */
+.slider-answer input[type="range"] { width: calc(100% - 100% / var(--steps, 5) + 26px); margin-inline: calc(50% / var(--steps, 5) - 13px); height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--green) 0 var(--slider-progress), var(--line) var(--slider-progress) 100%); }
+.slider-labels { gap: 0; }
+
+/* ---------- Page alignment ---------- */
+#save-assessment, .assessment-card, .assessment-results { max-width: 980px; margin-inline: 0; }
+.assessment-options:has(> label:nth-child(4):last-child), .assessment-options:has(> label:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* ---------- Material Explorer: house systems laid out like a sample board ---------- */
+.plan-system-card { grid-template-columns: 88px minmax(0, 1fr) 20px; grid-template-rows: 1fr; align-items: center; gap: 16px; min-height: 104px; padding: 8px 16px 8px 8px; }
+.plan-system-grid.list-view .plan-system-card { grid-template-columns: 64px minmax(0, 1fr) 20px; min-height: 80px; padding: 8px 16px 8px 8px; }
+.plan-system-card > img { width: 88px; height: 88px; border-radius: 8px; object-fit: cover; }
+.plan-system-grid.list-view .plan-system-card > img { width: 64px; height: 64px; }
+.plan-system-card > span:nth-of-type(1) { align-self: center; }
+.plan-system-card > i { grid-column: 3; grid-row: 1; }
+.plan-system-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 930px) { .plan-system-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .plan-system-grid { grid-template-columns: 1fr; }
+  .plan-system-card, .plan-system-grid.list-view .plan-system-card { grid-template-columns: 72px minmax(0, 1fr) 20px; min-height: 88px; }
+  .plan-system-card > img { width: 72px; height: 72px; }
+  .assessment-options:has(> label:nth-child(4):last-child), .assessment-options:has(> label:nth-child(2):last-child) { grid-template-columns: 1fr; }
 }

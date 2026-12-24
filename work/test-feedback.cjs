@@ -46,7 +46,7 @@ const path=require('node:path');
     assert.equal(await message.inputValue(),'');
     await page.locator('#auth-close').click();
     await page.locator('#auth-open').click();
-    assert.equal(await page.locator('#auth-title').innerText(),'Welcome home.');
+    assert.equal(await page.locator('#auth-title').innerText(),'Sign in to EverDwell');
     await page.locator('#auth-close').click();
     await page.locator('#feedback-type').click();
     assert.match(await page.locator('#auth-title').innerText(),/share your feedback/);

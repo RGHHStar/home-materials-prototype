@@ -26,7 +26,7 @@ const root=require('./browser.cjs').output;
   assert.equal(await page.locator('#auth-open').evaluate(el=>el===document.activeElement),true);
   await page.locator('[data-lang="fr"]').click();
   await page.locator('#auth-open').click();
-  assert.match(await page.locator('#auth-title').innerText(),/Bienvenue/);
+  assert.match(await page.locator('#auth-title').innerText(),/Connexion à EverDwell/);
   await page.screenshot({path:root+'/auth-desktop-fr.png'});
   await page.keyboard.press('Escape');
   await page.locator('[data-lang="en"]').click();

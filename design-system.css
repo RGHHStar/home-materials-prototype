@@ -2,22 +2,22 @@
    Original typography, image sizes and section positions remain in styles.css.
    Only corners, decorative artwork and single-action hit areas change here. */
 
-.home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 24px; }
+.home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 16px; }
 .home-tool-grid .path-illustration { opacity: 1; }
 .home-tool-grid .path-illustration img { display: block; width: 100%; height: 122px; object-fit: contain; }
 .home-tool-grid .builder-promo-art { background: transparent; border-radius: 0; }
 .home-tool-grid .builder-promo-art img { width: 100%; height: 100%; display: block; object-fit: contain; }
 /* Stretch the existing, keyboard-accessible button over its single-action card.
    No duplicate tab stops or nested controls are introduced. */
-.home-tool-grid .primary-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; cursor: pointer; }
+.home-tool-grid .primary-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 16px; cursor: pointer; }
 .home-tool-grid .path-card, .home-tool-grid .builder-promo { transition: box-shadow 180ms ease; }
-.home-tool-grid .path-card:hover, .home-tool-grid .builder-promo:hover { box-shadow: 0 0 0 2px #729b85, 0 10px 28px #103f3414; }
+.home-tool-grid .path-card:hover, .home-tool-grid .builder-promo:hover { box-shadow: 0 0 0 1px var(--line-strong); }
 .home-tool-grid .path-card:focus-within, .home-tool-grid .builder-promo:focus-within { outline: 3px solid var(--green); outline-offset: 5px; }
 .home-article-row { border-radius: 12px; transition: background-color 180ms ease; }
 .home-article-row:hover { background: #edf2ed; }
 .home-article-row:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media (max-width: 650px) {
-  .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 18px; }
+  .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 16px; }
   .home-tool-grid .path-illustration img { height: 120px; }
 }
 
@@ -29,7 +29,7 @@
 .home-tool-grid .path-card > p { margin-bottom: 28px; }
 .home-tool-grid .builder-promo > div:nth-child(2) { flex: 1; }
 .home-tool-grid .builder-promo h2 { margin-top: 132px; }
-.home-tool-grid .primary-btn { align-self: flex-start; width: auto; min-height: 48px; padding: 13px 20px; margin-top: auto; border-radius: 12px; gap: 24px; }
+.home-tool-grid .primary-btn { align-self: flex-start; width: auto; min-height: 48px; padding: 13px 20px; margin-top: auto; border-radius: 10px; gap: 24px; }
 .home-tool-grid .builder-promo > .primary-btn { margin-top: 28px; }
 .home-tool-grid .path-illustration { top: 22px; right: 10px; width: 170px; height: 122px; }
 .home-tool-grid .builder-promo-art { top: 22px; right: 22px; width: 122px; height: 122px; padding: 0; overflow: visible; }
@@ -48,7 +48,7 @@ footer:has(#credits-open) { gap: 24px; padding-right: 250px; }
 @media (max-width: 900px) { footer:has(#credits-open) { padding-right: 24px; padding-bottom: 120px; } }
 
 .identify-link,.match-option label,.purchase-list summary {
-  color:var(--green-deep); font-size:14px; font-weight:650; cursor:pointer;
+  color:var(--green-deep); font-size:14px; font-weight:600; cursor:pointer;
 }
 .identify-link { border:1px solid var(--line); border-radius:var(--control-radius); background:var(--surface); padding:12px 16px; margin-bottom:20px }
 .identify-link:hover,.match-option label:hover { background:var(--control-hover) }
@@ -67,7 +67,7 @@ footer:has(#credits-open) { gap: 24px; padding-right: 250px; }
 @media(max-width:650px){
  .compare-tray {padding:10px 12px; gap:8px}
  .compare-tray > div:first-child,.compare-tray > button {white-space:normal;overflow-wrap:anywhere}
- .compare-tray > button {font-size:13px; padding:10px 12px}
+ .compare-tray > button {font-size:14px; padding:10px 12px}
  .purchase-list div {flex-wrap:wrap}
 }
 @media (max-width:760px) {
@@ -75,7 +75,7 @@ footer:has(#credits-open) { gap: 24px; padding-right: 250px; }
   .compare-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
   .compare-table tr { display:grid; grid-template-columns:minmax(0,1fr); margin-bottom:14px }
   .compare-table td { display:block; padding:10px 12px; overflow-wrap:anywhere }
-  .compare-table td:first-child { width:auto; background:#e5eee7; color:var(--green-deep); border-radius:10px 10px 0 0 }
-  .compare-table td[data-material]::before { content:attr(data-material); display:block; font-size:14px; font-weight:700; margin-bottom:4px }
-  .compare-table .table-small { font-size:13px }
+  .compare-table td:first-child { width:auto; background:var(--stone); color:var(--green-deep); border-radius:10px 10px 0 0 }
+  .compare-table td[data-material]::before { content:attr(data-material); display:block; font-size:14px; font-weight:600; margin-bottom:4px }
+  .compare-table .table-small { font-size:14px }
 }

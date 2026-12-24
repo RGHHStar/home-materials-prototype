@@ -1,7 +1,12 @@
 import { planSystems } from "../shared/catalog.mjs";
 import { estimate } from "../shared/units.mjs";
 import { state, qs, t } from "./session.mjs";
-import { starRow, planSystemImages, planImageFor } from "./material-view.mjs";
+import {
+  starRow,
+  planSampleFor,
+  planSystemImages,
+  planImageFor,
+} from "./material-view.mjs";
 function builderSelectedEntries() {
   return planSystems.flatMap((system) => {
     const itemIndex = state.builderSelections[system.id];
@@ -132,7 +137,7 @@ function renderBuilder() {
   qs("#builder-tabs").innerHTML = planSystems
     .map((item, index) => {
       const itemSelection = state.builderSelections[item.id];
-      return `<button type="button" class="builder-system-card ${item.id === system.id ? "active" : ""} ${Number.isInteger(itemSelection) ? "configured" : ""}" data-builder-system="${item.id}"><img src="${planSystemImages[item.id]}" alt=""><span><small>${String(index + 1).padStart(2, "0")}</small><b>${item[state.lang]}</b></span><i aria-hidden="true">${Number.isInteger(itemSelection) ? '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'}</i></button>`;
+      return `<button type="button" class="builder-system-card ${item.id === system.id ? "active" : ""} ${Number.isInteger(itemSelection) ? "configured" : ""}" data-builder-system="${item.id}"><img src="${planSampleFor(item)}" alt=""><span><small>${String(index + 1).padStart(2, "0")}</small><b>${item[state.lang]}</b></span><i aria-hidden="true">${Number.isInteger(itemSelection) ? '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'}</i></button>`;
     })
     .join("");
   qs("#builder-options").innerHTML = system.items
