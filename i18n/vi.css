@@ -26,7 +26,7 @@
   /* One- and two-line descriptions stand side by side: line the cards up from the top. */
   :root:lang(vi) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
   :root:lang(vi) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
-  :root:lang(vi) .mobile-home-copy h2 { line-height: 1.2; letter-spacing: -.02em; }
+  :root:lang(vi) .mobile-home-copy h2 { font-size: clamp(28px, 8.8vw, 46px); line-height: 1.2; letter-spacing: -.02em; }
   :root:lang(vi) .home-learning-intro h2 { font-size: 33px; line-height: 1.22; }
   :root:lang(vi) .home-section-label { font-size: 13px; letter-spacing: .06em; }
 }

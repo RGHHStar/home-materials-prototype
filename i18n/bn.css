@@ -67,7 +67,7 @@
   :root:lang(bn) .feedback-intro > p { font-size: var(--lead); }
 }
 /* The second line of the slogan has to fit without leaving its last word alone. */
-@media (max-width: 700px) { :root:lang(bn) .mobile-home-copy h2 { font-size: min(36px, 9.2vw); } :root:lang(bn) .mobile-home-copy > .mobile-eyebrow { max-width: none; } }
+@media (max-width: 700px) { :root:lang(bn) .mobile-home-copy h2 { font-size: min(34px, 8.2vw); } :root:lang(bn) .mobile-home-copy > .mobile-eyebrow { max-width: none; } }
 
 /* ---------- Pages with a page heading ---------- */
 @media (min-width: 701px) {

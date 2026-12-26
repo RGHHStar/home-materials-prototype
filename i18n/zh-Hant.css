@@ -53,8 +53,8 @@
 :root:lang(zh-Hant) .home-intro h2 { --title-max: 15; line-height: 1.14; }
 /* Indent and even lines only here: on narrower screens the script's line masks would cut off a letter. */
 @media (min-width: 1181px) {
-  :root:lang(zh-Hant) .home-intro-description { text-indent: 2em; text-wrap: balance; }
-  :root:lang(zh-Hant) .home-intro.is-fitted .home-intro-description { max-width: 58cqw; margin-left: 1.4%; font-size: 2.6cqw; line-height: 1.55; }
+  :root:lang(zh-Hant) .home-intro-description { text-indent: 2em; }
+  :root:lang(zh-Hant) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; margin-left: 1.4%; font-size: 2.1cqw; line-height: 1.62; }
   :root:lang(zh-Hant) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 3cqw; }
 }
 @media (min-width: 701px) {
