@@ -3,10 +3,18 @@
    Only corners, decorative artwork and single-action hit areas change here. */
 
 .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 16px; }
-.home-tool-grid .path-illustration { opacity: 1; }
-.home-tool-grid .path-illustration img { display: block; width: 100%; height: 122px; object-fit: contain; }
-.home-tool-grid .builder-promo-art { background: transparent; border-radius: 0; }
-.home-tool-grid .builder-promo-art img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.home-tool-grid .tool-symbol {
+  position: absolute;
+  top: clamp(26px, 2.45vw, 36px);
+  right: clamp(26px, 2.45vw, 36px);
+  width: clamp(76px, 6.8vw, 104px);
+  height: auto;
+  color: var(--green);
+  pointer-events: none;
+}
+.home-tool-grid .builder-promo .tool-symbol { color: #c8e5d1; --tool-accent: var(--amber); }
+.home-tool-grid :is(.path-number, .step-tag) { padding-right: clamp(84px, 7.4vw, 114px); }
+.mobile-tool .tool-symbol { color: var(--green); stroke-width: 3; }
 /* Stretch the existing, keyboard-accessible button over its single-action card.
    No duplicate tab stops or nested controls are introduced. */
 .home-tool-grid .primary-btn::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 16px; cursor: pointer; }
@@ -18,7 +26,6 @@
 .home-article-row:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 @media (max-width: 650px) {
   .home-tool-grid .path-card, .home-tool-grid .builder-promo { border-radius: 16px; }
-  .home-tool-grid .path-illustration img { height: 120px; }
 }
 
 .ed-agent-send { display: inline-flex; align-items: center; justify-content: center; }
@@ -31,9 +38,6 @@
 .home-tool-grid .builder-promo h2 { margin-top: 132px; }
 .home-tool-grid .primary-btn { align-self: flex-start; width: auto; min-height: 48px; padding: 13px 20px; margin-top: auto; border-radius: 10px; gap: 24px; }
 .home-tool-grid .builder-promo > .primary-btn { margin-top: 28px; }
-.home-tool-grid .path-illustration { top: 22px; right: 10px; width: 170px; height: 122px; }
-.home-tool-grid .builder-promo-art { top: 22px; right: 22px; width: 122px; height: 122px; padding: 0; overflow: visible; }
-.home-tool-grid .builder-promo-art img { transform: scale(1.32); }
 
 .stars i { height: 1em; background: #d8ddd9; clip-path: polygon(50% 4%,64% 33%,96% 38%,73% 61%,78% 94%,50% 79%,22% 94%,27% 61%,4% 38%,36% 33%); }
 .stars i::after { content: ""; height: 100%; background: #d89431; }
