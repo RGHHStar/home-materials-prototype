@@ -118,6 +118,15 @@
   const headings = 'h1, h2, h3, legend, .home-manifesto h2 > span, .home-article-row > strong';
   const letter = /[\u3040-\u30ff\u4e00-\u9fff]/;
   const marked = new WeakMap();
+  function mayBreak(before, word) {
+    const last = before.at(-1) || '';
+    if (!letter.test(last) || !letter.test(word[0])) return false;
+    // A Japanese phrase ends in hiragana, and the next one starts with kanji or katakana.
+    // The polite prefix ご stays with its noun.
+    if (current.code === 'ja') return /[\u3040-\u309f]/.test(last) && (word === 'ご' || !/[\u3040-\u309f]/.test(word[0])) && !/ご$|(?:^|[^\u3040-\u309f])お$/.test(before);
+    // A Chinese particle stays with the word before it.
+    return !/^[的了吗嗎吧呢们們着著]$/.test(word);
+  }
   function markWords() {
     const words = new Intl.Segmenter(current.locale, {granularity: 'word'});
     for (const heading of document.querySelectorAll(headings)) {
@@ -126,8 +135,7 @@
         if (node.nodeType !== Node.TEXT_NODE || marked.get(node) === node.data || !letter.test(node.data)) continue;
         let text = '';
         for (const {segment} of words.segment(node.data.replaceAll('\u200b', ''))) {
-          // A particle stays with the word before it.
-          if (letter.test(text.at(-1) || '') && letter.test(segment[0]) && !/^[的了吗嗎吧呢们們着著はがをにでとのもへや]$/.test(segment)) text += '\u200b';
+          if (mayBreak(text, segment)) text += '\u200b';
           text += segment;
         }
         marked.set(node, text);

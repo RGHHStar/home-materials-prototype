@@ -47,7 +47,7 @@ for(const name of files){
     src=join(src,part);
     if(name!==authFile&&lstatSync(src).isSymbolicLink()) throw Error('Linked input '+name);
   }
-  let bytes=name===authFile?authBundle():name==="app.js"||name==="admin/app.js"?Buffer.from(browserBundle(src)):readFileSync(src);
+  let bytes=name===authFile?authBundle():["app.js","admin/app.js","i18n.js"].includes(name)?Buffer.from(browserBundle(src)):readFileSync(src);
   if(name.endsWith('.html')){
     const icons=readFileSync(join(root,'shared/icons.svg'),'utf8');
     bytes=Buffer.from(bytes.toString().replace('<body>','<body>'+icons));
