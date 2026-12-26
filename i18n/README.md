@@ -4,6 +4,7 @@ English and French copy lives in the code, side by side. Every other language ha
 
 - `<code>.json`: interface, materials, assessment, builder, sign-in, feedback and survey texts.
 - `articles/<code>.json`: the four learning articles. Loaded when an article opens.
+- `<code>.css`: layout for that language only: text sizes, widths and spacing that suit its length and script. French has one too. English has none. Written left to right; the build mirrors ar, fa and ur. The page loads it with the language.
 
 Each entry is `"<key>": "<translation>"`. The key is a hash of the exact English text (`key()` in `i18n.js`). A text without a translation shows in English.
 
@@ -22,4 +23,4 @@ Each entry is `"<key>": "<translation>"`. The key is a hash of the exact English
 
 The server accepts only `en` and `fr`, so other languages send `en`. The advisor's answers, survey questions, emails, and the privacy and terms pages are not translated.
 
-These translations were made by Claude and have not been reviewed by native speakers.
+Wording is standard written language, without slang. These translations were made by Claude and have not been reviewed by native speakers.

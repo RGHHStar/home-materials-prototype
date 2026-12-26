@@ -1,0 +1,53 @@
+/* Layout for Italian only. Italian runs about 10% longer than English, in many short words,
+   so headings are balanced and the narrowest cards get slightly smaller type.
+   i18n.js loads this file after every other stylesheet. */
+
+/* No heading leaves one short word on its last line; paragraphs avoid it too. */
+:root:lang(it) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b, .plan-item-card b) { text-wrap: balance; }
+:root:lang(it) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span) { text-wrap: pretty; }
+
+/* Labels in capitals: readable size. */
+:root:lang(it) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .12em; }
+
+/* Three short lines as in English, clear of the smoking chimney. */
+:root:lang(it) .home-impact h1 { max-width: 12.5em; }
+/* The brand name stands alone on line two, not "Aiutaci a". */
+:root:lang(it) body #home-feedback-title { text-wrap: wrap; }
+
+/* "Profilo in tempo reale" on one line beside the scores. */
+:root:lang(it) .builder-live-heading > span { font-size: 23px; }
+
+/* Long trade names (Impermeabilizzazione) stay whole in the three-column strip. */
+:root:lang(it) .builder-system-card b { font-size: 14px; letter-spacing: -.015em; }
+
+/* The number of options stays on one line beside the material title. */
+:root:lang(it) #builder-material-count { flex: none; white-space: nowrap; }
+
+/* Articles: section titles about as many lines as in English. */
+@media (min-width: 701px) {
+  :root:lang(it) .learning-prose > section > h2 { font-size: clamp(29px, 2.9vw, 36px); }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(it) .page-heading { max-width: 800px; }
+  :root:lang(it) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (max-width: 700px) {
+  :root:lang(it) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
+  /* One- and two-line descriptions stand side by side: line the cards up from the top. */
+  :root:lang(it) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  :root:lang(it) .home-impact h1 { font-size: clamp(27px, 7.6vw, 40px); }
+  :root:lang(it) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(it) .page-heading h1 { font-size: clamp(32px, 8.4vw, 42px); }
+  :root:lang(it) .learning-prose > section > h2 { font-size: 27px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* Two columns, so that "Impermeabilizzanti" is not split. */
+  :root:lang(it) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(it) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(it) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(it) body > footer .footer-nav button { text-align: left; }
+}

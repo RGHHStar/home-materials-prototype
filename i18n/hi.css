@@ -1,0 +1,85 @@
+/* Hindi. Words hang from a headline and carry signs above and below it, so letters look smaller than Latin ones of the
+   same size and lines need more air. Sentences run slightly shorter than English: larger text, wider headings.
+   i18n.js loads this file after every other stylesheet. */
+
+/* Text scale. From 1000px up the page is shown at 90%, so the numbers there are larger. */
+:root:lang(hi) { --note: 14px; --small: 15px; --body: 16.5px; --lead: 17.5px; }
+@media (min-width: 1000px) { :root:lang(hi) { --note: 14.5px; --small: 15.5px; --body: 17.5px; --lead: 19px; } }
+
+/* Hindi ends on a short verb ("है", "करें"), which must not stand alone on the last line. */
+:root:lang(hi) body :is(h1, h2, h3, legend, .home-article-row > strong, .home-text-link > span, .plan-system-card b, .builder-system-card b, .builder-material-card b, .builder-material-heading > div, .feedback-private, .mobile-tool small, .mobile-eyebrow, .carbon-life-stages span) { text-wrap: balance; }
+:root:lang(hi) body :is(p, li, small, figcaption) { text-wrap: pretty; }
+/* Headings that are not h1-h3 came out thin beside the others. */
+:root:lang(hi) :is(.assessment-question.single-question legend, .builder-live-heading > span) { font-weight: 600; }
+
+/* 13px in English */
+:root:lang(hi) :is(.plan-item-card small, .builder-system-visual-copy > span, .builder-system-card small, .builder-material-card small,
+  .builder-impact-card small, .builder-estimate-card > small, .result-card .match > span, .compare-tray span, .compare-table .table-small, .pricing-basis,
+  .category-bar b, .impact-gauge :is(span, small), .slider-value small, .auth-field-help, .auth-divider, .auth-school-note, .auth-footer,
+  .plan-score-layout section > span, .overall-toggle small, .plan-price-box > div > span, .plan-price-box > small, .score-ring small,
+  .summary-complete, .summary-overall-card > span, .summary-rating-card > span, .summary-total-price small, .purchase-list small,
+  .ed-agent-status, .ed-agent-eyebrow, .ed-agent-note, .mobile-eyebrow, .learning-eyebrow, .learning-meta, .learning-story figcaption) { font-size: var(--note); }
+/* 14px in English */
+:root:lang(hi) :is(.identify-link, .plan-breadcrumb, .plan-breadcrumb button, .plan-view-toolbar > span, .plan-view-toggle button, .plan-section-heading > p, .plan-system-card small,
+  .save-panel span, .save-panel button, .assessment-progress span, .category-bar > div > span, .review-item p, .slider-labels button,
+  .builder-live-heading > small, .builder-score-hero > :is(span, small), .builder-impact-card > div > span, .builder-progress-card > div,
+  .builder-estimate-card > span, .builder-system-visual-copy small, .builder-step-line, .builder-material-heading > div > span, .builder-material-heading > small,
+  .help-card :is(li, p), .example-row, .example-row button, .results-heading > p, .result-name small, .match-option label, .compare-tray b, .compare-table :is(th, td), .modal-intro,
+  #auth-intro, .auth-dialog label, .auth-send, .auth-submit, .auth-google, .auth-status, .feedback-private, .feedback-message-meta, .feedback-actions p,
+  .plan-rating-breakdown, .plan-price-box > div > b, .builder-summary-intro, .summary-advice > p, .summary-suggestion p, .summary-no-advice, .purchase-list :is(summary, div), .summary-total-price span,
+  .ed-agent-welcome p, .ed-agent-bubble, .mobile-tool small, .learning-figure header p, .carbon-life-stages span, body > footer :is(p, p > *)) { font-size: var(--small); }
+/* 15-16px in English */
+:root:lang(hi) :is(.page-heading > p, .results-hero p, .assessment-options label > span, .location-chip, .field-label, .save-panel strong, .review-item b, .help-card h3, .assessment-result-grid h3,
+  .plan-short-description, .summary-suggestion h4, .feedback-form label, .carbon-operation p) { font-size: var(--body); }
+:root:lang(hi) :is(.page-heading > p, .help-card :is(li, p), .plan-short-description, .review-item p, .builder-summary-intro) { line-height: 1.7; }
+
+/* ---------- Home ---------- */
+@media (min-width: 1181px) {
+  :root:lang(hi) .home-intro.is-fitted .home-intro-description { max-width: 60cqw; font-size: 1.95cqw; }
+  :root:lang(hi) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 0; }
+}
+@media (min-width: 701px) {
+  :root:lang(hi) .home-impact h1 { max-width: 15em; margin: 12px 0 22px; font-size: clamp(36px, 4.4vw, 62px); }
+  :root:lang(hi) .home-assessment-feature h2 { margin: 10px 0 12px; font-size: clamp(40px, 4.9vw, 70px); }
+  :root:lang(hi) .home-assessment-feature p { max-width: 30em; font-size: var(--lead); line-height: 1.7; }
+  :root:lang(hi) :is(.home-text-link, .home-outline-btn) { font-size: var(--body); }
+  :root:lang(hi) .home-manifesto h2 { font-size: clamp(40px, 4.8vw, 68px); }
+  :root:lang(hi) .home-manifesto h2 span:last-child { margin-top: 10px; font-size: .58em; line-height: 1.45; }
+  :root:lang(hi) .home-section-heading, :root:lang(hi) .home-section-heading h2 { max-width: none; }
+  :root:lang(hi) .home-section-heading h2 { font-size: clamp(36px, 3.9vw, 55px); }
+  :root:lang(hi) .home-tool-grid :is(.path-card, .builder-promo) h2 { margin: 116px 0 10px; font-size: clamp(28px, 2.7vw, 39px); }
+  :root:lang(hi) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 32em; font-size: var(--body); line-height: 1.7; }
+  :root:lang(hi) .home-learning-intro h2 { font-size: clamp(36px, 4.3vw, 63px); line-height: 1.32; }
+  :root:lang(hi) .home-learning-intro p { padding-bottom: 8px; font-size: var(--lead); line-height: 1.7; }
+  :root:lang(hi) .home-article-row > strong { font-size: 22px; }
+  :root:lang(hi) .feedback-intro > p { font-size: var(--lead); line-height: 1.7; }
+}
+/* ---------- Pages with a page heading ---------- */
+@media (min-width: 701px) {
+  :root:lang(hi) .page-heading, :root:lang(hi) .view[data-view="house"] .page-heading { max-width: 880px; }
+  :root:lang(hi) .page-heading > p, :root:lang(hi) .view[data-view="house"] .page-heading > p { max-width: 44em; }
+}
+@media (min-width: 1000px) {
+  :root:lang(hi) :is(.plan-item-card, .builder-material-card) b { font-size: 17.5px; }
+  :root:lang(hi) .builder-system-card b { font-size: 15.5px; }
+  /* The notice and "image credits" share one line. */
+  :root:lang(hi) body > footer > p { max-width: 80em; }
+  /* Score and both prices fit two lines. */
+  :root:lang(hi) #builder-options small { font-size: 13.5px; }
+  :root:lang(hi) body .home-section-label { font-size: 16.5px; }
+}
+@media (min-width: 1181px) {
+  :root:lang(hi) .plan-system-card b { font-size: 21.5px; }
+}
+:root:lang(hi) #builder-material-count { white-space: nowrap; }
+
+@media (max-width: 700px) {
+  :root:lang(hi) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  :root:lang(hi) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
+  /* "... प्रभाव डालती है" fits two lines. */
+  :root:lang(hi) .home-article-row > strong { font-size: 17px; }
+}
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The four footer links fill the row and split the name into "Eve/rDw/ell": put the name above them. */
+  :root:lang(hi) :is(footer, footer:has(#credits-open)) { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}

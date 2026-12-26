@@ -1,0 +1,38 @@
+/* Layout for this language only: sizes, widths and spacing that suit how long and how dense its text is.
+   i18n.js loads this file after every other stylesheet. */
+
+/* Turkish puts the verb last, so a plain wrap leaves it alone on the last line ("... / inceleyin"). */
+:root:lang(tr) body :is(h1, h2, h3, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b) { text-wrap: balance; }
+:root:lang(tr) body :is(p, li, figcaption, small, .feedback-private span, .carbon-life-stages span) { text-wrap: pretty; }
+/* Long words fit everywhere at these sizes, so none needs a hyphen. */
+:root:lang(tr) body :is(h2, h3, b, strong) { hyphens: manual; }
+
+/* Dots under capital Ş and above İ, Ö and Ü need a little more air in tight headings. */
+:root:lang(tr) .home-tool-grid h2, :root:lang(tr) .feedback-intro :is(h1, h2) { line-height: 1.14; }
+:root:lang(tr) .home-article-row > strong { line-height: 1.25; }
+:root:lang(tr) .home-section-label { font-size: 13px; }
+:root:lang(tr) :is(.home-learning .home-section-label, .home-section-label.dark) { font-size: 15px; }
+
+/* Frequency answers can take two lines ("Hiçbir zaman"). Their dots stay on one line. */
+:root:lang(tr) .slider-labels { align-items: flex-start; }
+:root:lang(tr) .slider-labels button { display: block; align-self: flex-start; }
+
+@media (min-width: 701px) {
+  /* Wider text columns: Turkish sentences run a little longer than the English ones. */
+  :root:lang(tr) .page-heading { max-width: 820px; }
+  :root:lang(tr) .plan-section-heading > p { max-width: 480px; }
+  :root:lang(tr) .home-tool-grid .path-card p { max-width: 560px; }
+}
+@media (min-width: 931px) {
+  /* Two even lines for the invitation heading ("birlikte geliştirelim"), with slack for wider fonts. */
+  :root:lang(tr) .home-feedback { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); }
+  :root:lang(tr) .home-feedback .feedback-intro h2 { font-size: clamp(36px, 3.6vw, 50px); }
+}
+@media (max-width: 700px) {
+  :root:lang(tr) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  :root:lang(tr) .home-feedback .feedback-intro h2 { font-size: 28px; }
+}
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The four footer links fill the row and split the name into "Eve/rDw/ell": put the name above them. */
+  :root:lang(tr) :is(footer, footer:has(#credits-open)) { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}

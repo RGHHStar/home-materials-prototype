@@ -1,5 +1,5 @@
 import { materials } from "../shared/catalog.mjs";
-import { i18n, state, qs, t, m } from "./session.mjs";
+import { i18n, state, qs, t, m, installedCost } from "./session.mjs";
 const identifyLocations = [
   { id: "wall", en: "Inside a wall", fr: "Dans un mur" },
   { id: "attic", en: "Attic / roof", fr: "Grenier / toiture" },
@@ -9,6 +9,10 @@ const identifyLocations = [
   { id: "unsure", en: "Not sure", fr: "Je ne sais pas" },
 ];
 
+const listSeparator = () =>
+  ({ ar: "؛ ", fa: "؛ ", ur: "؛ ", zh: "；", "zh-Hant": "；", ja: "；" })[
+    i18n.code
+  ] || "; ";
 function renderLocations() {
   qs("#identify-locations").innerHTML = identifyLocations
     .map(
@@ -135,7 +139,7 @@ function openDetail(id) {
       .cons.map((item) => `<li>${item}</li>`)
       .join(
         "",
-      )}</ul></section></div><div class="cost-note"><div><div class="fact-label">${t("approximateCost")}</div><div class="fact-value">${m(material).cost}</div></div><div><div class="fact-label">${t("typicalR")}</div><div class="fact-value">${rValue(material)}</div></div></div><p class="pricing-basis">${t("costBasis")}</p><div class="safety-note"><b>${t("safetyAdvice")}</b> ${m(material).safety}</div>`;
+      )}</ul></section></div><div class="cost-note"><div><div class="fact-label">${t("approximateCost")}</div><div class="fact-value">${installedCost(material)}</div></div><div><div class="fact-label">${t("typicalR")}</div><div class="fact-value">${rValue(material)}</div></div></div><p class="pricing-basis">${t("costBasis")}</p><div class="safety-note"><b>${t("safetyAdvice")}</b> ${m(material).safety}</div>`;
   qs("#detail-modal").showModal();
 }
 function openCompare() {
@@ -147,7 +151,7 @@ function openCompare() {
     [t("priceLevel"), (x) => x.price],
     [
       t("priceReference"),
-      (x) => `<span class="table-small">${m(x).cost}</span>`,
+      (x) => `<span class="table-small">${installedCost(x)}</span>`,
     ],
     [
       t("environment"),
@@ -175,12 +179,12 @@ function openCompare() {
     [
       t("goodFor"),
       (x) =>
-        `<span class="table-small">${m(x).pros.slice(0, 2).join("; ")}</span>`,
+        `<span class="table-small">${m(x).pros.slice(0, 2).join(listSeparator())}</span>`,
     ],
     [
       t("tradeoffs"),
       (x) =>
-        `<span class="table-small">${m(x).cons.slice(0, 2).join("; ")}</span>`,
+        `<span class="table-small">${m(x).cons.slice(0, 2).join(listSeparator())}</span>`,
     ],
   ];
   qs("#compare-table").innerHTML =

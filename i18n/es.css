@@ -1,0 +1,73 @@
+/* Layout for Spanish only. Spanish runs 10-20% longer than English, in more and shorter words,
+   so headings are balanced and a little smaller, and text columns are wider. */
+
+:root:lang(es) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
+:root:lang(es) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span, .indoor-air-pathway strong) { text-wrap: pretty; }
+
+/* The three title lines are short words (8, 4 and 7 letters): larger, so they fill the width as in English. */
+:root:lang(es) .home-intro h2 { --title-max: 14.5; }
+:root:lang(es) .home-cinematic .home-section-label { font-size: 13px; }
+
+:root:lang(es) #builder-material-count { flex: none; white-space: nowrap; }
+
+/* "A menudo" can take two lines on a phone. The dots stay on one line. */
+:root:lang(es) .slider-labels button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+
+@media (min-width: 701px) {
+  :root:lang(es) .page-heading { max-width: 820px; }
+  :root:lang(es) .plan-section-heading > p { max-width: 480px; }
+  :root:lang(es) .home-tool-grid .path-card p { max-width: 560px; }
+  /* Four articles in a row: titles take two or three lines. */
+  :root:lang(es) .home-article-row > strong { font-size: 21px; line-height: 1.25; }
+  :root:lang(es) body > footer > p { max-width: 920px; }
+  /* Articles: titles about as many lines as in English. */
+  :root:lang(es) .learning-prose > section > h2 { font-size: 35px; }
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  :root:lang(es) .learning-prose > section > h2 { font-size: 30px; }
+  :root:lang(es) .home-article-row > strong { font-size: 19px; }
+  /* Two lines, so the title stays clear of the white wall in the picture. */
+  :root:lang(es) .home-assessment-feature h2 { max-width: 9.5em; }
+}
+
+@media (max-width: 700px) {
+  /* Each half of the slogan stays on its own line. */
+  :root:lang(es) .mobile-home-copy h2 { font-size: clamp(28px, 8.7vw, 46px); }
+  /* One- and two-line descriptions stand side by side: line the cards up from the top. */
+  :root:lang(es) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  /* Result page: the title on one line, and category and points side by side. */
+  :root:lang(es) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(es) .category-bar > div { gap: 6px; letter-spacing: -.012em; }
+  :root:lang(es) .category-bar b { flex: none; font-size: 13px; white-space: nowrap; }
+  :root:lang(es) .learning-prose > section > h2 { font-size: 27px; }
+  /* "Explorador de materiales" on one line. */
+  :root:lang(es) body > footer .footer-nav { grid-template-columns: max-content minmax(0, 1fr); column-gap: 20px; }
+  :root:lang(es) body > footer .footer-nav button { font-size: 15px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(es) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(es) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(es) body > footer .footer-nav button { text-align: left; }
+}
+
+@media (min-width: 1000px) {
+  /* The three-column strip in the builder is the narrowest place: "Impermeabilización" stays whole. */
+  :root:lang(es) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 7px; padding-right: 7px; }
+  :root:lang(es) .design-builder-shell .builder-tabs .builder-system-card b { font-size: 13px; letter-spacing: -.02em; }
+}
+
+@media (min-width: 1181px) {
+  /* The longest article title in two lines, not three. */
+  :root:lang(es) #indoor-air-title { max-width: 900px; font-size: 57px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  :root:lang(es) .home-assessment-feature p { max-width: 400px; }
+  /* Two columns: "Impermeabilización" and "almacenamiento" stay whole. */
+  :root:lang(es) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The label turns before it reaches the drawing of the house. */
+  :root:lang(es) .builder-promo .step-tag { display: block; max-width: 130px; }
+}

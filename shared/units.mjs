@@ -14,13 +14,24 @@ export function metric(quantity, unit) {
     throw RangeError("Invalid measurement");
   return quantity * conversions[unit][0];
 }
+// Every language writes decimals and thousands its own way, with the digits 0-9.
+const locales = { en: "en-CA", fr: "fr-CA", es: "es-MX", pt: "pt-BR" };
 const number = (value, lang, digits = 2, min = 0) =>
   value
-    .toLocaleString(lang === "fr" ? "fr-CA" : "en-CA", {
+    .toLocaleString((locales[lang] || lang || "en-CA") + "-u-nu-latn", {
       maximumFractionDigits: digits,
       minimumFractionDigits: min,
     })
     .replace(/[\u00a0\u202f]/g, " ");
+// Translated cards are narrower or wider than the English ones, so each amount stays on one line.
+// Isolates keep its order inside text that reads from right to left.
+function whole(text, lang) {
+  if (lang === "en" || lang === "fr") return text;
+  return text.replace(/(?:≈ )?(?:CAD |C)?\$[\d.,٫٬\u00a0–]+(?: \/ (?:ft²|m²))?/g, (amount) => {
+    const joined = amount.replaceAll(" ", "\u00a0");
+    return /^(?:ar|fa|ur)$/.test(lang) ? "\u2066" + joined + "\u2069" : joined;
+  });
+}
 function money(cents, lang, fixed = false) {
   const amount = number(cents / 100, lang, 2, fixed || cents % 100 ? 2 : 0);
   return lang === "fr" ? amount + " $ CA" : "CAD $" + amount;
@@ -39,7 +50,7 @@ export function price({ purchase: p }, lang, translate = (text) => text) {
       " / " +
       conversions[p.unit][1];
   }
-  return text;
+  return whole(text, lang);
 }
 export function estimate(
   { purchase: p },
@@ -69,7 +80,10 @@ export function installedRange(cents, lang) {
       .join("–");
     return (fr ? values + " $ CA" : "C$" + values) + " / " + symbol;
   }
-  return range(1, fr ? "pi²" : "ft²") + " · ≈ " + range(metric(1, "ft2"), "m²");
+  return whole(
+    range(1, fr ? "pi²" : "ft²") + " · ≈ " + range(metric(1, "ft2"), "m²"),
+    lang,
+  );
 }
 export const roundedArea = (feet) => Math.round(metric(feet, "ft2"));
 export function areaLabel(feet) {

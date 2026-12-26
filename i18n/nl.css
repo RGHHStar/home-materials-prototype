@@ -1,0 +1,55 @@
+/* Layout for Dutch only. Dutch runs about 8% longer than English, with long compound words,
+   so headings are balanced and the narrow cards get slightly smaller type instead of split words. */
+
+/* No heading leaves one short word on its last line; paragraphs avoid it too. */
+:root:lang(nl) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
+:root:lang(nl) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span) { text-wrap: pretty; }
+
+/* Labels in capitals: readable size for the longer words. */
+:root:lang(nl) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .12em; }
+
+/* Two lines as in English, so the title stays clear of the white wall in the picture. */
+:root:lang(nl) .home-assessment-feature h2 { max-width: 9.5em; }
+
+/* Compound names (Constructiematerialen) stay whole in the cards. */
+:root:lang(nl) body :is(.plan-system-card b, .builder-system-card b, .builder-system-visual-copy strong, #builder-material-title, #plan-system-title) { hyphens: manual; }
+:root:lang(nl) .plan-system-card b { font-size: 18px; }
+:root:lang(nl) .builder-system-card b { font-size: 14px; letter-spacing: -.015em; }
+:root:lang(nl) #builder-material-count { flex: none; white-space: nowrap; }
+
+/* Row labels in the comparison are long words; a wider first column keeps them on one or two lines. */
+@media (min-width: 701px) {
+  :root:lang(nl) .compare-table td:first-child { width: 168px; }
+}
+
+/* Articles: section titles about as many lines as in English. */
+@media (min-width: 701px) {
+  :root:lang(nl) .learning-prose > section > h2 { font-size: 36px; }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(nl) .page-heading { max-width: 800px; }
+  /* The three-column strip in the builder is the narrowest place for a compound name. */
+  :root:lang(nl) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (max-width: 700px) {
+  /* The 37% sentence keeps to four lines, as in English. */
+  :root:lang(nl) .home-impact h1 { font-size: clamp(27px, 7.3vw, 40px); }
+  :root:lang(nl) .page-heading h1 { font-size: clamp(32px, 8.4vw, 42px); }
+  :root:lang(nl) .plan-system-card b { font-size: 18px; }
+  :root:lang(nl) .learning-prose > section > h2 { font-size: 27px; }
+  /* Result page: the title on one line, and category and points side by side. */
+  :root:lang(nl) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(nl) .category-bar > div { gap: 6px; letter-spacing: -.012em; }
+  :root:lang(nl) .category-bar b { flex: none; white-space: nowrap; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(nl) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(nl) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(nl) body > footer .footer-nav button { text-align: left; }
+  /* The description stays on the dark half of the picture, clear of the white wall. */
+  :root:lang(nl) .home-assessment-feature p { max-width: 400px; }
+}

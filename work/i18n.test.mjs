@@ -29,3 +29,11 @@ test('translations keep placeholders, links, markup and digits', async () => {
     }
   }
 });
+
+test('prices use each language\'s own number format and stay on one line', async () => {
+  const {price} = await import('../shared/units.mjs');
+  const item = {purchase: {cents: 550, unit: 'ft2', per: ['sq. ft.', 'pi²']}};
+  assert.equal(price(item, 'en'), '≈ CAD $5.50 / sq. ft. · ≈ CAD $59.20 / m²');
+  assert.equal(price(item, 'nl'), '≈\u00a0CAD\u00a0$5,50 / sq. ft. · ≈\u00a0CAD\u00a0$59,20\u00a0/\u00a0m²');
+  assert.match(price(item, 'ar'), /^\u2066≈\u00a0CAD\u00a0\$5\.50\u2069 /);
+});

@@ -1,0 +1,76 @@
+/* Layout for Brazilian Portuguese only. Text runs about 10-15% longer than English, with many short
+   linking words (de, da, em, é), so headings are balanced and a few boxes get smaller or wider text.
+   i18n.js loads this file after every other stylesheet. */
+
+/* No heading ends in a lone short word; paragraphs avoid it too. */
+:root:lang(pt-BR) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b, .impact-gauge small) { text-wrap: balance; }
+:root:lang(pt-BR) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span) { text-wrap: pretty; }
+
+:root:lang(pt-BR) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .12em; }
+
+/* "Impermeabilização" stays whole beside the picture and the arrow. */
+:root:lang(pt-BR) .builder-system-card b { letter-spacing: -.012em; }
+:root:lang(pt-BR) #builder-material-count { flex: none; white-space: nowrap; }
+
+/* "Com frequência" takes two lines: the dots above the answers stay level. */
+:root:lang(pt-BR) .slider-labels { align-items: flex-start; }
+:root:lang(pt-BR) .slider-labels button { display: block; align-self: flex-start; }
+
+@media (min-width: 1181px) {
+  /* The description has four lines; the last title line keeps clear of it, as in English. */
+  :root:lang(pt-BR) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 4.5cqw; }
+}
+
+@media (min-width: 701px) {
+  /* Room for "Impacto ambiental" and similar row labels. */
+  :root:lang(pt-BR) .compare-table td:first-child { width: 160px; }
+  /* Article section titles take about as many lines as in English. */
+  :root:lang(pt-BR) .learning-prose > section > h2 { font-size: 36px; }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(pt-BR) .page-heading { max-width: 800px; }
+  /* The three-column strip in the builder is the narrowest place for these names. */
+  :root:lang(pt-BR) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  /* Tablet: article titles beside each other in at most three lines. */
+  :root:lang(pt-BR) .home-article-row > strong { font-size: 21px; }
+  :root:lang(pt-BR) .learning-prose > section > h2 { font-size: 30px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(pt-BR) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(pt-BR) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(pt-BR) body > footer .footer-nav button { text-align: left; }
+  /* Two columns, so "Impermeabilização" and "armazenamento" are not cut. */
+  :root:lang(pt-BR) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The description stays on the dark half of the picture, clear of the white wall. */
+  :root:lang(pt-BR) .home-assessment-feature p { max-width: 380px; }
+}
+
+@media (max-width: 700px) {
+  /* The two slogans keep one line each, as in English. */
+  :root:lang(pt-BR) .mobile-home-copy h2 { font-size: clamp(28px, 9vw, 46px); line-height: 1.1; }
+  :root:lang(pt-BR) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
+  /* One- and two-line descriptions stand side by side: line the cards up from the top. */
+  :root:lang(pt-BR) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  /* The 37% sentence keeps to four lines. */
+  :root:lang(pt-BR) .home-impact h1 { font-size: clamp(27px, 7.4vw, 40px); }
+  :root:lang(pt-BR) .page-heading h1 { font-size: clamp(30px, 8.3vw, 42px); }
+  :root:lang(pt-BR) .learning-prose > section > h2 { font-size: 27px; }
+  /* "Materiais estruturais" on one line beside the count. */
+  :root:lang(pt-BR) #builder-material-title { font-size: 23px; }
+  /* "Raramente" and "Às vezes" do not touch. */
+  :root:lang(pt-BR) .slider-answer { padding-inline: 4px; }
+  :root:lang(pt-BR) .slider-labels button { padding-inline: 0; letter-spacing: -.02em; }
+  /* Result page: title on one line; category and points side by side. */
+  :root:lang(pt-BR) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(pt-BR) .category-bar > div { gap: 6px; letter-spacing: -.015em; }
+  :root:lang(pt-BR) .category-bar b { flex: none; white-space: nowrap; }
+  /* Footer links on one line each. */
+  :root:lang(pt-BR) .footer-nav { grid-template-columns: max-content max-content; justify-content: space-between; gap: 4px 12px; }
+  :root:lang(pt-BR) .footer-nav button { font-size: 15px; letter-spacing: -.01em; }
+}

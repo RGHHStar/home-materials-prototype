@@ -1,0 +1,120 @@
+/* Layout for Tamil only. Words are long and cannot be split, and letters are wide, so a Tamil line needs
+   about 1.4 times the room of an English one: headings are clearly smaller, text columns wider.
+   i18n.js loads this file after every other stylesheet. */
+
+/* Tamil fonts have no ₂ or ≈; without this they come from an unrelated serif. */
+@font-face { font-family: "Small Digits"; src: local("Segoe UI"), local("Liberation Sans"); unicode-range: U+2080-2089, U+2248; }
+:root:lang(ta), :root:lang(ta) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", "Small Digits", var(--indic), "Nirmala UI", sans-serif; }
+
+:root:lang(ta) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b, .mobile-tool > span) { text-wrap: balance; line-height: 1.34; }
+:root:lang(ta) body :is(p, li, small, figcaption) { text-wrap: pretty; }
+/* Nirmala UI has no medium weight: these would come out thin beside the other headings. */
+:root:lang(ta) :is(.assessment-question.single-question legend, .builder-live-heading > span) { font-weight: 700; }
+/* Its next weight is bold, so Latin words and numbers in a heading take the same weight. */
+:root:lang(ta) body :is(h1, h2, h3, .plan-system-card b, .builder-system-visual-copy strong) { font-weight: 700; }
+
+/* ---------- Home ---------- */
+:root:lang(ta) .home-cinematic .home-section-label { font-size: 15px; }
+@media (min-width: 701px) {
+  /* Three lines beside the smoke, two above the house, one for the statement below them. */
+  :root:lang(ta) .home-impact h1 { max-width: 19em; font-size: clamp(30px, 3.2vw, 47px); }
+  :root:lang(ta) .home-assessment-feature h2 { max-width: 13em; font-size: clamp(30px, 3.3vw, 48px); }
+  :root:lang(ta) .home-assessment-feature p { max-width: 560px; }
+  :root:lang(ta) .home-manifesto h2 { font-size: clamp(28px, 3.15vw, 45px); }
+  :root:lang(ta) .home-manifesto h2 span:last-child { font-size: .72em; line-height: 1.4; }
+  :root:lang(ta) .home-section-heading h2 { font-size: clamp(28px, 2.8vw, 40px); }
+  :root:lang(ta) .home-tool-grid :is(.path-card, .builder-promo) h2 { max-width: none; font-size: clamp(23px, 2.1vw, 30px); }
+  :root:lang(ta) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 560px; }
+  :root:lang(ta) .home-learning-intro h2 { font-size: clamp(30px, 3vw, 43px); }
+  :root:lang(ta) .home-learning-intro p { font-size: 17px; }
+  :root:lang(ta) .home-article-row > strong { font-size: 19px; }
+  :root:lang(ta) .home-feedback .feedback-intro h2 { font-size: clamp(28px, 2.7vw, 38px); }
+  :root:lang(ta) .home-feedback p { font-size: 17px; }
+}
+@media (min-width: 1181px) { :root:lang(ta) .home-intro.is-fitted .home-intro-description { max-width: 64cqw; font-size: 1.65cqw; } }
+
+/* ---------- Page titles ---------- */
+:root:lang(ta) .page-heading { max-width: 860px; }
+:root:lang(ta) :is(.page-heading, .view[data-view="house"] .page-heading) h1 { font-size: clamp(27px, 3.1vw, 40px); }
+:root:lang(ta) .feedback-page .feedback-intro h1 { font-size: clamp(28px, 2.6vw, 36px); }
+:root:lang(ta) .plan-section-heading h2 { font-size: 27px; }
+:root:lang(ta) .plan-section-heading > p { max-width: 520px; }
+:root:lang(ta) .assessment-question.single-question legend { font-size: clamp(21px, 2.2vw, 28px); }
+:root:lang(ta) .results-hero h2 { font-size: clamp(26px, 2.4vw, 33px); }
+:root:lang(ta) .category-bar b { flex: none; white-space: nowrap; }
+:root:lang(ta) .help-card { padding: 22px; }
+:root:lang(ta) .help-card ul { line-height: 1.65; }
+:root:lang(ta) .help-card li { margin-bottom: 6px; }
+
+/* ---------- Cards and the builder ---------- */
+:root:lang(ta) .plan-system-card b { font-size: 17px; }
+:root:lang(ta) .builder-system-card b { font-size: 14px; overflow-wrap: break-word; }
+:root:lang(ta) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+:root:lang(ta) .builder-live-heading > span { font-size: 21px; line-height: 1.4; }
+:root:lang(ta) .builder-material-heading h2 { font-size: 25px; }
+:root:lang(ta) #builder-material-count { flex: none; white-space: nowrap; }
+/* The note goes under its label instead of squeezing beside it. */
+:root:lang(ta) .builder-impact-card > div { flex-direction: column; gap: 2px; }
+:root:lang(ta) .builder-estimate-card .primary-btn { font-size: 15px; text-align: left; }
+
+/* ---------- Windows over the page ---------- */
+:root:lang(ta) :is(.modal-header, .compare-modal, .auth-dialog) h2 { font-size: clamp(22px, 2.2vw, 28px); }
+:root:lang(ta) :is(.builder-summary h2, .plan-detail > h2) { font-size: clamp(25px, 2.6vw, 34px); }
+/* The compared materials get columns of equal width, whatever the length of their texts. */
+@media (min-width: 701px) {
+  :root:lang(ta) .compare-table table, :root:lang(ta) table.compare-table { table-layout: fixed; }
+  :root:lang(ta) .compare-table :is(th, td):first-child { width: 220px; }
+}
+
+/* ---------- Articles: the same reading size to the eye, and titles about as tall as in English ---------- */
+@media (min-width: 701px) {
+  :root:lang(ta) .learning-article-view h1 { font-size: clamp(34px, 3.7vw, 50px); }
+  :root:lang(ta) .learning-deck { font-size: 21px; line-height: 1.6; }
+  :root:lang(ta) .learning-prose { font-size: 18px; line-height: 1.8; }
+  :root:lang(ta) .learning-prose h2 { font-size: 30px; }
+  :root:lang(ta) .learning-prose h3 { font-size: 21px; }
+}
+
+@media (max-width: 700px) {
+  :root:lang(ta) .home-intro p { font-size: 16px; }
+  /* Each half of the slogan on its own line. */
+  :root:lang(ta) .mobile-home-copy h2 { font-size: clamp(26px, 7.9vw, 40px); line-height: 1.36; }
+  :root:lang(ta) .mobile-home-copy > .mobile-eyebrow { max-width: none; text-wrap: balance; }
+  :root:lang(ta) .mobile-tools-heading h2 { font-size: 25px; }
+  :root:lang(ta) .mobile-tool { padding: 18px 12px 16px; }
+  :root:lang(ta) .mobile-tool > span { font-size: 16px; }
+  :root:lang(ta) .home-impact h1 { font-size: clamp(20px, 5.9vw, 32px); }
+  :root:lang(ta) .home-learning-intro h2 { font-size: 23px; }
+  :root:lang(ta) .home-learning-intro p { font-size: 16px; line-height: 1.6; }
+  :root:lang(ta) .home-article-row { grid-template-columns: 84px minmax(0, 1fr) 18px; gap: 13px; }
+  :root:lang(ta) .home-article-row > strong { font-size: 16px; }
+  :root:lang(ta) .home-feedback .feedback-intro h2 { font-size: 25px; }
+  :root:lang(ta) .identify-link { text-align: left; }
+  :root:lang(ta) .plan-system-card b { font-size: 16px; }
+  :root:lang(ta) .plan-section-heading h2, :root:lang(ta) .builder-material-heading h2 { font-size: 22px; }
+  :root:lang(ta) .builder-system-visual-copy strong { font-size: 22px; }
+  :root:lang(ta) .builder-material-card b { font-size: 15px; }
+  :root:lang(ta) .builder-impact-card strong { font-size: 16px; }
+  :root:lang(ta) .learning-article-view h1 { font-size: clamp(26px, 7.2vw, 34px); }
+  :root:lang(ta) .learning-prose { font-size: 17px; }
+  :root:lang(ta) .learning-prose h2 { font-size: 23px; }
+  :root:lang(ta) .learning-prose h3 { font-size: 19px; }
+  /* Whole words in both columns of links. */
+  :root:lang(ta) body > footer .footer-nav { grid-template-columns: auto auto; justify-content: space-between; }
+  :root:lang(ta) body > footer .footer-nav button { font-size: 14px; }
+  /* The number of options goes under the title, which needs the full width. */
+  :root:lang(ta) .builder-material-heading { flex-direction: column; gap: 4px; }
+}
+
+/* The links take two rows, so the name and tagline beside them stay whole. */
+@media (min-width: 701px) and (max-width: 1180px) {
+  :root:lang(ta) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(ta) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(ta) body > footer .footer-nav button { text-align: left; }
+}
+
+@media (min-width: 701px) and (max-width: 999px) {
+  /* Card labels stay clear of the drawings, and the description clear of the white wall. */
+  :root:lang(ta) .home-tool-grid :is(.path-number, .step-tag, .home-section-label) { display: block; max-width: 48%; }
+  :root:lang(ta) .home-assessment-feature p { max-width: 400px; }
+}

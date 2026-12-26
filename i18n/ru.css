@@ -1,0 +1,83 @@
+/* Layout for Russian only: words are longer than in English and Cyrillic letters are wider,
+   so headings are a step smaller, balanced and never hyphenated. i18n.js loads this file after every other stylesheet. */
+
+/* One serif for Cyrillic, Latin and digits; Georgia is missing on Android and Linux. */
+:root:lang(ru) { --serif: Georgia, "PT Serif", "Noto Serif", serif; }
+
+:root:lang(ru) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .plan-item-card b, .builder-system-card b, .builder-material-card b) { hyphens: manual; text-wrap: balance; }
+:root:lang(ru) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small) { text-wrap: pretty; }
+/* Tight tracking made for Latin makes ш, и and п run together. */
+:root:lang(ru) body :is(h1, h2) { letter-spacing: -.022em; }
+:root:lang(ru) .home-intro h2 { letter-spacing: -.05em; }
+:root:lang(ru) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .1em; }
+
+/* Builder: label above note in both panels, and a wider text column for "Водопроводные". */
+:root:lang(ru) .builder-impact-card > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+:root:lang(ru) .builder-system-card b { letter-spacing: -.01em; }
+
+:root:lang(ru) .category-bar b { flex: none; white-space: nowrap; }
+
+@media (min-width: 701px) {
+  :root:lang(ru) .home-impact h1 { max-width: 15em; font-size: clamp(34px, 3.9vw, 55px); line-height: 1.14; }
+  :root:lang(ru) .home-assessment-feature h2 { max-width: 11em; font-size: clamp(35px, 4.2vw, 58px); line-height: 1.12; }
+  :root:lang(ru) .home-assessment-feature p { max-width: 540px; }
+  :root:lang(ru) .home-manifesto h2 { font-size: clamp(34px, 4.1vw, 56px); line-height: 1.14; }
+  :root:lang(ru) .home-section-heading h2 { font-size: clamp(31px, 3.4vw, 46px); line-height: 1.14; }
+  :root:lang(ru) .home-learning-intro h2 { font-size: clamp(34px, 3.7vw, 54px); line-height: 1.1; }
+  :root:lang(ru) .feedback-intro :is(h1, h2) { font-size: clamp(32px, 3.3vw, 46px); line-height: 1.16; }
+  :root:lang(ru) .page-heading { max-width: 830px; }
+  :root:lang(ru) .page-heading h1, :root:lang(ru) .view[data-view="house"] .page-heading h1 { font-size: clamp(33px, 4.2vw, 46px); line-height: 1.2; }
+  :root:lang(ru) .plan-system-card b { font-size: 18px; }
+  :root:lang(ru) body > footer > p { max-width: 66em; padding-right: 160px; }
+  /* Articles: about as many heading lines as in English, and slightly smaller text for the longer paragraphs. */
+  :root:lang(ru) .learning-story h1 { font-size: clamp(38px, 4.4vw, 58px); line-height: 1.14; }
+  :root:lang(ru) .learning-prose { font-size: 19px; line-height: 1.75; }
+  :root:lang(ru) .learning-prose h2 { font-size: 33px; line-height: 1.24; }
+  :root:lang(ru) .learning-figure h3 { font-size: 22px; }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(ru) .home-article-row > strong { font-size: 20px; line-height: 1.28; }
+  :root:lang(ru) .design-builder-shell .builder-tabs .builder-system-card { grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 8px; padding-right: 8px; }
+  :root:lang(ru) .builder-system-card img { width: 56px; height: 56px; }
+  :root:lang(ru) .design-builder-shell .builder-material-card { grid-template-columns: 76px minmax(0, 1fr) 26px; }
+  :root:lang(ru) .builder-material-card img { width: 76px; height: 76px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name beside them stays whole. */
+  :root:lang(ru) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(ru) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(ru) body > footer .footer-nav button { text-align: left; }
+}
+
+@media (max-width: 700px) {
+  /* One- and two-line descriptions stand side by side: line the cards up from the top. */
+  :root:lang(ru) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  :root:lang(ru) .mobile-tools-heading h2 { font-size: 27px; }
+  :root:lang(ru) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
+  :root:lang(ru) .mobile-home-copy h2 { font-size: clamp(31px, 8.8vw, 40px); line-height: 1.16; }
+  :root:lang(ru) .home-impact h1 { font-size: clamp(25px, 6.9vw, 38px); line-height: 1.2; }
+  :root:lang(ru) .home-learning-intro h2 { font-size: 30px; line-height: 1.16; }
+  :root:lang(ru) .page-heading h1, :root:lang(ru) .view[data-view="house"] .page-heading h1, :root:lang(ru) .feedback-page .feedback-intro h1 { font-size: clamp(27px, 7.4vw, 38px); line-height: 1.2; }
+  :root:lang(ru) .plan-system-card b { font-size: 17px; }
+  :root:lang(ru) .learning-story h1 { font-size: clamp(29px, 8vw, 40px); line-height: 1.18; }
+  :root:lang(ru) .learning-prose { font-size: 17px; }
+  :root:lang(ru) .learning-prose h2 { font-size: 26px; line-height: 1.24; }
+  /* Two-word titles and "38 · Умеренный" on one line. */
+  :root:lang(ru) #builder-material-title { font-size: 21px; }
+  :root:lang(ru) #builder-current-system { font-size: 23px; }
+  :root:lang(ru) #builder-material-count { flex: none; white-space: nowrap; }
+  :root:lang(ru) .builder-impact-card strong { font-size: 15px; letter-spacing: -.02em; }
+  :root:lang(ru) .results-hero h2 { font-size: 28px; line-height: 1.2; }
+  :root:lang(ru) dialog h2, :root:lang(ru) .modal h2 { font-size: 26px; line-height: 1.2; }
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  /* The narrowest cards: "Водопроводные" stays whole with some slack. */
+  :root:lang(ru) .plan-system-card b { font-size: 16px; }
+}
+@media (min-width: 701px) and (max-width: 999px) {
+  /* Three builder columns would split "Теплоизоляция" and "Водопроводные". */
+  :root:lang(ru) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

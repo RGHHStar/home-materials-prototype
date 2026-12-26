@@ -1,0 +1,60 @@
+/* Layout for Polish only. Polish runs about 10% longer than English, with long inflected words
+   (zrównoważony, konstrukcyjne), so headings are balanced and slightly smaller, and text columns wider.
+   One-letter words (i, w, z, o) are tied to the next word by non-breaking spaces in the texts. */
+
+/* No heading leaves one short word on its last line; paragraphs avoid it too. */
+:root:lang(pl) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .home-text-link span, .plan-system-card b, .builder-system-card b, .builder-material-card b, .impact-gauge small) { text-wrap: balance; }
+:root:lang(pl) body :is(p, li, figcaption, small, .carbon-life-stages span) { text-wrap: pretty; }
+/* Words fit whole at these sizes, so none needs a hyphen. */
+:root:lang(pl) body :is(h2, h3, b, strong) { hyphens: manual; }
+
+:root:lang(pl) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .12em; }
+/* Accents on capitals (Ś, Ó) need a little air under the line above. */
+:root:lang(pl) .home-tool-grid h2, :root:lang(pl) .feedback-intro :is(h1, h2) { line-height: 1.14; }
+/* The option count and the points stay on one line. */
+:root:lang(pl) #builder-material-count { flex: none; white-space: nowrap; }
+:root:lang(pl) .category-bar b { flex: none; white-space: nowrap; }
+
+@media (min-width: 701px) {
+  :root:lang(pl) .page-heading { max-width: 820px; }
+  :root:lang(pl) .page-heading h1 { font-size: clamp(40px, 4.6vw, 51px); }
+  :root:lang(pl) .plan-system-card b { font-size: 18px; }
+  /* Row labels in the comparison are longer; a wider first column keeps them on two lines at most. */
+  :root:lang(pl) .compare-table td:first-child { width: 168px; }
+  /* Articles: titles take about as many lines as in English. */
+  :root:lang(pl) .learning-story h1 { font-size: clamp(38px, 4.8vw, 64px); }
+  :root:lang(pl) .learning-prose > section > h2 { font-size: clamp(29px, 2.8vw, 35px); }
+}
+
+@media (min-width: 1000px) {
+  /* The three-column strip in the builder is the narrowest place for "hydroizolacyjne". */
+  :root:lang(pl) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* Two columns, so no word in the builder cards splits. */
+  :root:lang(pl) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:lang(pl) .home-tool-grid h2 { font-size: 26px; }
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(pl) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(pl) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(pl) body > footer .footer-nav button { text-align: left; }
+}
+
+@media (max-width: 700px) {
+  :root:lang(pl) .page-heading h1 { font-size: clamp(29px, 7.7vw, 40px); }
+  :root:lang(pl) .home-impact h1 { font-size: clamp(27px, 7.4vw, 40px); }
+  /* Here plain wrapping gives fuller lines than balancing. */
+  :root:lang(pl) body .home-cinematic.home-impact h1 { text-wrap: wrap; }
+  :root:lang(pl) :is(.builder-summary, .compare-modal) h2 { font-size: 27px; }
+  :root:lang(pl) .home-learning-intro h2 { font-size: 33px; }
+  :root:lang(pl) .home-article-row > strong { font-size: 17px; }
+  /* One- and two-line descriptions stand side by side: line the cards up from the top. */
+  :root:lang(pl) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }
+  :root:lang(pl) .plan-system-card b { font-size: 18px; }
+  :root:lang(pl) .learning-story h1 { font-size: 34px; }
+  :root:lang(pl) .learning-prose > section > h2 { font-size: 25px; }
+  /* Result page: the title on one line. */
+  :root:lang(pl) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(pl) .category-bar > div { gap: 8px; }
+}

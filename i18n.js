@@ -1,6 +1,7 @@
 /* Languages, translations and the language menu. Loads before every script that shows text.
    English and French copy lives beside the code that uses it. Every other language is one file,
    i18n/<code>.json, that maps a short hash of the English text to its translation.
+   Every language except English also has i18n/<code>.css, which fits the layout to that language.
    Text without a translation stays in English. See i18n/README.md. */
 (() => {
   'use strict';
@@ -75,10 +76,24 @@
       .catch(error => { files.delete(url); throw error; }));
     return files.get(url);
   }
+  // The site stays usable without the layout file, so a failed download does not stop the language.
+  const layouts = new Map();
+  function loadLayout(code) {
+    if (!layouts.has(code)) layouts.set(code, new Promise(resolve => {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `i18n/${code}.css`;
+      link.dataset.layout = code;
+      link.onload = () => { layouts.set(code, true); resolve(); };
+      link.onerror = () => { link.remove(); layouts.delete(code); resolve(); };
+      document.body.append(link);
+    }));
+    return layouts.get(code);
+  }
   // Right-to-left languages swap every stylesheet for the mirrored copy that the build makes.
   let mirrored;
   function loadMirrored() {
-    mirrored ||= Promise.all([...document.querySelectorAll('link[rel="stylesheet"]')].map(link => new Promise((resolve, reject) => {
+    mirrored ||= Promise.all([...document.querySelectorAll('link[rel="stylesheet"]:not([data-layout])')].map(link => new Promise((resolve, reject) => {
       const copy = link.cloneNode();
       copy.href = link.getAttribute('href').replace('.css', '.rtl.css');
       copy.media = 'not all';
@@ -98,15 +113,16 @@
       copy.media = rtl ? 'all' : 'not all';
     }
   }
-  const ready = code => builtIn(code) || (tables.has(code) && (!find(code)?.rtl || Boolean(mirrored?.pairs)));
+  const ready = code => builtIn(code) || (layouts.get(code) === true && tables.has(code) && (!find(code)?.rtl || Boolean(mirrored?.pairs)));
   const load = code => builtIn(code) ? Promise.resolve()
-    : Promise.all([loadFile(code, ''), find(code).rtl && loadMirrored()]);
+    : Promise.all([loadLayout(code), loadFile(code, ''), find(code).rtl && loadMirrored()]);
   const loadArticles = code => builtIn(code) ? Promise.resolve() : loadFile(code, 'articles/');
   function use(code) {
     current = find(code) || languages[0];
     cache = new WeakMap();
     root.dir = current.rtl ? 'rtl' : 'ltr';
     mirror(Boolean(current.rtl));
+    if (code === 'fr') loadLayout(code);
     // Scripts that watch the lang attribute redraw their own text after this.
     root.lang = current.locale;
     drawMenu();
@@ -234,10 +250,10 @@
   drawMenu();
 
   window.EverDwellI18n = {
-    languages, key, format, tr, pick, load, loadArticles, ready, use, busy, fail,
+    languages, key, format, tr, pick, load, loadLayout, loadArticles, ready, use, busy, fail,
     known: code => Boolean(find(code)),
     get code() { return current.code; },
-    // Prices, dates and scores keep the digits 0-9 in every language.
-    get locale() { return builtIn(current.code) ? current.locale : current.locale + '-u-nu-latn'; },
+    // Prices, dates and scores keep the digits 0-9 in every language. Spanish uses Latin American formats.
+    get locale() { return builtIn(current.code) ? current.locale : (current.code === 'es' ? 'es-MX' : current.locale) + '-u-nu-latn'; },
   };
 })();

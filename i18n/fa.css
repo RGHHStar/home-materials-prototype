@@ -1,0 +1,101 @@
+/* Layout for Persian. Written left to right; the build mirrors it.
+   Persian runs a little shorter than English, but its letters are smaller at the same size and reach
+   further below the line. So: larger text and looser lines, and headings of about the same width. */
+
+/* The text scale. From 1000px up the page is shown at 90%, so the numbers there are larger. */
+:root:lang(fa) { --note: 14px; --small: 15px; --body: 16.5px; --lead: 18px; }
+@media (min-width: 1000px) { :root:lang(fa) { --note: 15.5px; --small: 16.5px; --body: 18px; --lead: 20px; } }
+
+:root:lang(fa) body :is(h1, h2, h3, h4, legend, .home-article-row > strong) { text-wrap: balance; }
+:root:lang(fa) body :is(p, small, figcaption, li) { text-wrap: pretty; }
+/* These are headings too, and look thin beside the others. */
+:root:lang(fa) :is(.assessment-question.single-question legend, .builder-live-heading > span, .plan-system-card b, .builder-system-visual-copy strong) { font-weight: 600; }
+
+/* 13px in English */
+:root:lang(fa) :is(.plan-item-card small, .builder-system-visual-copy > span, .builder-system-card small, .builder-material-card small,
+  .builder-impact-card small, .builder-estimate-card > small, .result-card .match > span, .compare-tray span, .compare-table .table-small, .pricing-basis,
+  .category-bar b, .impact-gauge :is(span, small), .slider-value small, .auth-field-help, .auth-divider, .auth-school-note, .auth-footer,
+  .plan-score-layout section > span, .overall-toggle small, .plan-price-box > div > span, .plan-price-box > small, .score-ring small,
+  .summary-complete, .summary-overall-card > span, .summary-rating-card > span, .summary-total-price small, .purchase-list small,
+  .ed-agent-status, .ed-agent-eyebrow, .ed-agent-note, .mobile-eyebrow, .learning-eyebrow, .learning-meta, .learning-story figcaption) { font-size: var(--note); }
+/* 14px in English */
+:root:lang(fa) :is(.identify-link, .plan-breadcrumb, .plan-breadcrumb button, .plan-view-toolbar > span, .plan-view-toggle button, .plan-section-heading > p, .plan-system-card small,
+  .save-panel span, .save-panel button, .assessment-progress span, .category-bar > div > span, .review-item p, .slider-labels button,
+  .builder-live-heading > small, .builder-score-hero > :is(span, small), .builder-impact-card > div > span, .builder-progress-card > div,
+  .builder-estimate-card > span, .builder-system-visual-copy small, .builder-step-line, .builder-material-heading > div > span, .builder-material-heading > small,
+  .help-card :is(li, p), .example-row, .example-row button, .results-heading > p, .result-name small, .match-option label, .compare-tray b, .compare-table :is(th, td), .modal-intro,
+  #auth-intro, .auth-dialog label, .auth-send, .auth-submit, .auth-google, .auth-status, .feedback-private, .feedback-message-meta, .feedback-actions p,
+  #plan-rating-breakdown, .plan-price-box > div > b, .builder-summary-intro, .summary-advice > p, .summary-suggestion p, .summary-no-advice, .purchase-list :is(summary, div), .summary-total-price span,
+  .ed-agent-welcome p, .ed-agent-bubble, .mobile-tool small, .learning-figure header p, .carbon-life-stages span, .learning-sources :is(li p, .learning-methods)) { font-size: var(--small); }
+:root:lang(fa) :is(#ed-agent-panel .ed-agent-prompt, body > footer p, body > footer p > *) { font-size: var(--small); }
+/* 15-16px in English */
+:root:lang(fa) :is(.page-heading > p, .results-hero p, .assessment-options label > span, .location-chip, .field-label, .save-panel strong, .review-item b, .help-card h3, .assessment-result-grid h3,
+  .plan-short-description, .summary-suggestion h4, .feedback-form label, #sustainable-materials-content .materials-value-options p, .carbon-operation p) { font-size: var(--body); }
+:root:lang(fa) :is(.home-section-label, .home-section-label.dark, .step-tag, .modal-eyebrow, .path-number, .plan-section-heading > div > span) { font-size: var(--small); }
+:root:lang(fa) :is(.page-heading > p, .results-hero p, .help-card :is(li, p), .plan-short-description, .review-item p, .builder-summary-intro, .plan-section-heading > p) { line-height: 1.75; }
+/* The fonts' own line height is tall and swells every button. */
+:root:lang(fa) :is(.primary-btn, .secondary-btn, .save-panel button, .location-chip, .home-outline-btn, .mobile-hero-cta) { line-height: 1.5; }
+
+/* ---------- Order of numbers and signs in a right-to-left line ---------- */
+/* "72 / 100" and "6 / 13" would read backwards. */
+:root:lang(fa) :is(.score-ring > div, .impact-gauge span, .builder-progress-card b, #feedback-count) { direction: /*rtl:ignore*/ ltr; unicode-bidi: isolate; }
+:root:lang(fa) .builder-score-hero { direction: /*rtl:ignore*/ ltr; text-align: left; }
+:root:lang(fa) .builder-score-hero > i { direction: /*rtl:ignore*/ rtl; }
+/* English titles keep their full stop at their own end. */
+:root:lang(fa) .learning-sources li a { unicode-bidi: plaintext; }
+/* The "next" arrow in these cards is drawn in place, so the shared rule misses it. */
+:root:lang(fa) .builder-system-card:not(.configured) > i svg { transform: scaleX(-1); }
+
+/* Charts read left to right, their Persian labels right to left. */
+:root:lang(fa) .rf-plot { text-align: /*rtl:ignore*/ left; line-height: 1.5; }
+:root:lang(fa) :is(.rf-plot > div:first-child, .rf-line > *, .rf-share div, .rf-ref) { unicode-bidi: plaintext; }
+:root:lang(fa) :is(.rf-share div:last-child, .rf-ref) { text-align: /*rtl:ignore*/ right; }
+:root:lang(fa) .rf-plot details { direction: /*rtl:ignore*/ rtl; text-align: /*rtl:ignore*/ right; }
+:root:lang(fa) .rf-line b { margin: /*rtl:ignore*/ 0 0 0 auto; }
+
+/* ---------- Home ---------- */
+:root:lang(fa) .home-intro h2 { --title-max: 14; line-height: 1.3; }
+@media (min-width: 1181px) {
+  :root:lang(fa) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; font-size: 2.05cqw; line-height: 1.7; }
+  :root:lang(fa) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: .5cqw; }
+}
+@media (min-width: 701px) {
+  :root:lang(fa) .home-impact h1 { margin: 14px 0 24px; font-size: clamp(36px, 4.6vw, 66px); }
+  :root:lang(fa) .home-assessment-feature h2 { margin: 12px 0 14px; font-size: clamp(42px, 5.2vw, 74px); }
+  :root:lang(fa) .home-assessment-feature p { max-width: 31em; font-size: var(--lead); line-height: 1.75; }
+  :root:lang(fa) :is(.home-text-link, .home-outline-btn) { font-size: var(--body); }
+  :root:lang(fa) .home-manifesto h2 { font-size: clamp(42px, 5.2vw, 74px); }
+  :root:lang(fa) .home-manifesto h2 span:last-child { margin-top: 12px; font-size: .6em; line-height: 1.5; }
+  :root:lang(fa) .home-section-heading h2 { font-size: clamp(36px, 4vw, 57px); }
+  :root:lang(fa) .home-tool-grid :is(.path-card, .builder-promo) h2 { margin: 116px 0 10px; font-size: clamp(32px, 2.9vw, 45px); }
+  :root:lang(fa) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 31em; font-size: var(--body); line-height: 1.75; }
+  :root:lang(fa) .home-learning-intro h2 { font-size: clamp(36px, 4.2vw, 62px); }
+  :root:lang(fa) .home-learning-intro p { padding-bottom: 8px; font-size: var(--lead); line-height: 1.75; }
+  :root:lang(fa) .home-article-row > strong { font-size: 24px; line-height: 1.5; }
+  :root:lang(fa) .home-article-row > i { font-size: var(--body); }
+  :root:lang(fa) .feedback-intro > p { font-size: var(--lead); }
+}
+
+/* ---------- Pages with a page heading ---------- */
+@media (min-width: 701px) {
+  :root:lang(fa) .page-heading, :root:lang(fa) .view[data-view="house"] .page-heading { max-width: 900px; }
+  :root:lang(fa) .page-heading > p, :root:lang(fa) .view[data-view="house"] .page-heading > p { max-width: 44em; }
+}
+:root:lang(fa) .plan-system-card b { font-size: 20px; }
+:root:lang(fa) :is(.plan-item-card, .builder-material-card) b { font-size: 17px; }
+:root:lang(fa) .builder-system-card b { font-size: 15.5px; }
+@media (min-width: 1000px) {
+  :root:lang(fa) .plan-system-card b { font-size: 23px; }
+  :root:lang(fa) :is(.plan-item-card, .builder-material-card) b { font-size: 19px; }
+  :root:lang(fa) .builder-system-card b { font-size: 16.5px; }
+}
+
+/* No single word left on a second line. */
+:root:lang(fa) :is(.home-text-link > span, .builder-material-heading > div, .builder-step-line, .feedback-private) { text-wrap: balance; }
+:root:lang(fa) #builder-material-count { white-space: nowrap; }
+:root:lang(fa) .builder-impact-card > div > span { line-height: 1.5; }
+:root:lang(fa) .home-article-row > i svg { vertical-align: middle; }
+/* A label and its number sit on one line even though their fonts differ. */
+:root:lang(fa) :is(.category-bar, .builder-progress-card) > div { align-items: baseline; }
+:root:lang(fa) .compare-table tr > :first-child { line-height: 1.5; text-wrap: balance; }
+@media (min-width: 1000px) { :root:lang(fa) .compare-table tr > :first-child { width: 165px; } }

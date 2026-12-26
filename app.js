@@ -31,13 +31,17 @@ restoreJourney(returned?.progress);
 state.planSystem = initialLocation.planSystem;
 const savedLanguage = state.lang;
 applyLanguage(i18n.ready(savedLanguage) ? savedLanguage : "en", true);
-// Hold the first paint for a moment while the saved language arrives, so English does not flash.
-if (state.lang !== savedLanguage) {
+// Hold the first paint for a moment while the saved language and its layout arrive, so English does not flash.
+if (state.lang !== savedLanguage || savedLanguage === "fr") {
   const page = document.documentElement;
   const show = () => page.classList.remove("language-pending");
   page.classList.add("language-pending");
   setTimeout(show, 1500);
-  chooseLanguage(savedLanguage).finally(show);
+  Promise.resolve(
+    savedLanguage === "fr"
+      ? i18n.loadLayout(savedLanguage)
+      : chooseLanguage(savedLanguage),
+  ).finally(show);
 }
 const pageReady = routeTo(initialLocation.route, "replace", {
   preservePlan: true,

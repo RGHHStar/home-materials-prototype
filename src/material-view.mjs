@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { i18n } from "./session.mjs";
+import { i18n, decimal } from "./session.mjs";
 function starRow(score) {
   const normalized = Math.max(
     0,
@@ -12,9 +12,10 @@ function starRow(score) {
       return `<i style="--star-fill:${fill}%" aria-hidden="true"></i>`;
     })
     .join("");
+  const shown = decimal(normalized);
   const label =
-    normalized.toFixed(1) + " " + i18n.pick("out of 5", "sur 5");
-  return `<span class="stars" aria-label="${label}">${stars}<small>${normalized.toFixed(1)}</small></span>`;
+    shown + " " + i18n.pick("out of 5", "sur 5");
+  return `<span class="stars" aria-label="${label}">${stars}<small>${shown}</small></span>`;
 }
 const planSystemImages = {
   structural: "assets/plan/system-foundation.jpg",

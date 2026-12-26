@@ -1,5 +1,14 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { i18n, state, qs, t, m, itemPrice, itemEstimate } from "./session.mjs";
+import {
+  i18n,
+  state,
+  qs,
+  t,
+  m,
+  itemPrice,
+  itemEstimate,
+  decimal,
+} from "./session.mjs";
 import {
   starRow,
   planSampleFor,
@@ -186,7 +195,7 @@ function openBuilderBill() {
     ? suggestions
         .map(
           (suggestion, index) =>
-            `<article class="summary-suggestion"><span>${String(index + 1).padStart(2, "0")}</span><div><h4>${t("summaryConsider")(m(suggestion.alternative), m(suggestion.entry.item), m(suggestion.entry.system))}</h4><p>${t("summaryImproves")(suggestion.metricLabel, suggestion.entry.item[suggestion.metric].toFixed(1), suggestion.alternative[suggestion.metric].toFixed(1), suggestion.scoreGain)}</p></div></article>`,
+            `<article class="summary-suggestion"><span>${String(index + 1).padStart(2, "0")}</span><div><h4>${t("summaryConsider")(m(suggestion.alternative), m(suggestion.entry.item), m(suggestion.entry.system))}</h4><p>${t("summaryImproves")(suggestion.metricLabel, decimal(suggestion.entry.item[suggestion.metric]), decimal(suggestion.alternative[suggestion.metric]), suggestion.scoreGain)}</p></div></article>`,
         )
         .join("")
     : `<p class="summary-no-advice">${t("summaryNoAdvice")}</p>`;

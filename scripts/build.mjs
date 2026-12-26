@@ -1,4 +1,4 @@
-import {buildSync} from 'esbuild';
+import {buildSync,transformSync} from 'esbuild';
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,lstatSync,existsSync} from 'node:fs';
 import {dirname,join,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -41,7 +41,7 @@ function browserBundle(src){
 }
 const verified=new Map();
 for(const name of files){
-  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|(?:privacy|terms)\.html|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json|i18n\/(?:articles\/)?[\w-]+\.json)$/.test(name)) throw Error('Forbidden file '+name);
+  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|(?:privacy|terms)\.html|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json|i18n\/(?:articles\/)?[\w-]+\.json|i18n\/[\w-]+\.css)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);
@@ -51,6 +51,12 @@ for(const name of files){
   if(name.endsWith('.html')){
     const icons=readFileSync(join(root,'shared/icons.svg'),'utf8');
     bytes=Buffer.from(bytes.toString().replace('<body>','<body>'+icons));
+  }
+  // Layout files are written left to right. Each serves one language, so only its own direction is built.
+  const layout=name.match(/^i18n\/([\w-]+)\.css$/)?.[1];
+  if(layout){
+    const css=['ar','fa','ur'].includes(layout)?rtlcss.process(bytes.toString()):bytes.toString();
+    bytes=Buffer.from(transformSync(css,{loader:'css',minify:true}).code||'/**/');
   }
   if(!bytes.length) throw Error('Empty '+name);
   if(!/\.(jpg|png|webp|woff2)$/.test(name)){

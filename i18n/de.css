@@ -1,0 +1,77 @@
+/* Layout for German only. German runs about 12% longer than English, with long compound words:
+   headings are balanced and slightly smaller, and narrow cards get room for a whole word.
+   i18n.js loads this file after every other stylesheet. */
+
+/* No heading leaves one short word on its last line; paragraphs avoid it too. */
+:root:lang(de) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
+:root:lang(de) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span) { text-wrap: pretty; }
+
+/* Otherwise the dot before the link starts a line. */
+:root:lang(de) body > footer p { text-wrap: wrap; }
+
+/* Labels in capitals: readable size for the longer words. */
+:root:lang(de) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .1em; }
+
+/* Compound names (Bodenbeläge, Keramikfliesen) stay whole in the cards. */
+:root:lang(de) body :is(.plan-system-card b, .builder-system-card b, .builder-material-card b, .builder-system-visual-copy strong, #builder-material-title, #plan-system-title) { hyphens: manual; }
+:root:lang(de) .builder-system-card b { letter-spacing: -.01em; }
+:root:lang(de) #builder-material-count { flex: none; white-space: nowrap; }
+
+/* "Gesundheitsbedenken" and its hint do not fit side by side; both cards stack them alike. */
+:root:lang(de) .builder-impact-card > div:first-child { flex-wrap: wrap; row-gap: 2px; }
+:root:lang(de) .builder-impact-card > div:first-child > * { flex: 1 0 100%; text-align: left; }
+
+/* Answers under the slider ("Manchmal") stay whole, with their dots in one row. */
+:root:lang(de) .slider-labels { align-items: flex-start; }
+:root:lang(de) .slider-labels button { overflow-wrap: normal; }
+
+/* Row labels in the comparison are long words. */
+@media (min-width: 701px) {
+  :root:lang(de) .compare-table td:first-child { width: 168px; }
+}
+
+@media (min-width: 701px) {
+  /* "EverDwell zu verbessern" on one line. */
+  :root:lang(de) #home-feedback-title { font-size: clamp(32px, 3.4vw, 43px); }
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  :root:lang(de) .plan-system-card b { font-size: 18px; }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(de) .page-heading { max-width: 800px; }
+  /* The three-column strip in the builder is the narrowest place for a compound name. */
+  :root:lang(de) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (min-width: 1181px) {
+  /* Articles: section titles about as many lines as in English. */
+  :root:lang(de) .learning-prose > section > h2 { font-size: 36px; }
+}
+
+@media (max-width: 700px) {
+  :root:lang(de) .home-cinematic .home-section-label { letter-spacing: .04em; }
+  :root:lang(de) #mobile-home-title { font-size: clamp(30px, 9.5vw, 40px); }
+  :root:lang(de) .home-impact h1 { font-size: clamp(27px, 7.4vw, 40px); }
+  :root:lang(de) .page-heading h1 { font-size: clamp(32px, 8.4vw, 42px); }
+  :root:lang(de) .learning-prose > section > h2 { font-size: 27px; }
+  /* Result page: the title on one line, and category and points side by side. */
+  :root:lang(de) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(de) .category-bar > div { gap: 6px; letter-spacing: -.012em; }
+  :root:lang(de) .category-bar b { flex: none; white-space: nowrap; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(de) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(de) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(de) body > footer .footer-nav button { text-align: left; }
+  /* The description stays on the dark half of the picture, clear of the white wall. */
+  :root:lang(de) .home-assessment-feature p { max-width: 400px; }
+}
+
+/* The smallest phones have no room for the longest words, so these break at a syllable. */
+@media (max-width: 359px) {
+  :root:lang(de) body .builder-material-card b { hyphens: auto; }
+}

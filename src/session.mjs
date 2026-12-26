@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { price, estimate } from "../shared/units.mjs";
+import { price, estimate, installedRange } from "../shared/units.mjs";
 import { copy } from "./translations.mjs";
 
 // Set up by i18n.js, which loads first.
@@ -46,9 +46,19 @@ const itemPrice = (item) =>
     ? item.priceFr
     : i18n.code === "en"
       ? item.priceEn
-      : price(item, "en", i18n.tr);
+      : price(item, i18n.code, i18n.tr);
 const itemEstimate = (item) =>
-  estimate(item, i18n.code === "fr" ? "fr" : "en", i18n.tr);
+  estimate(item, i18n.code, i18n.tr);
+const installedCost = (material) =>
+  i18n.code === "en" || i18n.code === "fr"
+    ? m(material).cost
+    : installedRange(material.installedCentsPerSqFt, i18n.code);
+// Ratings such as 4.5, with the decimal sign of the language.
+const decimal = (value) =>
+  value.toLocaleString(i18n.locale, {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
 
 export {
   i18n,
@@ -61,4 +71,6 @@ export {
   pair,
   itemPrice,
   itemEstimate,
+  installedCost,
+  decimal,
 };

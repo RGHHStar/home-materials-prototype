@@ -50,7 +50,10 @@ function loadScript(src) {
 
 async function renderArticle(route) {
   const target = qs("#" + route + "-content");
-  if (target.dataset.rendered === state.lang) return;
+  const lang = state.lang;
+  // The language can change while the files load. That change starts its own render.
+  const outdated = () => route !== state.route || lang !== state.lang;
+  if (target.dataset.rendered === lang) return;
   delete target.dataset.rendered;
   const [source, draw] = articleRoutes[route];
   target.setAttribute("aria-busy", "true");
@@ -59,13 +62,13 @@ async function renderArticle(route) {
     await Promise.all([
       loadScript("article-common.js"),
       loadScript(source),
-      i18n.loadArticles(state.lang),
+      i18n.loadArticles(lang),
     ]);
-    if (route !== state.route || target.dataset.rendered === state.lang) return;
+    if (outdated() || target.dataset.rendered === lang) return;
     draw();
-    target.dataset.rendered = state.lang;
+    target.dataset.rendered = lang;
   } catch {
-    if (route !== state.route) return;
+    if (outdated()) return;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "back-link";
@@ -76,7 +79,7 @@ async function renderArticle(route) {
       retry,
     );
   } finally {
-    target.removeAttribute("aria-busy");
+    if (lang === state.lang) target.removeAttribute("aria-busy");
   }
 }
 

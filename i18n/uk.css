@@ -1,0 +1,65 @@
+/* Layout for Ukrainian only. Ukrainian runs about 10% longer than English, with long words that must
+   not split, so headings are balanced and slightly smaller, and narrow cards get smaller type. */
+
+/* No heading leaves one short word on its last line; paragraphs avoid it too. */
+:root:lang(uk) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
+:root:lang(uk) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .builder-impact-card small, .carbon-life-stages span) { text-wrap: pretty; }
+
+/* Cyrillic letters are squarer than Latin ones and touch at the tight spacing meant for English. */
+:root:lang(uk) body :is(.home-impact h1, .home-assessment-feature h2, .page-heading h1, .learning-story-header h1, .mobile-tools-heading h2) { letter-spacing: -.02em; }
+
+/* Labels in capitals: readable size for the longer words. */
+:root:lang(uk) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .1em; }
+
+/* Three lines as in English, clear of the chimneys. */
+:root:lang(uk) .home-impact h1 { max-width: 14.5em; }
+/* The title stays clear of the white wall in the picture. */
+:root:lang(uk) .home-assessment-feature h2 { max-width: 11em; }
+
+/* Names of house systems and materials stay whole in the cards. */
+:root:lang(uk) body :is(.plan-system-card b, .builder-system-card b, .builder-system-visual-copy strong, .builder-material-card b, #builder-material-title, #plan-system-title) { hyphens: manual; }
+:root:lang(uk) .plan-system-card b { font-size: 18px; }
+:root:lang(uk) .builder-system-card b { font-size: 14px; letter-spacing: -.01em; }
+:root:lang(uk) #builder-material-count { flex: none; white-space: nowrap; }
+
+@media (min-width: 701px) {
+  /* Row labels in the comparison are long words. */
+  :root:lang(uk) .compare-table td:first-child { width: 176px; }
+  /* Articles: section titles about as many lines as in English. */
+  :root:lang(uk) .learning-prose > section > h2 { font-size: 32px; }
+}
+
+@media (min-width: 1000px) {
+  :root:lang(uk) .page-heading, :root:lang(uk) .view[data-view="house"] .page-heading { max-width: 980px; }
+  :root:lang(uk) .page-heading h1, :root:lang(uk) .view[data-view="house"] .page-heading h1 { font-size: 46px; }
+  :root:lang(uk) .page-heading > p { max-width: 760px; }
+  :root:lang(uk) .learning-story-header h1 { font-size: 60px; }
+  :root:lang(uk) .home-feedback .feedback-intro h2 { font-size: clamp(30px, 3.1vw, 42px); }
+  /* The three-column strip in the builder is the narrowest place for a long word. */
+  :root:lang(uk) .design-builder-shell .builder-tabs .builder-system-card { column-gap: 8px; padding-right: 8px; }
+}
+
+@media (max-width: 700px) {
+  :root:lang(uk) .home-impact h1 { font-size: clamp(26px, 7vw, 40px); }
+  :root:lang(uk) .page-heading h1 { font-size: clamp(30px, 7.8vw, 42px); }
+  :root:lang(uk) .learning-prose > section > h2 { font-size: 26px; }
+  /* Score and its word on one line; the material title too. */
+  :root:lang(uk) .builder-impact-card strong { font-size: 15px; letter-spacing: -.015em; white-space: nowrap; }
+  :root:lang(uk) #builder-material-title { font-size: 23px; }
+  /* Result page: category and points side by side. */
+  :root:lang(uk) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
+  :root:lang(uk) .category-bar > div { gap: 6px; letter-spacing: -.012em; }
+  :root:lang(uk) .category-bar b { flex: none; white-space: nowrap; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(uk) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(uk) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(uk) body > footer .footer-nav button { text-align: left; }
+  /* Two columns, because three split words such as Теплоізоляція. */
+  :root:lang(uk) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root:lang(uk) .builder-progress-card > div > :last-child { flex: none; white-space: nowrap; }
+  /* The description stays on the dark half of the picture. */
+  :root:lang(uk) .home-assessment-feature p { max-width: 400px; }
+}

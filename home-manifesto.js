@@ -53,7 +53,9 @@ function renderHomeManifesto(lang) {
     });
     if (!total || !size || widths.length !== 3) return;
     const beside = getComputedStyle(layout).display === 'grid';
-    const fit = Math.min(beside ? 12.4 : 12, 97 / widths[0], (beside ? 50 : 97) / widths[1], 97 / widths[2]);
+    // i18n/<code>.css can raise the limit for scripts whose titles are short.
+    const limit = parseFloat(getComputedStyle(title).getPropertyValue('--title-max')) || (beside ? 12.4 : 12);
+    const fit = Math.min(limit, 97 / widths[0], (beside ? 50 : 97) / widths[1], 97 / widths[2]);
     // Letter widths round differently at each size. Ignoring tiny changes stops the title from
     // resizing itself, and restarting its entrance, over and over.
     if (Math.abs(fit - parseFloat(title.style.getPropertyValue('--title-fit'))) < .2) return;

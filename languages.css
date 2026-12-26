@@ -60,7 +60,9 @@ html.language-pending body { visibility: hidden; }
 :root:lang(ja) { --han: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP"; --han-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP"; }
 :root:lang(ko) { --han: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR"; --han-serif: "Nanum Myeongjo", "Noto Serif CJK KR", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic"; }
 :root:is(:lang(zh), :lang(ja), :lang(ko)), :root:is(:lang(zh), :lang(ja), :lang(ko)) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", var(--han), sans-serif; }
-:root:is(:lang(zh), :lang(ja), :lang(ko)) { --serif: Georgia, var(--han-serif), serif; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) { --serif: var(--han-serif), serif; }
+/* Hanken Grotesk has no Cyrillic. One family for every letter avoids two typefaces in a line. */
+:root:is(:lang(ru), :lang(uk)), :root:is(:lang(ru), :lang(uk)) :is(.site-header, .home-learning, body > footer) { --font: "Segoe UI", -apple-system, Roboto, "Noto Sans", Arial, sans-serif; }
 :root:is(:lang(ar), :lang(fa), :lang(ur)), :root:is(:lang(ar), :lang(fa), :lang(ur)) :is(.site-header, .home-learning, body > footer) { --font: "SF Arabic", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif; }
 :root:is(:lang(ar), :lang(fa), :lang(ur)) { --serif: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma, serif; }
 :root:lang(hi) { --indic: "Kohinoor Devanagari", "Noto Sans Devanagari"; }
@@ -69,12 +71,18 @@ html.language-pending body { visibility: hidden; }
 :root:lang(ta) { --indic: "Tamil Sangam MN", "Noto Sans Tamil"; }
 :root:is(:lang(hi), :lang(pa), :lang(bn), :lang(ta)), :root:is(:lang(hi), :lang(pa), :lang(bn), :lang(ta)) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", var(--indic), "Nirmala UI", sans-serif; --serif: var(--font); }
 
+/* The two large pictures name their own fonts too. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta), :lang(ru), :lang(uk)) .home-cinematic { font-family: var(--font); }
 /* The home page title and its description name Arial, which has none of these letters. */
 :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) .home-intro :is(h2, p) { font-family: var(--font); }
 :root:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) .home-intro p { line-height: 1.6; }
 
 /* Articles and their charts name their own fonts, for Latin letters only. */
 :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body :is(.learning-article-view, .research-figure h3, .rf-plot) { font-family: var(--font); }
+
+/* System fonts for these scripts often have no medium weight and would show headings thin. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body :is(h1, h2, h3, .plan-system-card b, .builder-system-visual-copy strong) { font-weight: 600; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) .site-header .top-nav button { font-weight: 600; }
 
 /* Tight Latin letter-spacing breaks joined scripts and crowds the others. */
 :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) * { letter-spacing: 0 !important; }

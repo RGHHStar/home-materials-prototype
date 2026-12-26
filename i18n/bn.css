@@ -1,0 +1,105 @@
+/* Layout for Bengali.
+   Bengali lines run about a tenth shorter than English, but the letters hang small from a headline and
+   carry signs above and below. So: larger text, looser lines, and headings of about the same width. */
+
+/* Bengali fonts have no lowered 2 for CO₂: take it from a sans-serif, not from Times. */
+@font-face { font-family: "Small Digits"; font-weight: 400; src: local("Segoe UI"), local("Liberation Sans"), local("Arial"); unicode-range: U+2080-2089, U+2248; }
+@font-face { font-family: "Small Digits"; font-weight: 600 900; src: local("Segoe UI Bold"), local("Liberation Sans Bold"), local("Arial Bold"); unicode-range: U+2080-2089, U+2248; }
+:root:lang(bn), :root:lang(bn) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", "Small Digits", var(--indic), "Nirmala UI", sans-serif; }
+
+/* The two picture blocks name Latin fonts only, which leaves the choice of a Bengali font to chance. */
+:root:lang(bn) body .home-cinematic { font-family: var(--font); }
+
+/* The text scale. From 1000px up the page is shown at 90%, so the numbers there are larger. */
+:root:lang(bn) { --note: 14px; --small: 15px; --body: 16.5px; --lead: 18px; }
+@media (min-width: 1000px) { :root:lang(bn) { --note: 15px; --small: 16px; --body: 17.5px; --lead: 19.5px; } }
+
+:root:lang(bn) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
+:root:lang(bn) body :is(p, small, figcaption, li) { text-wrap: pretty; }
+/* Bengali fonts have only regular and bold. At 600 the Bengali turns bold and Latin words beside it stay lighter. */
+:root:lang(bn) body :is(h1, h2, h3, .home-article-row > strong, .assessment-question.single-question legend, .builder-live-heading > span, .plan-system-card b, .builder-system-visual-copy strong) { font-weight: 700; }
+
+/* 13px in English */
+:root:lang(bn) :is(.plan-item-card small, .builder-system-visual-copy > span, .builder-system-card small, .builder-material-card small,
+  .builder-impact-card small, .builder-estimate-card > small, .result-card .match > span, .compare-tray span, .compare-table .table-small, .pricing-basis,
+  .category-bar b, .impact-gauge :is(span, small), .slider-value small, .auth-field-help, .auth-divider, .auth-school-note, .auth-footer,
+  .plan-score-layout section > span, .overall-toggle small, .plan-price-box > div > span, .plan-price-box > small, .score-ring small,
+  .summary-complete, .summary-overall-card > span, .summary-rating-card > span, .summary-total-price small, .purchase-list small,
+  .ed-agent-status, .ed-agent-eyebrow, .ed-agent-note, .mobile-eyebrow, .learning-eyebrow, .learning-meta, .learning-story figcaption) { font-size: var(--note); }
+/* 14px in English */
+:root:lang(bn) :is(.identify-link, .plan-breadcrumb, .plan-breadcrumb button, .plan-view-toolbar > span, .plan-view-toggle button, .plan-section-heading > p, .plan-system-card small,
+  .save-panel span, .save-panel button, .assessment-progress span, .category-bar > div > span, .review-item p, .slider-labels button,
+  .builder-live-heading > small, .builder-score-hero > :is(span, small), .builder-impact-card > div > span, .builder-progress-card > div,
+  .builder-estimate-card > span, .builder-system-visual-copy small, .builder-step-line, .builder-material-heading > div > span, .builder-material-heading > small,
+  .help-card :is(li, p), .example-row, .example-row button, .results-heading > p, .result-name small, .match-option label, .compare-tray b, .compare-table :is(th, td), .modal-intro,
+  #auth-intro, .auth-dialog label, .auth-send, .auth-submit, .auth-google, .auth-status, .feedback-private, .feedback-message-meta, .feedback-actions p,
+  #plan-rating-breakdown, .plan-price-box > div > b, .builder-summary-intro, .summary-advice > p, .summary-suggestion p, .summary-no-advice, .purchase-list :is(summary, div), .summary-total-price span,
+  .ed-agent-welcome p, .ed-agent-bubble, .mobile-tool small, .learning-figure header p, .carbon-life-stages span, .learning-sources :is(li p, .learning-methods)) { font-size: var(--small); }
+:root:lang(bn) :is(#ed-agent-panel .ed-agent-prompt, body > footer p, body > footer p > *) { font-size: var(--small); }
+/* 15-16px in English */
+:root:lang(bn) :is(.page-heading > p, .results-hero p, .assessment-options label > span, .location-chip, .field-label, .save-panel strong, .review-item b, .help-card h3, .assessment-result-grid h3,
+  .plan-short-description, .summary-suggestion h4, .feedback-form label, #sustainable-materials-content .materials-value-options p, .carbon-operation p) { font-size: var(--body); }
+:root:lang(bn) :is(.home-section-label, .home-section-label.dark, .step-tag, .modal-eyebrow, .path-number, .plan-section-heading > div > span) { font-size: var(--small); }
+:root:lang(bn) :is(.page-heading > p, .results-hero p, .help-card :is(li, p), .plan-short-description, .review-item p, .builder-summary-intro, .plan-section-heading > p) { line-height: 1.7; }
+/* The fonts' own line height is tall and swells every button. */
+:root:lang(bn) :is(.primary-btn, .secondary-btn, .save-panel button, .location-chip, .home-outline-btn, .mobile-hero-cta) { line-height: 1.5; }
+
+/* ---------- Home ---------- */
+@media (min-width: 1181px) {
+  :root:lang(bn) .home-intro.is-fitted .home-intro-description { max-width: 48cqw; font-size: 1.95cqw; line-height: 1.6; }
+  :root:lang(bn) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: .5cqw; }
+}
+@media (min-width: 701px) {
+  :root:lang(bn) .home-impact h1 { margin: 14px 0 24px; font-size: clamp(34px, 4.2vw, 60px); }
+  :root:lang(bn) .home-assessment-feature h2 { margin: 12px 0 14px; font-size: clamp(38px, 4.5vw, 64px); }
+  :root:lang(bn) .home-assessment-feature p { text-wrap: balance; max-width: 27em; font-size: var(--lead); line-height: 1.65; }
+  :root:lang(bn) :is(.home-text-link, .home-outline-btn) { font-size: var(--body); }
+  :root:lang(bn) .home-manifesto h2 { font-size: clamp(34px, 4vw, 57px); }
+  :root:lang(bn) .home-manifesto h2 span:last-child { margin-top: 12px; line-height: 1.45; text-wrap: balance; }
+  :root:lang(bn) .home-section-heading, :root:lang(bn) .home-section-heading h2 { max-width: none; }
+  :root:lang(bn) .home-section-heading h2 { font-size: clamp(32px, 3.4vw, 49px); }
+  :root:lang(bn) .home-tool-grid :is(.path-card, .builder-promo) h2 { font-size: clamp(28px, 2.6vw, 39px); }
+  :root:lang(bn) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 31em; font-size: var(--body); line-height: 1.65; }
+  :root:lang(bn) .home-learning-intro h2 { font-size: clamp(34px, 3.9vw, 58px); }
+  :root:lang(bn) .home-learning-intro p { padding-bottom: 8px; font-size: var(--lead); line-height: 1.65; }
+  :root:lang(bn) .home-article-row > strong { font-size: 23px; line-height: 1.4; }
+  :root:lang(bn) .home-article-row > i { font-size: var(--body); }
+  :root:lang(bn) .feedback-intro > p { font-size: var(--lead); }
+}
+/* The second line of the slogan has to fit without leaving its last word alone. */
+@media (max-width: 700px) { :root:lang(bn) .mobile-home-copy h2 { font-size: min(36px, 9.2vw); } :root:lang(bn) .mobile-home-copy > .mobile-eyebrow { max-width: none; } }
+
+/* ---------- Pages with a page heading ---------- */
+@media (min-width: 701px) {
+  :root:lang(bn) .page-heading, :root:lang(bn) .view[data-view="house"] .page-heading { max-width: 900px; }
+  :root:lang(bn) .page-heading h1, :root:lang(bn) .view[data-view="house"] .page-heading h1 { font-size: clamp(36px, 4.4vw, 53px); }
+  :root:lang(bn) .page-heading > p, :root:lang(bn) .view[data-view="house"] .page-heading > p { max-width: 44em; }
+}
+@media (min-width: 1000px) {
+  :root:lang(bn) .plan-system-card b { font-size: 22px; }
+  :root:lang(bn) :is(.plan-item-card, .builder-material-card) b { font-size: 18px; }
+  :root:lang(bn) .builder-system-card b { font-size: 16px; }
+  :root:lang(bn) .compare-table tr > :first-child { width: 165px; }
+  /* Equal columns, so that no price is squeezed. */
+  :root:lang(bn) .compare-table table, :root:lang(bn) table.compare-table { table-layout: fixed; }
+}
+@media (min-width: 1000px) and (max-width: 1180px) { :root:lang(bn) .plan-system-card b { font-size: 19px; } }
+:root:lang(bn) #builder-options .builder-material-card small { font-size: 14px; }
+/* No single word left on a second line. */
+:root:lang(bn) :is(.home-text-link > span, .mobile-tool small, .builder-material-heading > div, .builder-step-line, .feedback-private) { text-wrap: balance; }
+:root:lang(bn) #builder-material-count { white-space: nowrap; }
+/* A label and its number sit on one line even though their fonts differ. */
+:root:lang(bn) :is(.category-bar, .builder-progress-card) > div { align-items: baseline; }
+
+/* The caption has to stay inside the round gauge. */
+:root:lang(bn) .impact-gauge strong { line-height: 1; }
+:root:lang(bn) .impact-gauge :is(span, small) { font-size: 14px; line-height: 1.25; }
+:root:lang(bn) .impact-gauge small { max-width: 104px; margin-top: 4px; }
+/* One line for each answer keeps the dots of the scale level. */
+:root:lang(bn) .slider-labels { align-items: flex-start; }
+:root:lang(bn) .slider-labels button { white-space: nowrap; }
+@media (max-width: 700px) { :root:lang(bn) .slider-labels button { flex: 1 1 auto; padding-inline: 0; font-size: 13.5px; } }
+:root:lang(bn) .results-heading > p { max-width: 360px; line-height: 1.6; }
+
+/* ---------- Articles ---------- */
+:root:lang(bn) .learning-prose > section > h2 { font-size: clamp(27px, 2.6vw, 36px); }

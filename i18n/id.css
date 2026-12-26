@@ -1,0 +1,60 @@
+/* Layout for this language only: sizes, widths and spacing that suit how long and how dense its text is.
+   i18n.js loads this file after every other stylesheet. */
+
+/* Indonesian words are long and headings often end in a short word (Anda, Luar, baik).
+   Balanced lines keep that word with its neighbours. */
+:root:lang(id) :is(.page-heading h1, .feedback-intro h1, .feedback-intro h2, .home-tool-grid h2, .plan-section-heading h2, .modal-header h2, .compare-modal h2, .design-summary h2, .assessment-question legend, .learning-article-view :is(h1, h2, h3), .home-article-row > strong, .plan-system-card b, .builder-system-card b, .help-card h3, .mobile-home h2, .mobile-home small, .builder-impact-card :is(span, small), .impact-gauge span) { text-wrap: balance; }
+:root:lang(id) :is(#home-tools-title, #feedback-help) { text-wrap: balance; }
+:root:lang(id) :is(.page-heading > p, .plan-section-heading > p, .home-learning-intro p, .feedback-intro > p, .feedback-invitation > p, .learning-article-view p, .learning-article-view figcaption, .help-card li, .help-card p, .builder-material-card small, .modal-sheet p, .auth-dialog p, .mobile-home-copy p) { text-wrap: pretty; }
+
+/* Article titles run about a quarter longer than in English. */
+:root:lang(id) .learning-story-header h1 { font-size: clamp(34px, 4.6vw, 64px); }
+
+/* "Dampak lingkungan" and "Makin rendah makin baik" do not fit on one line, so the note goes below the label. */
+:root:lang(id) .builder-impact-card > div { flex-direction: column; gap: 4px; }
+
+/* Labels in capitals: readable at 13px. */
+:root:lang(id) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .1em; }
+
+/* Row names such as "Perkiraan biaya terpasang" take two lines, not three. */
+@media (min-width: 701px) {
+  :root:lang(id) .compare-table td:first-child { width: 168px; }
+  :root:lang(id) .home-article-row > strong { font-size: 22px; }
+}
+
+@media (min-width: 931px) {
+  /* The intro fits on one line, and the advice beside the form is no longer a tall narrow strip. */
+  :root:lang(id) .page-heading { max-width: 860px; }
+  :root:lang(id) .page-heading > p { max-width: 830px; }
+  :root:lang(id) .identify-layout { grid-template-columns: minmax(0, 1fr) 344px; }
+}
+
+@media (min-width: 701px) and (max-width: 930px) {
+  /* The links take two rows, so the name and tagline beside them stay whole. */
+  :root:lang(id) body > footer { grid-template-columns: minmax(max-content, 1fr) minmax(0, auto); column-gap: 40px; }
+  :root:lang(id) body > footer .footer-nav { display: grid; grid-template-columns: repeat(2, max-content); }
+  :root:lang(id) body > footer .footer-nav button { text-align: left; }
+}
+
+@media (min-width: 701px) and (max-width: 1180px) {
+  /* The description stays on the dark half of the picture, clear of the white wall. */
+  :root:lang(id) .home-assessment-feature p { max-width: 420px; }
+}
+
+/* Three-line titles: balance and pretty both leave "Apa yang" alone on the first line. */
+@media (max-width: 700px), (min-width: 931px) and (max-width: 1180px) {
+  :root:lang(id) .home-article-row > strong { text-wrap: wrap; }
+}
+
+@media (max-width: 700px) {
+  /* Each half of the slogan stays on its own line. */
+  :root:lang(id) .mobile-home-copy h2 { font-size: clamp(30px, 9.2vw, 46px); line-height: 1.12; }
+  :root:lang(id) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
+  /* Icons and slider dots line up whether a label takes one line or two. */
+  :root:lang(id) .mobile-tool { display: flex; flex-direction: column; justify-content: flex-start; }
+  :root:lang(id) .slider-labels button { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
+  :root:lang(id) .slider-labels button i { flex: none; }
+  /* Points stay in one piece beside a category name of two lines. */
+  :root:lang(id) .category-bar > div > :last-child { flex: none; white-space: nowrap; }
+  :root:lang(id) .learning-article-view .learning-prose h2 { font-size: 27px; }
+}
