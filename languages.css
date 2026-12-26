@@ -82,6 +82,10 @@ html.language-pending body { visibility: hidden; }
 :root:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body :is(h1, h2, h3, h4, legend, strong, b) { line-height: 1.4; }
 :root:is(:lang(zh), :lang(ja), :lang(ko), :lang(vi)) body :is(h1, h2, h3, h4, legend) { line-height: 1.28; }
 :root:is(:lang(ar), :lang(fa), :lang(ur)) body :is(h1, h2) { font-weight: 600; }
+/* i18n.js marks the word boundaries that these headings may break at. */
+:root:is(:lang(zh), :lang(ja)) body :is(h1, h2, h3, legend, .home-article-row > strong) { word-break: keep-all; overflow-wrap: anywhere; }
+/* Small capitals do not exist in these scripts, so tiny labels only look tiny. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body .home-section-label { font-size: 15px; line-height: 1.5; }
 /* Korean and the Indic scripts wrap between words, not inside them. */
 :root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
 :root:is(:lang(de), :lang(nl), :lang(pl), :lang(uk), :lang(ru), :lang(tr), :lang(fil), :lang(id), :lang(ta)) body { overflow-wrap: break-word; }

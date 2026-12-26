@@ -110,6 +110,42 @@
     // Scripts that watch the lang attribute redraw their own text after this.
     root.lang = current.locale;
     drawMenu();
+    watchHeadings();
+  }
+
+  // Browsers may break a Chinese or Japanese line between any two characters. In headings, mark the
+  // places between words, and let languages.css allow a line break only there.
+  const headings = 'h1, h2, h3, legend, .home-manifesto h2 > span, .home-article-row > strong';
+  const letter = /[\u3040-\u30ff\u4e00-\u9fff]/;
+  const marked = new WeakMap();
+  function markWords() {
+    const words = new Intl.Segmenter(current.locale, {granularity: 'word'});
+    for (const heading of document.querySelectorAll(headings)) {
+      if (heading.closest('.home-intro')) continue;
+      for (const node of heading.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE || marked.get(node) === node.data || !letter.test(node.data)) continue;
+        let text = '';
+        for (const {segment} of words.segment(node.data.replaceAll('\u200b', ''))) {
+          // A particle stays with the word before it.
+          if (letter.test(text.at(-1) || '') && letter.test(segment[0]) && !/^[的了吗嗎吧呢们們着著はがをにでとのもへや]$/.test(segment)) text += '\u200b';
+          text += segment;
+        }
+        marked.set(node, text);
+        if (node.data !== text) node.data = text;
+      }
+    }
+  }
+  let markFrame;
+  const headingWatcher = new MutationObserver(() => {
+    cancelAnimationFrame(markFrame);
+    markFrame = requestAnimationFrame(markWords);
+  });
+  function watchHeadings() {
+    headingWatcher.disconnect();
+    cancelAnimationFrame(markFrame);
+    if (!/^(?:zh|ja)/.test(current.code) || !Intl.Segmenter) return;
+    headingWatcher.observe(document.body, {childList: true, characterData: true, subtree: true});
+    markFrame = requestAnimationFrame(markWords);
   }
 
   const menu = document.querySelector('.language-menu');
