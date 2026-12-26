@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { writePreference, state, qs, qsa, t } from "./session.mjs";
+import { i18n, writePreference, state, qs, qsa, t, m, itemPrice } from "./session.mjs";
 import {
   starRow,
   planSystemImages,
@@ -28,23 +28,24 @@ function renderPlan() {
     button.setAttribute("aria-pressed", String(selected));
   });
   qs("#plan-breadcrumb").innerHTML =
-    `<button type="button" data-plan-root>${t("planRoot")}</button>${active ? `<span class="breadcrumb-chevron" aria-hidden="true"></span><b>${active[state.lang]}</b>` : ""}`;
+    `<button type="button" data-plan-root>${t("planRoot")}</button>${active ? `<span class="breadcrumb-chevron" aria-hidden="true"></span><b>${m(active)}</b>` : ""}`;
   qs("#plan-system-grid").innerHTML = planSystems
     .map(
       (system) =>
-        `<button type="button" class="plan-system-card" data-plan-system="${system.id}"><img src="${planSampleFor(system)}" width="88" height="88" loading="lazy" decoding="async" alt=""><span><b>${system[state.lang]}</b><small>${t("optionCount")(system.items.length)}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
+        `<button type="button" class="plan-system-card" data-plan-system="${system.id}"><img src="${planSampleFor(system)}" width="88" height="88" loading="lazy" decoding="async" alt=""><span><b>${m(system)}</b><small>${t("optionCount")(system.items.length)}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
     )
     .join("");
   if (!active) return;
-  qs("#plan-system-title").textContent = active[state.lang];
+  qs("#plan-system-title").textContent = m(active);
   qs("#plan-system-description").textContent =
-    state.lang === "fr"
-      ? `Explorez les options pour ${active.useFr}.`
-      : `Explore options for ${active.useEn}.`;
+    i18n.pick(
+      `Explore options for ${active.useEn}.`,
+      `Explorez les options pour ${active.useFr}.`,
+    );
   qs("#plan-item-grid").innerHTML = active.items
     .map(
       (item, index) =>
-        `<button type="button" class="plan-item-card" data-plan-item="${index}"><span class="plan-item-index">${String(index + 1).padStart(2, "0")}</span><span><b>${item[state.lang]}</b><small>${t("openPlanDetail")}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
+        `<button type="button" class="plan-item-card" data-plan-item="${index}"><span class="plan-item-index">${String(index + 1).padStart(2, "0")}</span><span><b>${m(item)}</b><small>${t("openPlanDetail")}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-right"/></svg></i></button>`,
     )
     .join("");
 }
@@ -52,9 +53,9 @@ function openPlanDetail(itemIndex) {
   const system = planSystems.find((value) => value.id === state.planSystem);
   const item = system?.items[itemIndex];
   if (!system || !item) return;
-  const name = item[state.lang];
+  const name = m(item);
   const description =
-    item[state.lang === "fr" ? "descriptionFr" : "descriptionEn"];
+    i18n.pick(item.descriptionEn, item.descriptionFr);
   const ratings = {
     score: item.score,
     environment: item.environment,
@@ -71,10 +72,10 @@ function openPlanDetail(itemIndex) {
         4) *
         2,
     ) / 2;
-  const categoryLabels = planRatingCategories[system.id][state.lang];
+  const categoryLabels = m(planRatingCategories[system.id]);
   const fallbackImage = planSystemImages[system.id];
   qs("#detail-content").innerHTML =
-    `<article class="plan-detail"><div class="modal-eyebrow">${system[state.lang]}</div><h2>${name}</h2><div class="plan-detail-intro"><img class="plan-detail-image" src="${planImageFor(system, item)}" data-fallback-image="${fallbackImage}" onerror="this.onerror=null;this.src=this.dataset.fallbackImage" alt="${name}"><p class="plan-short-description">${description}</p></div><div class="plan-score-layout"><section class="sustainability-panel"><span>${t("sustainabilityScore")}</span><div class="score-ring" style="--score:${ratings.score}"><div><strong>${ratings.score}</strong><small>/ 100</small></div></div></section><section class="overall-panel"><span>${t("overallRating")}</span><button type="button" class="overall-toggle" data-rating-toggle aria-expanded="false" aria-controls="plan-rating-breakdown"><span class="overall-toggle-main"><b>${starRow(ratings.overall)}</b><small>${t("ratingDetails")}</small></span><span class="rating-chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5.5 7.5 4.5 4.5 4.5-4.5"/></svg></span></button><div class="rating-breakdown" id="plan-rating-breakdown" aria-hidden="true"><div><span>${categoryLabels[0]}</span>${starRow(ratings.environment)}</div><div><span>${categoryLabels[1]}</span>${starRow(ratings.health)}</div><div><span>${categoryLabels[2]}</span>${starRow(ratings.efficiency)}</div><div><span>${categoryLabels[3]}</span>${starRow(ratings.durability)}</div></div></section></div><section class="plan-price-box"><div><span>${t("planPrice")}</span><b>${t("canadianEstimate")}</b></div><strong>${item[state.lang === "fr" ? "priceFr" : "priceEn"]}</strong><small>${t("planPriceNote")}</small></section></article>`;
+    `<article class="plan-detail"><div class="modal-eyebrow">${m(system)}</div><h2>${name}</h2><div class="plan-detail-intro"><img class="plan-detail-image" src="${planImageFor(system, item)}" data-fallback-image="${fallbackImage}" onerror="this.onerror=null;this.src=this.dataset.fallbackImage" alt="${name}"><p class="plan-short-description">${description}</p></div><div class="plan-score-layout"><section class="sustainability-panel"><span>${t("sustainabilityScore")}</span><div class="score-ring" style="--score:${ratings.score}"><div><strong>${ratings.score}</strong><small>/ 100</small></div></div></section><section class="overall-panel"><span>${t("overallRating")}</span><button type="button" class="overall-toggle" data-rating-toggle aria-expanded="false" aria-controls="plan-rating-breakdown"><span class="overall-toggle-main"><b>${starRow(ratings.overall)}</b><small>${t("ratingDetails")}</small></span><span class="rating-chevron" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5.5 7.5 4.5 4.5 4.5-4.5"/></svg></span></button><div class="rating-breakdown" id="plan-rating-breakdown" aria-hidden="true"><div><span>${categoryLabels[0]}</span>${starRow(ratings.environment)}</div><div><span>${categoryLabels[1]}</span>${starRow(ratings.health)}</div><div><span>${categoryLabels[2]}</span>${starRow(ratings.efficiency)}</div><div><span>${categoryLabels[3]}</span>${starRow(ratings.durability)}</div></div></section></div><section class="plan-price-box"><div><span>${t("planPrice")}</span><b>${t("canadianEstimate")}</b></div><strong>${itemPrice(item)}</strong><small>${t("planPriceNote")}</small></section></article>`;
   qs("#detail-modal").showModal();
 }
 

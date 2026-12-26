@@ -13,6 +13,7 @@ const paragraphs = source.split(/\r?\n\s*\r?\n/).filter(p => !p.startsWith('#') 
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://127.0.0.1:4173/#sustainable-housing');
+    await page.click('#language-toggle');
     await page.locator('[data-lang="en"]').click();
     const article = page.locator('#sustainable-housing-content');
     const text = plain(await article.innerText());
@@ -29,6 +30,7 @@ const paragraphs = source.split(/\r?\n\s*\r?\n/).filter(p => !p.startsWith('#') 
     assert((await article.locator('.learning-bar.insulated').getAttribute('style')).includes('81%'));
     await page.screenshot({path:path.join(require('./browser.cjs').output,'housing-revised-desktop.png')});
     for (const lang of ['en','fr']) {
+      await page.click('#language-toggle');
       await page.locator(`[data-lang="${lang}"]`).click();
       await page.setViewportSize({width:390,height:844});
       assert.equal(await article.locator('.learning-sources li').count(),8);

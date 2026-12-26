@@ -11,6 +11,7 @@ const {chromium}=require('./browser.cjs');
     page.on('request',r=>{if(r.url().endsWith('/api/advisor')&&r.method()==='POST')questions.push(r.postDataJSON());});
     // Existing login is only opened, never submitted; no real user or mail operations.
     page.setDefaultTimeout(5500);await page.goto((process.env.PREVIEW_URL||'http://127.0.0.1:4173')+'/#home');
+    await page.click('#language-toggle');
     await page.locator('[data-lang="en"]').click();
     await page.locator('#ed-agent-launcher').click();
     await page.waitForFunction(()=>document.querySelector('#ed-agent-status-text').textContent==='Catalogue reference · not AI');
@@ -46,6 +47,7 @@ const {chromium}=require('./browser.cjs');
     assert.equal(questions.at(-1).context.selections[0].system_id,'structural');
     await page.locator('#ed-agent-clear').click();
     await page.locator('#ed-agent-close').click();
+    await page.click('#language-toggle');
     await page.locator('[data-lang="fr"]').click();
     await page.locator('#ed-agent-launcher').click();
     await page.locator('.ed-agent-prompt').first().click();
@@ -78,6 +80,7 @@ const {chromium}=require('./browser.cjs');
     assert.equal(await page.evaluate(()=>document.activeElement.id),'ed-agent-launcher');
     // Existing navigation and sign-in dialog still operate beside the new panel.
     await page.setViewportSize({width:1440,height:1000});
+    await page.click('#language-toggle');
     await page.locator('[data-lang="en"]').click();
     await page.evaluate(()=>{location.hash='home'});
     await page.locator('#home-feedback [data-route="feedback"]').click();

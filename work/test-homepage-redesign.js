@@ -55,6 +55,7 @@ const assert = require("node:assert/strict");
   assert(await page.locator("#plan-systems-view").isVisible());
 
   await page.goto("http://127.0.0.1:4173/#home");
+  await page.click('#language-toggle');
   await page.locator("[data-lang='fr']").click();
   assert((await page.locator("#home-impact-title").innerText()).startsWith("Les bâtiments"));
   assert(!(await page.locator(".home-editorial").innerText()).includes("How sustainable is your home?"));

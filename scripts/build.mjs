@@ -4,6 +4,7 @@ import {dirname,join,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 import {spawnSync} from 'node:child_process';
+import rtlcss from 'rtlcss';
 import {ADMIN_USERS} from '../functions/_admin/core.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -11,13 +12,16 @@ const output=join(root,'dist');
 const files=new Set(JSON.parse(readFileSync(join(root,'scripts/public-files.json'))));
 const privateFields=[...ADMIN_USERS].flat().filter(x=>x!=='everdwellsupport@gmail.com');
 const secret=/sb_secret_|-----BEGIN [A-Z ]*PRIVATE KEY-----|eyJ[\w-]{20,}\.[\w-]+\.[\w-]+|(?:GMAIL_APP_PASSWORD|SUPABASE_SECRET_KEY)\s*[:=]/i;
+// Languages read from right to left use a mirrored copy of each public stylesheet.
+const mirrored=name=>/^[\w-]+\.css$/.test(name)?name.replace('.css','.rtl.css'):null;
+const outputs=new Set([...files,...[...files].map(mirrored).filter(Boolean)]);
 function checkTree(dir,prefix=''){
   if(!existsSync(dir)) return;
   if(!lstatSync(dir).isDirectory()) throw Error('Unexpected directory '+dir);
   for(const entry of readdirSync(dir,{withFileTypes:true})){
     const name=prefix+entry.name;
     if(entry.isDirectory()) checkTree(join(dir,entry.name),name+'/');
-    else if(!entry.isFile() || !files.has(name)) throw Error('Unexpected output: '+name+'; move dist aside and rebuild');
+    else if(!entry.isFile() || !outputs.has(name)) throw Error('Unexpected output: '+name+'; move dist aside and rebuild');
   }
 }
 checkTree(output);
@@ -37,7 +41,7 @@ function browserBundle(src){
 }
 const verified=new Map();
 for(const name of files){
-  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|(?:privacy|terms)\.html|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json)$/.test(name)) throw Error('Forbidden file '+name);
+  if(!/^(?:_headers|_routes\.json|(?:admin\/)?(?:index\.html|[\w-]+\.(?:js|css))|(?:privacy|terms)\.html|assets\/(?:[\w-]+\/)*[\w-]+\.(?:jpg|png|webp|woff2)|assets\/plan\/(?:system-)?credits\.json|i18n\/(?:articles\/)?[\w-]+\.json)$/.test(name)) throw Error('Forbidden file '+name);
   let src=root;
   for(const part of name.split('/')){
     src=join(src,part);
@@ -74,6 +78,7 @@ for(const name of files){
     }
   }
   verified.set(name,bytes);
+  if(mirrored(name))verified.set(mirrored(name),Buffer.from(rtlcss.process(bytes.toString())));
 }
 for(const name of ['index.html','admin/index.html',authFile,'_headers','_routes.json']) if(!verified.has(name)) throw Error(name);
 for(const [name,bytes] of verified){

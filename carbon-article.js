@@ -209,7 +209,7 @@ function carbonLifeFigure(ui) {
 
 function renderCarbonArticle(lang) {
   const language = lang === 'fr' ? 'fr' : 'en';
-  const c = carbonArticleCopy[language], ui = carbonArticleUI[language];
+  const c = EverDwellI18n.pick(carbonArticleCopy.en, carbonArticleCopy.fr), ui = EverDwellI18n.pick(carbonArticleUI.en, carbonArticleUI.fr);
   const container = document.querySelector('#carbon-article-content');
   if (!container) return;
   container.innerHTML = `<header class="learning-story-header"><span class="learning-eyebrow">${ui.eyebrow}</span><h1 id="carbon-article-title">${c.title}</h1><p class="learning-deck">${ui.deck}</p><p class="learning-meta">${ui.meta}</p></header>
@@ -217,6 +217,6 @@ function renderCarbonArticle(lang) {
     <div class="learning-prose">${carbonParagraph(c.introduction)}${carbonShareFigure(ui, language)}
       ${c.sections.map((section, index) => `<section><h2>${carbonEscape(section.title)}</h2>${section.paragraphs.map(carbonParagraph).join('')}${index === 0 ? carbonLifeFigure(ui) : ''}</section>`).join('')}
       <section class="learning-sources"><h2>${ui.sourcesTitle}</h2><ol>${carbonArticleSources.map(source => `<li>${carbonLink(source.url, source[language])}</li>`).join('')}</ol><p class="learning-methods">${ui.methods}</p></section>
-      <button type="button" class="back-link" data-route="home">← ${ui.back}</button>
+      <button type="button" class="back-link" data-route="home">${ui.back}</button>
     </div>`;
 }

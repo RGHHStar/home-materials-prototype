@@ -16,7 +16,7 @@
   Object.assign(words.en,{open:'Share your feedback',pageEyebrow:'Feedback',invitation:'Your ideas can make this a more useful place to learn about sustainable housing.'});
   Object.assign(words.fr,{open:'Donnez votre avis',pageEyebrow:'Vos commentaires',invitation:'Vos idées peuvent rendre ce site encore plus utile pour découvrir l’habitat durable.'});
   const signedIn=()=>window.EverDwellAuth?.isSignedIn()===true;
-  const copy=()=>words[document.documentElement.lang.startsWith('fr')?'fr':'en'];
+  const copy=()=>EverDwellI18n.pick(words.en,words.fr);
   function render(){
     const c=copy();
     document.querySelectorAll('[data-feedback-copy]').forEach(node=>node.textContent=c[node.dataset.feedbackCopy]);
@@ -26,7 +26,7 @@
     const button=form.querySelector('button[type="submit"]');
     button.disabled=busy;button.querySelector('[data-feedback-copy="submit"]').textContent=busy?c.sending:c.submit;
     form.setAttribute('aria-busy',String(busy));
-    document.getElementById('feedback-count').textContent=`${message.value.length.toLocaleString(document.documentElement.lang)} / ${(2000).toLocaleString(document.documentElement.lang)}`;
+    document.getElementById('feedback-count').textContent=`${message.value.length.toLocaleString(EverDwellI18n.locale)} / ${(2000).toLocaleString(EverDwellI18n.locale)}`;
     status.hidden=!notice;status.textContent=c[notice]||'';status.dataset.kind=kind;
   }
   function requireLogin(event,target){

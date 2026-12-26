@@ -1,5 +1,5 @@
 import { materials } from "../shared/catalog.mjs";
-import { state, qs, t, m } from "./session.mjs";
+import { i18n, state, qs, t, m } from "./session.mjs";
 const identifyLocations = [
   { id: "wall", en: "Inside a wall", fr: "Dans un mur" },
   { id: "attic", en: "Attic / roof", fr: "Grenier / toiture" },
@@ -13,10 +13,12 @@ function renderLocations() {
   qs("#identify-locations").innerHTML = identifyLocations
     .map(
       (location) =>
-        `<button type="button" class="location-chip ${state.location === location.id ? "active" : ""}" data-location="${location.id}">${location[state.lang]}</button>`,
+        `<button type="button" class="location-chip ${state.location === location.id ? "active" : ""}" data-location="${location.id}">${m(location)}</button>`,
     )
     .join("");
 }
+const rValue = (material) =>
+  t("rPerInch")(material.rValue.replace(" per inch", ""));
 function dots(score) {
   return `<span class="score-dots">${[1, 2, 3, 4, 5].map((number) => `<i class="${number <= score ? "on" : ""}"></i>`).join("")}</span>`;
 }
@@ -30,7 +32,12 @@ function matchMaterials(query) {
   return materials
     .map((material, index) => {
       let raw = 10 - index;
-      material.aliases.forEach((alias) => {
+      const names = new Set([
+        ...material.aliases,
+        ...material.aliases.map(i18n.tr),
+        m(material).name,
+      ]);
+      names.forEach((alias) => {
         const keyword = alias.toLowerCase();
         if (normalized.includes(keyword)) raw += keyword.length > 4 ? 34 : 24;
         tokens.forEach((token) => {
@@ -128,7 +135,7 @@ function openDetail(id) {
       .cons.map((item) => `<li>${item}</li>`)
       .join(
         "",
-      )}</ul></section></div><div class="cost-note"><div><div class="fact-label">${t("approximateCost")}</div><div class="fact-value">${m(material).cost}</div></div><div><div class="fact-label">${t("typicalR")}</div><div class="fact-value">${material.rValue}</div></div></div><p class="pricing-basis">${t("costBasis")}</p><div class="safety-note"><b>${t("safetyAdvice")}</b> ${m(material).safety}</div>`;
+      )}</ul></section></div><div class="cost-note"><div><div class="fact-label">${t("approximateCost")}</div><div class="fact-value">${m(material).cost}</div></div><div><div class="fact-label">${t("typicalR")}</div><div class="fact-value">${rValue(material)}</div></div></div><p class="pricing-basis">${t("costBasis")}</p><div class="safety-note"><b>${t("safetyAdvice")}</b> ${m(material).safety}</div>`;
   qs("#detail-modal").showModal();
 }
 function openCompare() {
@@ -155,7 +162,7 @@ function openCompare() {
     [
       t("thermalPerformance"),
       (x) =>
-        `<span class="table-score">${x.scores.thermal}/5</span><br><span class="table-small">${x.rValue}</span>`,
+        `<span class="table-score">${x.scores.thermal}/5</span><br><span class="table-small">${rValue(x)}</span>`,
     ],
     [
       t("durabilityFull"),

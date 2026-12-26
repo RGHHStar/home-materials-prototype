@@ -106,6 +106,7 @@ await withPreview(async ({ base, open }) => {
   await shot(phone, "history");
   await phone.locator("#save-assessment .save-row button").click();
   assert.equal(await phone.locator(".impact-gauge strong").innerText(), score);
+  await phone.click('#language-toggle');
   await phone.locator('[data-lang="fr"]:visible').first().click();
   await shot(phone, "report-fr");
   await pc.locator("#auth-open").click();

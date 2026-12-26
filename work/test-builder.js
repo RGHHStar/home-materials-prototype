@@ -54,6 +54,7 @@ const assert = require("node:assert/strict");
   await page.screenshot({path:"exports/browser/builder-bill-desktop.png"});
   await modal.locator("[data-close-modal]").click();
 
+  await page.click('#language-toggle');
   await page.locator("[data-lang='fr']").click();
   assert((await page.locator("#builder-current-system").innerText()).includes("Énergie"));
   await page.locator("[data-builder-open-bill]").click();
@@ -62,6 +63,7 @@ const assert = require("node:assert/strict");
   await modal.locator("[data-close-modal]").click();
 
   await page.setViewportSize({width:390,height:844});
+  await page.click('#language-toggle');
   await page.locator("[data-lang='en']").click();
   await page.screenshot({path:"exports/browser/builder-mobile.png",fullPage:true});
   const layoutColumns = await page.locator(".design-builder-shell").evaluate(node => getComputedStyle(node).gridTemplateColumns.split(" ").length);

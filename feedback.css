@@ -1,5 +1,5 @@
 .home-feedback{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(40px,8vw,120px);border-top:1px solid var(--line);padding:clamp(66px,7.4vw,104px) 0 24px;background:#fff;scroll-margin-top:100px}
-.feedback-intro h2,.feedback-intro h1{margin:18px 0 24px;font:500 clamp(35px,3.7vw,52px)/1.08 Georgia,serif;letter-spacing:-.038em;max-width:480px}
+.feedback-intro h2,.feedback-intro h1{margin:18px 0 24px;font:500 clamp(35px,3.7vw,52px)/1.08 var(--serif);letter-spacing:-.038em;max-width:480px}
 .feedback-invitation{align-self:center;max-width:480px}
 .feedback-invitation>p{font-size:20px;line-height:1.7;color:var(--muted);margin:0 0 26px}
 .feedback-page-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(40px,7vw,100px);padding:54px 0 72px}

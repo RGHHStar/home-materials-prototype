@@ -1,4 +1,4 @@
-import { state, qs } from "./session.mjs";
+import { i18n, state, qs, m, pair } from "./session.mjs";
 import { planSystems } from "../shared/catalog.mjs";
 import { schema, validateData } from "../shared/saves.mjs";
 import { builderSelectedEntries, renderBuilder } from "./builder.mjs";
@@ -58,9 +58,9 @@ const labels = {
   impact: ["Impact", "Impact"],
   again: ["Please sign in again.", "Veuillez vous reconnecter."],
 };
-const t = (k) => labels[k][state.lang === "fr" ? 1 : 0];
+const t = (k) => pair(labels[k]);
 const date = (s) =>
-  new Date(s).toLocaleString(state.lang === "fr" ? "fr-CA" : "en-CA", {
+  new Date(s).toLocaleString(i18n.locale, {
     dateStyle: "medium",
     timeStyle: "short",
   });
@@ -187,7 +187,7 @@ function panel(kind) {
               .flatMap((s) =>
                 s.items
                   .filter((i) => i.en === row.data[s.id])
-                  .map((i) => i[state.lang]),
+                  .map(m),
               )
               .join(" · "),
           ),
@@ -366,11 +366,8 @@ function panel(kind) {
     if (!detail.signedIn || detail.accountChanged) clear();
     else draw();
   });
+  document.addEventListener("everdwell:language", draw);
   document.addEventListener("click", (e) => {
-    if (e.target.closest("[data-lang]")) {
-      draw();
-      return;
-    }
     if (
       !e.target.closest(
         design

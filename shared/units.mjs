@@ -25,9 +25,9 @@ function money(cents, lang, fixed = false) {
   const amount = number(cents / 100, lang, 2, fixed || cents % 100 ? 2 : 0);
   return lang === "fr" ? amount + " $ CA" : "CAD $" + amount;
 }
-export function price({ purchase: p }, lang) {
+export function price({ purchase: p }, lang, translate = (text) => text) {
   const i = lang === "fr" ? 1 : 0;
-  let text = "≈ " + money(p.cents, lang) + " / " + p.per[i];
+  let text = "≈ " + money(p.cents, lang) + " / " + translate(p.per[i]);
   if (p.feet) {
     const rate = number(p.cents / 100 / p.feet, lang, 2, 2);
     text += " · " + (i ? rate + " $/pi" : "$" + rate + "/ft");
@@ -41,10 +41,14 @@ export function price({ purchase: p }, lang) {
   }
   return text;
 }
-export function estimate({ purchase: p }, lang) {
+export function estimate(
+  { purchase: p },
+  lang,
+  translate = (text) => text,
+) {
   const label = p.basis[lang === "fr" ? 1 : 0];
   let basis =
-    number(p.quantity, lang) + (/^\d/.test(label) ? " × " : " ") + label;
+    number(p.quantity, lang) + (/^\d/.test(label) ? " × " : " ") + translate(label);
   if (p.unit !== "package" || p.feet) {
     const unit = p.feet ? "ft" : p.unit;
     basis +=

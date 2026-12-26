@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { state } from "./session.mjs";
+import { i18n } from "./session.mjs";
 function starRow(score) {
   const normalized = Math.max(
     0,
@@ -13,9 +13,7 @@ function starRow(score) {
     })
     .join("");
   const label =
-    state.lang === "fr"
-      ? `${normalized.toFixed(1)} sur 5`
-      : `${normalized.toFixed(1)} out of 5`;
+    normalized.toFixed(1) + " " + i18n.pick("out of 5", "sur 5");
   return `<span class="stars" aria-label="${label}">${stars}<small>${normalized.toFixed(1)}</small></span>`;
 }
 const planSystemImages = {

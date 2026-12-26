@@ -10,7 +10,7 @@ body:has(.auth-dialog[open]){overflow:hidden}
 .auth-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--green);margin-bottom:17px}
 .auth-mark svg{width:29px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
 .auth-eyebrow{font-size:13px;font-weight:600;color:var(--green)}
-.auth-dialog h2{font-family:Georgia,'Times New Roman',serif;font-size:36px;letter-spacing:-.035em;line-height:1.15;font-weight:500;margin:9px 0 12px}
+.auth-dialog h2{font-family:var(--serif);font-size:36px;letter-spacing:-.035em;line-height:1.15;font-weight:500;margin:9px 0 12px}
 #auth-intro{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 24px}
 .auth-dialog label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
 .auth-dialog input{width:100%;min-width:0;height:47px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 13px;color:var(--ink);font-size:15px}

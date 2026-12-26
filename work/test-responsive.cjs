@@ -23,6 +23,7 @@ async function route(page,name){await page.evaluate(name=>{location.hash=name},n
     await page.route('**/auth-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.EVERDWELL_AUTH_CONFIG={};'}));
     await page.goto(base);
     for(const language of ['en','fr']){
+     await page.click('#language-toggle');
      await page.locator(`[data-lang="${language}"]`).click();
      for(const name of routes){await route(page,name);await fits(page,`${engine}/${device}/${language}/${name}`);}
     }

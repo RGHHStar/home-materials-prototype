@@ -1,6 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { estimate } from "../shared/units.mjs";
-import { state, qs, t } from "./session.mjs";
+import { i18n, state, qs, t, m, itemPrice, itemEstimate } from "./session.mjs";
 import {
   starRow,
   planSampleFor,
@@ -16,7 +15,7 @@ function builderSelectedEntries() {
 }
 
 function formatCad(value) {
-  return new Intl.NumberFormat(state.lang === "fr" ? "fr-CA" : "en-CA", {
+  return new Intl.NumberFormat(i18n.locale, {
     style: "currency",
     currency: "CAD",
     maximumFractionDigits: 0,
@@ -57,7 +56,7 @@ function builderSummary() {
   const environment = Math.round(((5 - environmentRating) / 4) * 100);
   const health = Math.round(((5 - healthRating) / 4) * 100);
   const subtotal = selected.reduce(
-    (sum, entry) => sum + estimate(entry.item, state.lang).total,
+    (sum, entry) => sum + itemEstimate(entry.item).total,
     0,
   );
   return {
@@ -123,12 +122,12 @@ function renderBuilder() {
     ? system.items[selectedIndex]
     : null;
   const summary = builderSummary();
-  const currentName = system[state.lang];
+  const currentName = m(system);
   qs("#builder-system-image").src = planSystemImages[system.id];
   qs("#builder-system-image").alt = currentName;
   qs("#builder-current-system").textContent = currentName;
   qs("#builder-current-selection").textContent = selectedItem
-    ? `${t("selectedForSystem")}: ${selectedItem[state.lang]}`
+    ? `${t("selectedForSystem")}: ${m(selectedItem)}`
     : t("notSelected");
   qs("#builder-material-title").textContent = currentName;
   qs("#builder-material-count").textContent = t("optionCount")(
@@ -137,13 +136,13 @@ function renderBuilder() {
   qs("#builder-tabs").innerHTML = planSystems
     .map((item, index) => {
       const itemSelection = state.builderSelections[item.id];
-      return `<button type="button" class="builder-system-card ${item.id === system.id ? "active" : ""} ${Number.isInteger(itemSelection) ? "configured" : ""}" data-builder-system="${item.id}"><img src="${planSampleFor(item)}" alt=""><span><small>${String(index + 1).padStart(2, "0")}</small><b>${item[state.lang]}</b></span><i aria-hidden="true">${Number.isInteger(itemSelection) ? '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'}</i></button>`;
+      return `<button type="button" class="builder-system-card ${item.id === system.id ? "active" : ""} ${Number.isInteger(itemSelection) ? "configured" : ""}" data-builder-system="${item.id}"><img src="${planSampleFor(item)}" alt=""><span><small>${String(index + 1).padStart(2, "0")}</small><b>${m(item)}</b></span><i aria-hidden="true">${Number.isInteger(itemSelection) ? '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>' : '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>'}</i></button>`;
     })
     .join("");
   qs("#builder-options").innerHTML = system.items
     .map((item, index) => {
       const active = selectedIndex === index;
-      return `<button type="button" class="builder-material-card ${active ? "active" : ""}" aria-pressed="${active}" data-builder-material="${index}"><img src="${planImageFor(system, item)}" data-fallback-image="${planSystemImages[system.id]}" onerror="this.onerror=null;this.src=this.dataset.fallbackImage" alt="${item[state.lang]}"><span><b>${item[state.lang]}</b><small>${t("sustainabilityScore")} ${item.score}/100 · ${item[state.lang === "fr" ? "priceFr" : "priceEn"]}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><use href="#icon-${active ? "check" : "plus"}"/></svg></i></button>`;
+      return `<button type="button" class="builder-material-card ${active ? "active" : ""}" aria-pressed="${active}" data-builder-material="${index}"><img src="${planImageFor(system, item)}" data-fallback-image="${planSystemImages[system.id]}" onerror="this.onerror=null;this.src=this.dataset.fallbackImage" alt="${m(item)}"><span><b>${m(item)}</b><small>${t("sustainabilityScore")} ${item.score}/100 · ${itemPrice(item)}</small></span><i aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><use href="#icon-${active ? "check" : "plus"}"/></svg></i></button>`;
     })
     .join("");
   const count = summary.selected.length;
@@ -187,15 +186,15 @@ function openBuilderBill() {
     ? suggestions
         .map(
           (suggestion, index) =>
-            `<article class="summary-suggestion"><span>${String(index + 1).padStart(2, "0")}</span><div><h4>${t("summaryConsider")(suggestion.alternative[state.lang], suggestion.entry.item[state.lang], suggestion.entry.system[state.lang])}</h4><p>${t("summaryImproves")(suggestion.metricLabel, suggestion.entry.item[suggestion.metric], suggestion.alternative[suggestion.metric], suggestion.scoreGain)}</p></div></article>`,
+            `<article class="summary-suggestion"><span>${String(index + 1).padStart(2, "0")}</span><div><h4>${t("summaryConsider")(m(suggestion.alternative), m(suggestion.entry.item), m(suggestion.entry.system))}</h4><p>${t("summaryImproves")(suggestion.metricLabel, suggestion.entry.item[suggestion.metric].toFixed(1), suggestion.alternative[suggestion.metric].toFixed(1), suggestion.scoreGain)}</p></div></article>`,
         )
         .join("")
     : `<p class="summary-no-advice">${t("summaryNoAdvice")}</p>`;
   qs("#detail-content").innerHTML =
-    `<article class="builder-summary"><div class="modal-eyebrow">${t("summaryEyebrow")}</div><h2>${t("summaryTitle")}</h2><p class="builder-summary-intro">${t("summaryIntro")}</p><div class="summary-complete">✓ ${t("summaryComplete")}</div><section class="summary-score-section"><h3>${t("summaryScores")}</h3><div class="summary-score-layout"><div class="summary-overall-card"><span>${t("overallSustainability")}</span><div class="score-ring" style="--score:${summary.overall}"><div><strong>${summary.overall}</strong><small>/ 100</small></div></div></div><div class="summary-rating-grid">${ratings.map(([label, value, className]) => `<div class="summary-rating-card ${className}"><span>${label}</span>${starRow(value)}</div>`).join("")}</div></div></section><section class="summary-advice"><h3>${t("summaryAdvice")}</h3><p>${t("summaryAdviceIntro")}</p><div class="summary-suggestion-list">${suggestionsHtml}</div></section><details class="purchase-list"><summary>${state.lang === "fr" ? "Quantités et coûts estimés" : "Estimated quantities and costs"}</summary>${summary.selected
+    `<article class="builder-summary"><div class="modal-eyebrow">${t("summaryEyebrow")}</div><h2>${t("summaryTitle")}</h2><p class="builder-summary-intro">${t("summaryIntro")}</p><div class="summary-complete">✓ ${t("summaryComplete")}</div><section class="summary-score-section"><h3>${t("summaryScores")}</h3><div class="summary-score-layout"><div class="summary-overall-card"><span>${t("overallSustainability")}</span><div class="score-ring" style="--score:${summary.overall}"><div><strong>${summary.overall}</strong><small>/ 100</small></div></div></div><div class="summary-rating-grid">${ratings.map(([label, value, className]) => `<div class="summary-rating-card ${className}"><span>${label}</span>${starRow(value)}</div>`).join("")}</div></div></section><section class="summary-advice"><h3>${t("summaryAdvice")}</h3><p>${t("summaryAdviceIntro")}</p><div class="summary-suggestion-list">${suggestionsHtml}</div></section><details class="purchase-list"><summary>${i18n.pick("Estimated quantities and costs", "Quantités et coûts estimés")}</summary>${summary.selected
       .map(({ item }) => {
-        const { basis, total } = estimate(item, state.lang);
-        return `<div><span>${item[state.lang]}<small>${basis}</small></span><strong>${formatCad(total)}</strong></div>`;
+        const { basis, total } = itemEstimate(item);
+        return `<div><span>${m(item)}<small>${basis}</small></span><strong>${formatCad(total)}</strong></div>`;
       })
       .join(
         "",

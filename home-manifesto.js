@@ -19,7 +19,7 @@ function renderHomeManifesto(lang) {
   const section = document.querySelector('.home-intro');
   if (!section) return;
   const generation = ++manifestoGeneration;
-  const c = manifestoContent[lang === 'fr' ? 'fr' : 'en'];
+  const c = EverDwellI18n.pick(manifestoContent.en, manifestoContent.fr);
   const title = section.querySelector('h2');
   const paragraph = section.querySelector('.home-intro-description');
   manifestoResizeObserver?.disconnect();
@@ -28,6 +28,7 @@ function renderHomeManifesto(lang) {
   section.classList.remove('is-reveal-ready', 'is-visible');
   if ('IntersectionObserver' in window) section.classList.add('is-reveal-ready');
   title.replaceChildren();
+  section.classList.toggle('is-fitted', EverDwellI18n.code !== 'en');
   c.lines.forEach(text => {
     const span = document.createElement('span');
     span.textContent = text;
@@ -39,8 +40,31 @@ function renderHomeManifesto(lang) {
   let inView = false;
   let fontsReady = !document.fonts || document.fonts.status === 'loaded';
 
+  // Titles in other languages are longer or shorter than the English one. Find the largest size at
+  // which all three lines fit, with room for the description beside the second line on wide screens.
+  function fitTitle() {
+    const layout = section.querySelector('.home-intro-layout');
+    const total = layout.getBoundingClientRect().width;
+    const size = parseFloat(getComputedStyle(title).fontSize) * (total / layout.offsetWidth);
+    const range = document.createRange();
+    const widths = [...title.children].map(line => {
+      range.selectNodeContents(line);
+      return range.getBoundingClientRect().width / size;
+    });
+    if (!total || !size || widths.length !== 3) return;
+    const beside = getComputedStyle(layout).display === 'grid';
+    const fit = Math.min(beside ? 12.4 : 12, 97 / widths[0], (beside ? 50 : 97) / widths[1], 97 / widths[2]);
+    // Letter widths round differently at each size. Ignoring tiny changes stops the title from
+    // resizing itself, and restarting its entrance, over and over.
+    if (Math.abs(fit - parseFloat(title.style.getPropertyValue('--title-fit'))) < .2) return;
+    title.style.setProperty('--title-fit', fit.toFixed(2));
+    title.style.setProperty('--title-indent', Math.max(0, Math.min(beside ? 30 : 20, 98 - widths[2] * fit)).toFixed(2));
+  }
+
   function prepareLines() {
     if (generation !== manifestoGeneration) return;
+    if (EverDwellI18n.code === 'en') title.style.removeProperty('--title-fit');
+    else fitTitle();
     const width = paragraph.getBoundingClientRect().width;
     if (!width || Math.abs(width - lastWidth) < .5) return;
     lastWidth = width;
@@ -51,21 +75,22 @@ function renderHomeManifesto(lang) {
     const node = paragraph.firstChild;
     const range = document.createRange();
     const lines = [];
-    for (const match of c.description.matchAll(/\S+/g)) {
+    // Chinese and Japanese wrap between characters, other languages between words.
+    for (const match of c.description.matchAll(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]|[^\s\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]+/g)) {
       range.setStart(node, match.index);
       range.setEnd(node, match.index + match[0].length);
       const top = range.getBoundingClientRect().top;
       let line = lines[lines.length - 1];
       if (!line || Math.abs(line.top - top) > 2) {
-        line = { top, words: [] };
+        line = { top, start: match.index };
         lines.push(line);
       }
-      line.words.push(match[0]);
+      line.end = match.index + match[0].length;
     }
     paragraph.replaceChildren();
     lines.forEach(line => {
       const span = document.createElement('span');
-      span.textContent = line.words.join(' ');
+      span.textContent = c.description.slice(line.start, line.end);
       span.dataset.manifestoLine = '';
       paragraph.append(span, document.createTextNode(' '));
     });

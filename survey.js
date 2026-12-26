@@ -19,7 +19,7 @@
   blank:'Veuillez saisir une réponse.',
   failed:'Impossible de confirmer l’envoi. Vos réponses sont toujours ici. Réessayez.'
  });
- const locale=()=>document.documentElement.lang.startsWith('fr')?'fr':'en',t=k=>words[locale()][k];
+ const locale=()=>document.documentElement.lang.startsWith('fr')?'fr':'en',t=k=>EverDwellI18n.pick(words.en,words.fr)[k];
  const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
  const auth=window.EverDwellAuth;
  let revision=0,invitation,returnView='invite';
@@ -127,7 +127,7 @@
    if(!input.reportValidity())return;
   }
   const values=new FormData(form),answers={};
-  for(const q of survey.questions){const value=q.type==='multiple'?values.getAll(q.id):values.get(q.id);if(q.type==='multiple'&&q.required&&!value.length){const input=form.elements.namedItem(q.id);const target=input instanceof RadioNodeList?input[0]:input;target.setCustomValidity(locale()==='fr'?'Choisissez au moins une option.':'Choose at least one option.');target.reportValidity();target.addEventListener('change',()=>target.setCustomValidity(''),{once:true});return}answers[q.id]=q.type==='rating'&&value?Number(value):value;}
+  for(const q of survey.questions){const value=q.type==='multiple'?values.getAll(q.id):values.get(q.id);if(q.type==='multiple'&&q.required&&!value.length){const input=form.elements.namedItem(q.id);const target=input instanceof RadioNodeList?input[0]:input;target.setCustomValidity(EverDwellI18n.pick('Choose at least one option.','Choisissez au moins une option.'));target.reportValidity();target.addEventListener('change',()=>target.setCustomValidity(''),{once:true});return}answers[q.id]=q.type==='rating'&&value?Number(value):value;}
   const body=JSON.stringify({surveyId:survey.id,requestId,answers,locale:locale()});
   if(new TextEncoder().encode(body).length>192*1024){errorKey='tooLarge';render();return}
   const seq=revision;

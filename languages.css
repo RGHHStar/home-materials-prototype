@@ -1,0 +1,100 @@
+/* The language menu, and the fonts and spacing that each writing system needs. Loaded after theme.css.
+   Right-to-left languages also get mirrored copies of every stylesheet, made by scripts/build.mjs. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("assets/fonts/hanken-grotesk-vietnamese.woff2") format("woff2"); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+
+html.language-pending body { visibility: hidden; }
+
+/* ---------- Language menu ---------- */
+.language-menu { position: relative; }
+.language-toggle { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px 0 11px; border: 0; border-radius: 999px; background: var(--field); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.language-toggle:hover, .language-toggle[aria-expanded="true"] { background: var(--green-soft); }
+.language-toggle:focus-visible, .language-list button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.language-toggle svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.language-toggle .language-arrow { width: 14px; height: 14px; stroke-width: 2; transition: transform .16s; }
+.language-toggle[aria-expanded="true"] .language-arrow { transform: rotate(180deg); }
+.language-toggle[aria-busy="true"] { opacity: .6; }
+.language-code { display: none; }
+.language-list { position: absolute; z-index: 40; top: calc(100% + 10px); right: 0; box-sizing: border-box; width: 420px; max-height: min(680px, calc(100vh - 110px)); overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 8px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 18px 44px #12392e2e; }
+.language-list[hidden] { display: none; }
+.language-list button { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; min-height: 46px; padding: 6px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.language-list button > span { font-size: 15px; font-weight: 600; line-height: 1.35; text-align: inherit; }
+.language-list button > small { overflow: hidden; max-width: 100%; font-size: 13px; line-height: 1.3; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.language-list button:hover { background: var(--field); }
+.language-list button.active { background: var(--green-soft); color: var(--green-deep); }
+.language-problem { grid-column: 1 / -1; margin: 6px 12px; font-size: 14px; line-height: 1.4; color: #9b3f1f; }
+
+@media (max-width: 1180px) {
+  .language-toggle { height: 44px; }
+}
+@media (max-width: 700px), (max-width: 1000px) and (max-height: 500px) and (pointer: coarse) {
+  .language-menu { position: static; }
+  .language-toggle { gap: 5px; padding: 0 9px 0 10px; }
+  .language-name { display: none; }
+  .language-code { display: inline; }
+  .language-list { top: 100%; left: 12px; right: 12px; width: auto; max-height: calc(var(--visual-height, 100dvh) - 150px - var(--safe-top, 0px)); }
+}
+
+/* Labels in the header are as wide as their words. English and French keep their fixed widths. */
+@media (min-width: 1181px) {
+  :root:not(:lang(en), :lang(fr)) .site-header .top-nav button { width: auto; padding: 0 8px; }
+  :root:not(:lang(en), :lang(fr)) .site-header .auth-header-button { padding: 0 16px; }
+}
+
+/* ---------- Home page title in every language except English ---------- */
+.home-intro.is-fitted h2 { font-size: calc(var(--title-fit, 9) * 1cqw); }
+.home-intro.is-fitted h2 > span { max-width: none; }
+.home-intro.is-fitted h2 > span:nth-child(3) { margin-left: calc(var(--title-indent, 0) * 1cqw); }
+@media (min-width: 1181px) {
+  .home-intro.is-fitted .home-intro-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 4cqw; align-items: center; }
+  .home-intro.is-fitted h2 { display: contents; }
+  .home-intro.is-fitted h2 > span { grid-column: 1 / -1; }
+  .home-intro.is-fitted h2 > span:nth-child(2) { grid-area: 2 / 2; margin: 0; }
+  .home-intro.is-fitted h2 > span:nth-child(3) { grid-row: 3; margin-top: 2cqw; }
+  .home-intro.is-fitted .home-intro-description { position: static; grid-area: 2 / 1; width: auto; max-width: 62cqw; margin: 2cqw 0 0 2%; font-size: 1.85cqw; }
+}
+
+/* ---------- Fonts by writing system ---------- */
+:root:lang(vi) { --serif: "Palatino Linotype", "Times New Roman", serif; }
+:root:lang(zh-Hans) { --han: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC"; --han-serif: "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "Microsoft YaHei"; }
+:root:lang(zh-Hant) { --han: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC"; --han-serif: "Songti TC", "Source Han Serif TC", "Noto Serif CJK TC", "Noto Serif TC", "Microsoft JhengHei"; }
+:root:lang(ja) { --han: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans CJK JP", "Noto Sans JP"; --han-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", "Noto Serif JP"; }
+:root:lang(ko) { --han: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR"; --han-serif: "Nanum Myeongjo", "Noto Serif CJK KR", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic"; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)), :root:is(:lang(zh), :lang(ja), :lang(ko)) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", var(--han), sans-serif; }
+:root:is(:lang(zh), :lang(ja), :lang(ko)) { --serif: Georgia, var(--han-serif), serif; }
+:root:is(:lang(ar), :lang(fa), :lang(ur)), :root:is(:lang(ar), :lang(fa), :lang(ur)) :is(.site-header, .home-learning, body > footer) { --font: "SF Arabic", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif; }
+:root:is(:lang(ar), :lang(fa), :lang(ur)) { --serif: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma, serif; }
+:root:lang(hi) { --indic: "Kohinoor Devanagari", "Noto Sans Devanagari"; }
+:root:lang(pa) { --indic: "Gurmukhi Sangam MN", "Noto Sans Gurmukhi"; }
+:root:lang(bn) { --indic: "Kohinoor Bangla", "Noto Sans Bengali"; }
+:root:lang(ta) { --indic: "Tamil Sangam MN", "Noto Sans Tamil"; }
+:root:is(:lang(hi), :lang(pa), :lang(bn), :lang(ta)), :root:is(:lang(hi), :lang(pa), :lang(bn), :lang(ta)) :is(.site-header, .home-learning, body > footer) { --font: "Hanken Grotesk", var(--indic), "Nirmala UI", sans-serif; --serif: var(--font); }
+
+/* The home page title and its description name Arial, which has none of these letters. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) .home-intro :is(h2, p) { font-family: var(--font); }
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) .home-intro p { line-height: 1.6; }
+
+/* Articles and their charts name their own fonts, for Latin letters only. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body :is(.learning-article-view, .research-figure h3, .rf-plot) { font-family: var(--font); }
+
+/* Tight Latin letter-spacing breaks joined scripts and crowds the others. */
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) * { letter-spacing: 0 !important; }
+/* These scripts reach further above and below the line than Latin letters do. */
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(pa), :lang(bn), :lang(ta)) body :is(h1, h2, h3, h4, legend, strong, b) { line-height: 1.4; }
+:root:is(:lang(zh), :lang(ja), :lang(ko), :lang(vi)) body :is(h1, h2, h3, h4, legend) { line-height: 1.28; }
+:root:is(:lang(ar), :lang(fa), :lang(ur)) body :is(h1, h2) { font-weight: 600; }
+/* Korean and the Indic scripts wrap between words, not inside them. */
+:root:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
+:root:is(:lang(de), :lang(nl), :lang(pl), :lang(uk), :lang(ru), :lang(tr), :lang(fil), :lang(id), :lang(ta)) body { overflow-wrap: break-word; }
+
+/* Long words in narrow cards and titles break at a syllable where the browser knows the language. */
+:root:is(:lang(de), :lang(nl), :lang(pl), :lang(uk), :lang(ru), :lang(tr), :lang(id)) body :is(h2, h3, b, strong) { hyphens: auto; hyphenate-limit-chars: 13 5 4; }
+.home-intro h2 { hyphens: manual !important; }
+
+/* Charts and code-like values keep one direction everywhere. */
+:root[dir="rtl"] :is(.rf-plot, .materials-bars) { direction: /*rtl:ignore*/ ltr; }
+:root[dir="rtl"] :is(input[type="email"], #auth-code) { direction: /*rtl:ignore*/ ltr; text-align: left; }
+
+/* Arrows that mean "forward" or "back" turn around. rtlcss mirrors the layout, not the drawings. */
+:root[dir="rtl"] svg:has(> use[href="#icon-right"]), :root[dir="rtl"] .back-link::before { transform: scaleX(-1); }
+:root[dir="rtl"] .indoor-air-pathway li:not(:last-child)::after { transform: scaleX(-1); }
+@media (max-width: 650px) { :root[dir="rtl"] .indoor-air-pathway li:not(:last-child)::after { transform: /*rtl:ignore*/ rotate(90deg); } }

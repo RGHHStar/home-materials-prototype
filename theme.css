@@ -18,9 +18,6 @@
 .site-header .top-nav button { border-radius: 999px; color: var(--ink); font-size: 16px; font-weight: 500; white-space: nowrap; }
 .site-header .top-nav button:hover { background: var(--field); color: var(--ink); }
 .site-header .top-nav button.active { background: var(--green-soft); color: var(--green-deep); }
-.site-header .language-switcher { border-color: transparent; border-radius: 999px; background: var(--field); }
-.site-header .language-switcher button { border-radius: 999px; font-size: 13px; }
-.site-header .language-switcher button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #12392e2e; }
 .site-header .auth-header-button { border-color: var(--green-deep); border-radius: 999px; background: var(--green-deep); font-size: 15px; }
 .site-header .auth-header-button:hover { background: var(--green); }
 
@@ -35,7 +32,6 @@
   .site-header .top-nav [data-route="house"] { width: 109.2px; }
   html[lang^="fr"] .site-header .top-nav [data-route="assessment"] { width: 174.7px; }
   html[lang^="fr"] .site-header .top-nav [data-route="house"] { width: 167.3px; }
-  .site-header .language-switcher button { box-sizing: border-box; height: 28.45px; padding-block: 0; }
   .site-header .auth-header-button { box-sizing: border-box; height: 40px; min-width: 101.2px; padding: 0 12px; }
   html[lang^="fr"] .site-header .auth-header-button { min-width: 124.7px; }
 }

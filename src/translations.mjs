@@ -1,5 +1,12 @@
 import { areaLabel } from "../shared/units.mjs";
 
+// Text with values in it. i18n.js translates the template, so other languages can reorder them.
+const format = (template) =>
+  Object.assign(
+    (...values) => template.replace(/\{(\d)\}/g, (_, i) => values[i]),
+    { template },
+  );
+
 const copy = {
   en: {
     identifyLink: "Identify and compare insulation",
@@ -114,7 +121,7 @@ const copy = {
     viewMode: "View",
     gridView: "Cards",
     listView: "List",
-    optionCount: (n) => `${n} options`,
+    optionCount: format("{0} options"),
     exploreSystem: "Explore system",
     openPlanDetail: "View essential details",
     sustainabilityScore: "Sustainability Score",
@@ -139,7 +146,7 @@ const copy = {
     durability: "Durability",
     fire: "Fire",
     compareTitle: "Material comparison",
-    selectedCount: (n) => `${n} of 3 selected`,
+    selectedCount: format("{0} of 3 selected"),
     selectAnother: "Select another",
     startCompare: "Compare",
     maxCompare: "You can compare up to 3 materials at a time.",
@@ -153,6 +160,7 @@ const copy = {
     costBasis:
       "National estimate in CAD per square foot. Actual quotes vary by province, R-value, thickness, access, and project size.",
     typicalR: "Typical R-value",
+    rPerInch: format("{0} per inch"),
     safetyAdvice: "Use and inspection advice:",
     compareItem: "Comparison",
     priceLevel: "Price level",
@@ -175,7 +183,7 @@ const copy = {
     previousButton: "Previous",
     nextButton: "Next",
     seeResults: "See my results",
-    stepOf: (a, b) => `Question ${a} of ${b}`,
+    stepOf: format("Question {0} of {1}"),
     answerAll: "Choose an answer before continuing.",
     moveSlider: "Move the slider to choose your answer",
     currentAnswer: "Current answer",
@@ -233,14 +241,17 @@ const copy = {
       "These changes could strengthen the weakest parts of your current design.",
     summaryNoAdvice:
       "Your current selections already perform strongly across the main categories. Review local codes and product certifications before purchasing.",
-    summaryConsider: (alternative, current, system) =>
-      `Consider ${alternative} instead of ${current} for ${system}.`,
-    summaryImproves: (metric, from, to, gain) =>
-      `This improves ${metric} from ${from.toFixed(1)} to ${to.toFixed(1)} stars and raises the sustainability score by ${gain} points.`,
+    summaryConsider: format(
+      "Consider {0} instead of {1} for {2}.",
+    ),
+    summaryImproves: format(
+      "This improves {0} from {1} to {2} stars and raises the sustainability score by {3} points.",
+    ),
     summaryOverallPrice: "Overall reference price",
     summaryPriceNote: `One combined material/product estimate for a typical 2,000 sq. ft. (≈ ${areaLabel(2000)}) Canadian home. Installation, labour, taxes, permits, and site-specific costs are not included.`,
-    completeToUnlock: (n) =>
-      `Choose options for the remaining ${n} systems to unlock the summary.`,
+    completeToUnlock: format(
+      "Choose options for the remaining {0} systems to unlock the summary.",
+    ),
     carbonArticleTag: "Housing & emissions",
     carbonArticleTitle:
       "Why do buildings and construction produce so much CO₂?",
@@ -410,6 +421,7 @@ const copy = {
     costBasis:
       "Estimation nationale en dollars canadiens par pied carré. Le prix réel varie selon la province, la valeur R, l’épaisseur, l’accès et l’ampleur du projet.",
     typicalR: "Valeur R typique",
+    rPerInch: format("{0} par pouce"),
     safetyAdvice: "Conseil d’utilisation et d’inspection :",
     compareItem: "Critère",
     priceLevel: "Niveau de prix",
@@ -493,7 +505,7 @@ const copy = {
     summaryConsider: (alternative, current, system) =>
       `Envisagez ${alternative} plutôt que ${current} pour ${system}.`,
     summaryImproves: (metric, from, to, gain) =>
-      `Ce choix améliore ${metric}, de ${from.toFixed(1)} à ${to.toFixed(1)} étoiles, et augmente la note de durabilité de ${gain} points.`,
+      `Ce choix améliore ${metric}, de ${from} à ${to} étoiles, et augmente la note de durabilité de ${gain} points.`,
     summaryOverallPrice: "Prix de référence global",
     summaryPriceNote: `Une seule estimation combinée des matériaux et produits pour une maison canadienne type de 2 000 pi² (≈ ${areaLabel(2000)}). L’installation, la main-d’œuvre, les taxes, les permis et les coûts propres au chantier ne sont pas inclus.`,
     completeToUnlock: (n) =>

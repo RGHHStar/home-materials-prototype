@@ -20,6 +20,7 @@ fs.mkdirSync(output, {recursive:true});
         page.on('pageerror', error => errors.push(error.message));
         await page.route('**/auth-config.js', route => route.fulfill({contentType:'application/javascript', body:'window.EVERDWELL_AUTH_CONFIG={};'}));
         await page.goto('http://127.0.0.1:4173/#home');
+        await page.click('#language-toggle');
         await page.locator('[data-lang="en"]').click();
         await page.locator('.home-article-row[data-route="sustainable-materials"]').click();
         const article = page.locator('#sustainable-materials-content');
@@ -38,11 +39,13 @@ fs.mkdirSync(output, {recursive:true});
         assert(!(await article.innerText()).includes('**'));
         assert.equal(await page.locator('.home-article-row.muted').count(), 0);
         for (const language of ['en', 'fr']) {
+          await page.click('#language-toggle');
           await page.locator(`[data-lang="${language}"]`).click();
           assert.equal(await article.getAttribute('lang'), 'en');
           if (language === 'fr') assert((await article.innerText()).includes('version originale anglaise'));
           assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         }
+        await page.click('#language-toggle');
         await page.locator('[data-lang="en"]').click();
         if (engine === 'chromium') await page.screenshot({path:path.join(output, `${width}.png`), fullPage:true, animations:'disabled'});
         await page.reload();

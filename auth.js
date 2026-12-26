@@ -22,7 +22,7 @@
   let authContext = '', returnFocus = null;
   let notice = null;
   let otpEmail = '', resendAt = 0;
-  const t = key => words[document.documentElement.lang.startsWith('fr') ? 'fr' : 'en'][key];
+  const t = key => EverDwellI18n.pick(words.en, words.fr)[key];
   const read = key => { try { return sessionStorage.getItem(key); } catch { return null; } };
   const write = (key,value) => { try { value === null ? sessionStorage.removeItem(key) : sessionStorage.setItem(key,value); } catch {} };
   const callbackCode=callbackParams.get('code');

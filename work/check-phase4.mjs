@@ -20,6 +20,7 @@ await withPreview(async ({ base, open }) => {
     };
     await p.goto(base + "/#build");
     if (w === 820 || w === 320) {
+      await p.click('#language-toggle');
       await p.locator('[data-lang="fr"]:visible').first().click();
       assert.equal(await p.locator("html").getAttribute("lang"), "fr-CA");
     }

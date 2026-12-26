@@ -40,11 +40,13 @@
   let suggestionsAlreadyBound = false;
   let lastError = "";
   const localFile = location.protocol === 'file:';
+  // The advisor service understands English and French. Shown only in the other languages.
+  translations.en.replies = translations.fr.replies = 'The advisor answers in English for now. Questions in English or French work best.';
   translations.en.localOnly = 'This file was opened directly. Use https://home-materials-prototype.pages.dev/ or the running local preview to ask questions.';
   translations.fr.localOnly = 'Ce fichier a été ouvert directement. Utilisez https://home-materials-prototype.pages.dev/ ou l’aperçu local actif pour poser vos questions.';
 
 function language(){return document.documentElement.lang.startsWith("fr")?"fr":"en"}
-function copy(){return translations[language()]}
+function copy(){return EverDwellI18n.pick(translations.en,translations.fr)}
 function collectContext(){return window.everDwellAdvisorContext?.() ?? {language:language(),route:"home",selections:[],assessment:{}}}
   function populateCopy() {
     const c = copy();
@@ -53,11 +55,11 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
     const greetingEl=document.getElementById("ed-agent-greeting");if(greetingEl)greetingEl.textContent=c.greeting;
     const introEl=document.getElementById("ed-agent-intro");if(introEl)introEl.textContent=c.intro;
     input.placeholder = c.placeholder;
-    close.setAttribute("aria-label",c.dismiss);
-    clear.setAttribute("aria-label",c.reset);
+    close.setAttribute("aria-label",c.dismiss);close.title=c.dismiss;
+    clear.setAttribute("aria-label",c.reset);clear.title=c.reset;
     send.setAttribute("aria-label",c.send);
     status.textContent = connected ? (powered && serverMode === "ai" ? c.connected : powered && serverMode === "ready" ? c.ready : serverMode === "fallback" ? c.fallback : c.guide) : c.loading;
-    note.textContent = localFile ? c.localOnly : powered ? c.hint : c.guideHint;
+    note.textContent = localFile ? c.localOnly : [['en','fr'].includes(EverDwellI18n.code)?'':c.replies, powered ? c.hint : c.guideHint].filter(Boolean).join(' ');
     input.setAttribute("aria-label", c.placeholder);
     const suggestions = document.getElementById("ed-agent-suggestions");
     if (suggestions && !suggestionsAlreadyBound) {
@@ -94,7 +96,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
     for(const source of sources){
       if(typeof source.url!=='string'||!source.url.startsWith('https://www.energy.gov/'))continue;
       const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';
-      link.textContent=`[${source.id}] ${language()==='fr'?'Source externe':'External source'}: ${source.title}`;
+      link.textContent=`[${source.id}] ${EverDwellI18n.pick('External source','Source externe')}: ${source.title}`;
       bubble.append(document.createTextNode('\n'),link);
     }
     row.append(avatar,bubble);return row;
@@ -178,9 +180,7 @@ function collectContext(){return window.everDwellAdvisorContext?.() ?? {language
   input.addEventListener("input",()=>{send.disabled=!!pending || !input.value.trim();});
   input.addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey&&!event.isComposing){event.preventDefault();submitQuestion();}});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!panel.hidden)openPanel(false);});
-  document.addEventListener("click",event=>{
-    if (event.target.closest("[data-lang]")) setTimeout(()=>{if(!panel.hidden)updateView();},50);
-  },true);
+  document.addEventListener("everdwell:language",()=>{if(panel.hidden)populateCopy();else updateView();});
   // Fetch only mode metadata until a visitor explicitly asks a question.
   if (!localFile) fetch('/api/advisor',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
     if (data && typeof data.aiAvailable === 'boolean' && !conversation.length && !pending) {powered=data.aiAvailable;serverMode=powered?'ready':'guide';populateCopy();}

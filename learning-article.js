@@ -190,7 +190,7 @@ function housingTrialChart(c, lang) {
 }
 
 function renderSustainableHousingArticle(lang) {
-  const c = housingLearningCopy[lang === 'fr' ? 'fr' : 'en'];
+  const c = EverDwellI18n.pick(housingLearningCopy.en, housingLearningCopy.fr);
   const container = document.querySelector('#sustainable-housing-content');
   container.innerHTML = `<header class="learning-story-header"><span class="learning-eyebrow">${c.eyebrow}</span><h1 id="sustainable-housing-title">${c.title}</h1><p class="learning-deck">${c.deck}</p><p class="learning-meta">${c.meta}</p></header>
     <div class="learning-prose">${c.introduction}
@@ -200,6 +200,6 @@ function renderSustainableHousingArticle(lang) {
       <section><h2>${c.futureTitle}</h2>${c.futureText}</section>
       <section><h2>${c.conclusionTitle}</h2>${c.conclusion}</section>
       <section class="learning-sources"><h2>${c.sourcesTitle}</h2><ol>${c.sourceLabels.map(([key, title, note]) => `<li>${housingSource(key, title)}<p>${note}</p></li>`).join('')}</ol><p class="learning-methods">${c.methods}</p></section>
-      <button type="button" class="back-link" data-route="home">← ${c.back}</button>
+      <button type="button" class="back-link" data-route="home">${c.back}</button>
     </div>`;
 }

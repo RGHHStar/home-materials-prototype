@@ -46,6 +46,7 @@ const assert = require("node:assert/strict");
   await page.screenshot({ path: "exports/browser/plan-rating-ui-desktop.png" });
   await page.locator("[data-close-modal]").click();
 
+  await page.click('#language-toggle');
   await page.locator("[data-lang='fr']").click();
   assert.equal((await page.locator("[data-plan-view='grid']").innerText()).trim(), "Cartes");
   assert.equal((await page.locator("[data-plan-view='list']").innerText()).trim(), "Liste");
@@ -61,6 +62,7 @@ const assert = require("node:assert/strict");
   assert(await page.locator("#plan-items-view").isHidden());
   assert.equal(await page.locator("[data-plan-system]").count(), 13);
 
+  await page.click('#language-toggle');
   await page.locator("[data-lang='en']").click();
   await page.locator("[data-plan-system='plumbing']").click();
   await page.locator("[data-plan-item='0']").click();
@@ -92,6 +94,7 @@ const assert = require("node:assert/strict");
   await page.screenshot({ path: "exports/browser/assessment-slider-desktop.png" });
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.click('#language-toggle');
   await page.locator("[data-lang='en']").click();
   await page.locator("button[data-route='home']").first().click();
   await page.locator(".path-card button[data-route='build']").click();

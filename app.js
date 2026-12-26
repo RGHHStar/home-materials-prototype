@@ -1,13 +1,13 @@
 import { initSaves } from "./src/saves.mjs";
 import { collectContext } from "./src/advisor-context.mjs";
-import { state, qs, qsa } from "./src/session.mjs";
-import { applyLanguage, routeTo, locationFromHash } from "./src/router.mjs";
+import { i18n, state, qs, qsa } from "./src/session.mjs";
+import { applyLanguage, chooseLanguage, routeTo, locationFromHash } from "./src/router.mjs";
 import { captureJourney, restoreJourney } from "./src/auth-journey.mjs";
 import { renderCredits } from "./src/credits.mjs";
 window.everDwellAdvisorContext = collectContext;
 document.addEventListener("click", (event) => {
   const languageButton = event.target.closest("[data-lang]");
-  if (languageButton) applyLanguage(languageButton.dataset.lang);
+  if (languageButton) chooseLanguage(languageButton.dataset.lang);
   const routeButton = event.target.closest("[data-route]");
   if (routeButton) routeTo(routeButton.dataset.route);
   if (event.target.closest("#credits-open")) {
@@ -29,7 +29,16 @@ const returned = window.EverDwellAuth?.connectJourney?.(captureJourney);
 const initialLocation = locationFromHash(returned?.hash || location.hash);
 restoreJourney(returned?.progress);
 state.planSystem = initialLocation.planSystem;
-applyLanguage(state.lang, true);
+const savedLanguage = state.lang;
+applyLanguage(i18n.ready(savedLanguage) ? savedLanguage : "en", true);
+// Hold the first paint for a moment while the saved language arrives, so English does not flash.
+if (state.lang !== savedLanguage) {
+  const page = document.documentElement;
+  const show = () => page.classList.remove("language-pending");
+  page.classList.add("language-pending");
+  setTimeout(show, 1500);
+  chooseLanguage(savedLanguage).finally(show);
+}
 const pageReady = routeTo(initialLocation.route, "replace", {
   preservePlan: true,
 });

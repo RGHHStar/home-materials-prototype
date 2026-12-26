@@ -17,11 +17,13 @@ await withPreview(async({base,open})=>{
   return {images:sum(/\.(jpg|png|webp)$/),js:sum(/\.js$/)};
  });
  assert(initial.images>0&&initial.images<800000,JSON.stringify(initial));
- assert(initial.js>0&&initial.js<210000,JSON.stringify(initial));
+ assert(initial.js>0&&initial.js<216000,JSON.stringify(initial));
  assert(!requests.some(path=>path.endsWith('-article.js')||path.includes('/material-placeholders/')||path.includes('/assets/plan/')));
+ await p.click('#language-toggle');
  await p.click('[data-lang=fr]:visible');
  assert.equal(await articles(p).count(),0);
  assert.equal(await p.locator('[data-builder-system],[data-plan-system],#assessment-questions fieldset').count(),0);
+ await p.click('#language-toggle');
  await p.click('[data-lang=en]:visible');
  const first=routes[0];
  await p.click('.home-article-row[data-route="'+first+'"]');
@@ -64,9 +66,11 @@ await withPreview(async({base,open})=>{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),route+' overflow');
   const en=await page.locator(selector).innerHTML();
   await page.screenshot({path:dir+'/'+route+'.png',animations:'disabled'});
+  await page.click('#language-toggle');
   await page.click('[data-lang=fr]:visible');
   await page.waitForSelector(selector+'[data-rendered="fr"] h1');
   const fr=await page.locator(selector).innerHTML();
+  await page.click('#language-toggle');
   await page.click('[data-lang=en]:visible');
   await page.waitForSelector(selector+'[data-rendered="en"] h1');
   assert((await page.locator(selector).innerHTML())===en,'EN switch '+route);
@@ -79,6 +83,7 @@ await withPreview(async({base,open})=>{
    await old.goto(url);
    await old.waitForSelector(selector+' h1');
    assert((await old.locator(selector).innerHTML())===en,'EN changed '+route);
+   await old.click('#language-toggle');
    await old.click('[data-lang=fr]:visible');
    assert((await old.locator(selector).innerHTML())===fr,'FR changed '+route);
    await old.close();

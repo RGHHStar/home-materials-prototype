@@ -7,7 +7,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .mobile-menu { color: var(--ink); border: 1px solid var(--line); padding: 24px; border-radius: 16px; width: min(540px, calc(100% - 32px)); max-height: calc(100dvh - 40px - var(--safe-top) - var(--safe-bottom)); overflow: auto; overscroll-behavior: contain; }
 .mobile-menu::backdrop { background: #10282080; backdrop-filter: blur(5px); }
 .mobile-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
-.mobile-menu-heading h2 { margin: 0; font: 500 28px/1.2 Georgia, serif; }
+.mobile-menu-heading h2 { margin: 0; font: 500 28px/1.2 var(--serif); }
 #mobile-menu-close { flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%; font-size: 26px; background: var(--green-soft); cursor: pointer; }
 .mobile-menu nav { display: grid; }
 .mobile-menu nav button { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; text-align: left; padding: 14px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font-size: 17px; cursor: pointer; }
@@ -27,8 +27,7 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   input:not([type="range"]):not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px; }
   .site-header { padding-left: max(24px, var(--safe-left)); padding-right: max(24px, var(--safe-right)); padding-top: var(--safe-top); height: calc(76px + var(--safe-top)); }
   .brand small { display: none; }
-  .language-switcher button, .auth-header-button, .primary-btn, .secondary-btn, .back-link, .location-chip, .plan-view-toggle button { min-height: 44px; }
-  .language-switcher button { min-width: 44px; font-size: 12px; }
+  .language-toggle, .auth-header-button, .primary-btn, .secondary-btn, .back-link, .location-chip, .plan-view-toggle button { min-height: 44px; }
   .modal-close, .auth-close { width: 44px; height: 44px; }
   .inner-view { padding-inline: max(28px, var(--safe-left)) max(28px, var(--safe-right)); }
   .modal { padding: max(20px, var(--safe-top)) max(20px, var(--safe-right)) max(20px, var(--safe-bottom)) max(20px, var(--safe-left)); }
@@ -91,12 +90,12 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   .mobile-home-copy { padding: 28px 24px; width: 100%; }
   .mobile-eyebrow { display: block; font-size: 13px; font-weight: 600; line-height: 1.5; }
   .mobile-home-copy > .mobile-eyebrow { color: #d4e4d8; max-width: 230px; }
-  .mobile-home-copy h2 { margin: 14px 0 12px; font: 500 clamp(36px,10.5vw,52px)/1.04 Georgia,serif; letter-spacing: -.04em; white-space: pre-line; }
+  .mobile-home-copy h2 { margin: 14px 0 12px; font: 500 clamp(36px,10.5vw,52px)/1.04 var(--serif); letter-spacing: -.04em; white-space: pre-line; }
   .mobile-home-copy p { color: #e3ece5; font-size: 16px; line-height: 1.6; margin: 0 0 24px; max-width: 350px; }
   .mobile-hero-cta { display: flex; justify-content: space-between; align-items: center; gap: 18px; min-height: 50px; width: 100%; border: 0; border-radius: 10px; padding: 14px 18px; color: var(--ink); background: #e1ecd5; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; }
   .mobile-tools-heading { padding: 30px 2px 18px; }
   .mobile-tools-heading .mobile-eyebrow { color: var(--green); }
-  .mobile-tools-heading h2 { font: 500 30px/1.2 Georgia,serif; letter-spacing: -.03em; margin: 7px 0 0; }
+  .mobile-tools-heading h2 { font: 500 30px/1.2 var(--serif); letter-spacing: -.03em; margin: 7px 0 0; }
   .mobile-tools-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
   .mobile-tool { min-height: 160px; position: relative; min-width: 0; text-align: left; padding: 20px 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--stone); color: var(--ink); cursor: pointer; }
   .mobile-tool:nth-child(2), .mobile-tool:nth-child(3) { background: var(--stone-light); border-color: var(--line); }
@@ -117,8 +116,6 @@ body:has(#mobile-menu[open]) { overflow: hidden; }
   .auth-header-button { width: 44px; height: 44px; padding: 0; }
   .auth-header-button svg { display: block; width: 21px; height: 21px; }
   .auth-header-button > span { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .language-switcher { padding: 1px; }
-  .language-switcher button { padding-inline: 4px; }
   .mobile-menu { padding: 22px; border-radius: 16px; }
   .home-editorial { padding: 0 max(18px, var(--safe-right)) 48px max(18px, var(--safe-left)); }
   .inner-view { padding: 28px max(18px, var(--safe-right)) 90px max(18px, var(--safe-left)); }

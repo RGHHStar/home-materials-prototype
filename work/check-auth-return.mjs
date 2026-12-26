@@ -57,6 +57,7 @@ await withPreview(async({open,base})=>{
 
  const journey=await setup();
  await journey.goto(base+'/#assessment');
+ await journey.click('#language-toggle');
  await journey.click('[data-lang="fr"]:visible');
  await journey.locator('#assessment-questions label:has(input[type="radio"]), #assessment-questions [data-slider-choice]').first().click();
  await journey.click('#assessment-next');

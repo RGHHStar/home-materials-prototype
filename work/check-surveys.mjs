@@ -71,6 +71,7 @@ await withPreview(async({base,open})=>{
  await capture(user,'survey-invitation');
  await user.click('.survey-close');
  await user.locator('#survey-notice button').first().click();
+ await user.click('#language-toggle');
  await user.locator('[data-lang="fr"]').click();
  await user.locator('#survey-entry').click();
  await user.click('#survey-notice button');

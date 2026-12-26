@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { state } from "./session.mjs";
+import { i18n, state } from "./session.mjs";
 import { routeHash } from "./router.mjs";
 import { assessmentQuestions } from "./questions.mjs";
 import { builderSelectedEntries } from "./builder.mjs";
@@ -25,7 +25,7 @@ function captureJourney() {
 
 function restoreJourney(progress) {
   if (!progress || typeof progress !== "object") return;
-  if (["en", "fr"].includes(progress.lang)) state.lang = progress.lang;
+  if (i18n.known(progress.lang)) state.lang = progress.lang;
   if (["grid", "list"].includes(progress.planView))
     state.planView = progress.planView;
   for (const system of planSystems) {

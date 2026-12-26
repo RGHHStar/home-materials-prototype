@@ -1,5 +1,5 @@
 import {scoreAssessment} from "./assessment-score.mjs";
-import { state, qs, qsa, t } from "./session.mjs";
+import { state, qs, qsa, t, m, pair } from "./session.mjs";
 import { assessmentCategories, assessmentQuestions } from "./questions.mjs";
 function renderAssessment() {
   if (state.assessmentComplete) {
@@ -14,10 +14,9 @@ function renderAssessment() {
     state.assessmentStep + 1,
     assessmentQuestions.length,
   );
-  qs("#assessment-section-name").textContent = category[state.lang].name;
+  qs("#assessment-section-name").textContent = m(category).name;
   updateAssessmentProgress();
   const answer = state.assessmentAnswers[question.id];
-  const languageIndex = state.lang === "fr" ? 1 : 0;
   if (question.type === "scale") {
     const value =
       answer === undefined
@@ -26,12 +25,12 @@ function renderAssessment() {
     const chosenLabel =
       answer === undefined
         ? t("moveSlider")
-        : question.options[answer][languageIndex];
+        : pair(question.options[answer]);
     qs("#assessment-questions").innerHTML =
-      `<fieldset class="assessment-question single-question"><legend><span>${state.assessmentStep + 1}</span>${question[state.lang]}</legend><div class="slider-answer" style="--steps:${question.options.length}"><div class="slider-value"><div><small>${answer === undefined ? "" : t("currentAnswer")}</small><strong id="slider-current-value">${chosenLabel}</strong></div></div><input type="range" min="0" max="100" step="1" value="${value}" style="--slider-progress:${value}%" data-assessment-slider="${question.id}" aria-label="${question[state.lang]}"><div class="slider-labels">${question.options.map((option, index) => `<button type="button" class="${answer === index ? "active" : ""}" data-slider-choice="${index}"><i></i><span>${option[languageIndex]}</span></button>`).join("")}</div></div></fieldset>`;
+      `<fieldset class="assessment-question single-question"><legend><span>${state.assessmentStep + 1}</span>${m(question)}</legend><div class="slider-answer" style="--steps:${question.options.length}"><div class="slider-value"><div><small>${answer === undefined ? "" : t("currentAnswer")}</small><strong id="slider-current-value">${chosenLabel}</strong></div></div><input type="range" min="0" max="100" step="1" value="${value}" style="--slider-progress:${value}%" data-assessment-slider="${question.id}" aria-label="${m(question)}"><div class="slider-labels">${question.options.map((option, index) => `<button type="button" class="${answer === index ? "active" : ""}" data-slider-choice="${index}"><i></i><span>${pair(option)}</span></button>`).join("")}</div></div></fieldset>`;
   } else {
     qs("#assessment-questions").innerHTML =
-      `<fieldset class="assessment-question single-question"><legend><span>${state.assessmentStep + 1}</span>${question[state.lang]}</legend><div class="assessment-options choice-options">${question.options.map((option, index) => `<label><input type="radio" name="${question.id}" value="${index}" data-assessment-key="${question.id}" ${answer === index ? "checked" : ""}><span><i>${String.fromCharCode(65 + index)}</i>${option[languageIndex]}</span></label>`).join("")}</div></fieldset>`;
+      `<fieldset class="assessment-question single-question"><legend><span>${state.assessmentStep + 1}</span>${m(question)}</legend><div class="assessment-options choice-options">${question.options.map((option, index) => `<label><input type="radio" name="${question.id}" value="${index}" data-assessment-key="${question.id}" ${answer === index ? "checked" : ""}><span><i>${String.fromCharCode(65 + index)}</i>${pair(option)}</span></label>`).join("")}</div></fieldset>`;
   }
   qs("#assessment-error").textContent = "";
   qs("#assessment-back").hidden = state.assessmentStep === 0;
@@ -74,7 +73,7 @@ function showAssessmentResults() {
   qs("#assessment-card").hidden = true;
   const container = qs("#assessment-results");
   container.hidden = false;
-  container.innerHTML = `<div class="results-hero impact-${level.toLowerCase()}"><div><div class="step-tag">${t("assessmentResultTag")}</div><h2>${t(`impact${level}`)}</h2><p>${t(`impact${level}Intro`)}</p></div><div class="impact-gauge"><strong>${Math.round(ratio * 100)}</strong><span>/ 100</span><small>${t("impactTitle")}</small></div></div><div class="assessment-result-grid"><section><h3>${t("categoryBreakdown")}</h3><div class="category-bars">${results.map((item) => `<div class="category-bar"><div><span>${item.section[state.lang].name}</span><b>${item.score}/${item.max} ${t("pointsLabel")}</b></div><i><em style="width:${item.percent}%"></em></i></div>`).join("")}</div></section><aside><h3>${t("highestDrivers")}</h3>${top.map((item, index) => `<div class="review-item"><span>${index + 1}</span><div><b>${item.section[state.lang].name}</b><p>${item.section[state.lang].review}</p></div></div>`).join("")}</aside></div><button type="button" class="secondary-btn" id="assessment-restart">${t("restartAssessment")}</button>`;
+  container.innerHTML = `<div class="results-hero impact-${level.toLowerCase()}"><div><div class="step-tag">${t("assessmentResultTag")}</div><h2>${t(`impact${level}`)}</h2><p>${t(`impact${level}Intro`)}</p></div><div class="impact-gauge"><strong>${Math.round(ratio * 100)}</strong><span>/ 100</span><small>${t("impactTitle")}</small></div></div><div class="assessment-result-grid"><section><h3>${t("categoryBreakdown")}</h3><div class="category-bars">${results.map((item) => `<div class="category-bar"><div><span>${m(item.section).name}</span><b>${item.score}/${item.max} ${t("pointsLabel")}</b></div><i><em style="width:${item.percent}%"></em></i></div>`).join("")}</div></section><aside><h3>${t("highestDrivers")}</h3>${top.map((item, index) => `<div class="review-item"><span>${index + 1}</span><div><b>${m(item.section).name}</b><p>${m(item.section).review}</p></div></div>`).join("")}</aside></div><button type="button" class="secondary-btn" id="assessment-restart">${t("restartAssessment")}</button>`;
 }
 
 function updateAssessmentSlider(slider, value) {
@@ -89,7 +88,7 @@ function updateAssessmentSlider(slider, value) {
   state.assessmentAnswers[slider.dataset.assessmentSlider] = index;
   const current = qs("#slider-current-value");
   if (current)
-    current.textContent = question.options[index][state.lang === "fr" ? 1 : 0];
+    current.textContent = pair(question.options[index]);
   const label = qs(".slider-value small");
   if (label) label.textContent = t("currentAnswer");
   qsa("[data-slider-choice]").forEach((button) =>

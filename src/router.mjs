@@ -1,5 +1,5 @@
 import { planSystems } from "../shared/catalog.mjs";
-import { writePreference, state, qs, qsa, t } from "./session.mjs";
+import { i18n, writePreference, state, qs, qsa, t } from "./session.mjs";
 import { renderAssessment } from "./assessment.mjs";
 import { renderBuilder } from "./builder.mjs";
 import {
@@ -53,11 +53,14 @@ async function renderArticle(route) {
   if (target.dataset.rendered === state.lang) return;
   delete target.dataset.rendered;
   const [source, draw] = articleRoutes[route];
-  const french = state.lang === "fr";
   target.setAttribute("aria-busy", "true");
-  target.textContent = french ? "Chargement…" : "Loading…";
+  target.textContent = i18n.pick("Loading…", "Chargement…");
   try {
-    await Promise.all([loadScript("article-common.js"), loadScript(source)]);
+    await Promise.all([
+      loadScript("article-common.js"),
+      loadScript(source),
+      i18n.loadArticles(state.lang),
+    ]);
     if (route !== state.route || target.dataset.rendered === state.lang) return;
     draw();
     target.dataset.rendered = state.lang;
@@ -66,10 +69,10 @@ async function renderArticle(route) {
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "back-link";
-    retry.textContent = french ? "Réessayer" : "Try again";
+    retry.textContent = i18n.pick("Try again", "Réessayer");
     retry.onclick = () => renderArticle(route);
     target.replaceChildren(
-      french ? "Article indisponible. " : "Could not load this article. ",
+      i18n.pick("Could not load this article.", "Article indisponible.") + " ",
       retry,
     );
   } finally {
@@ -94,11 +97,26 @@ function renderPage(route) {
   renderedLanguage.set(route, state.lang);
 }
 
+let requestedLanguage;
+// Every language except English and French is fetched the first time it is chosen.
+function chooseLanguage(lang) {
+  requestedLanguage = lang;
+  if (i18n.ready(lang)) return applyLanguage(lang);
+  i18n.busy(true);
+  return i18n
+    .load(lang)
+    .then(
+      () => requestedLanguage === lang && applyLanguage(lang),
+      () => requestedLanguage === lang && i18n.fail(),
+    )
+    .finally(() => i18n.busy(false));
+}
+
 function applyLanguage(lang, initial = false) {
   if (!initial && lang === state.lang) return;
-  state.lang = lang === "fr" ? "fr" : "en";
-  writePreference("everdwell-language", state.lang);
-  document.documentElement.lang = state.lang === "fr" ? "fr-CA" : "en-CA";
+  state.lang = i18n.known(lang) ? lang : "en";
+  if (!initial) writePreference("everdwell-language", state.lang);
+  i18n.use(state.lang);
   document.title = t("pageTitle");
   qsa("[data-i18n]").forEach((element) => {
     const value = t(element.dataset.i18n);
@@ -113,13 +131,11 @@ function applyLanguage(lang, initial = false) {
   qsa("[data-i18n-aria-label]").forEach((element) =>
     element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel)),
   );
-  qsa("[data-lang]").forEach((button) =>
-    button.classList.toggle("active", button.dataset.lang === state.lang),
-  );
   if (!initial) {
     renderCompareTray();
     renderPage(state.route);
   }
+  document.dispatchEvent(new CustomEvent("everdwell:language"));
 }
 
 function routeHash(route) {
@@ -176,4 +192,4 @@ function locationFromHash(hash = location.hash) {
   return { route, planSystem };
 }
 
-export { applyLanguage, routeHash, routeTo, locationFromHash };
+export { applyLanguage, chooseLanguage, routeHash, routeTo, locationFromHash };
