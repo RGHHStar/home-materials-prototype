@@ -53,7 +53,7 @@
 :root:lang(zh-Hans) .home-intro h2 { --title-max: 15; line-height: 1.1; letter-spacing: -.03em; }
 @media (min-width: 1181px) { :root:lang(zh-Hans) .home-intro-description { text-indent: 2em; } }
 @media (min-width: 1181px) {
-  :root:lang(zh-Hans) .home-intro.is-fitted .home-intro-description { max-width: 55cqw; margin: 0 0 0 1.4%; font-size: 2.25cqw; line-height: 1.6; }
+  :root:lang(zh-Hans) .home-intro.is-fitted .home-intro-description { max-width: 50cqw; margin: 0 0 0 1.4%; font-size: 2.25cqw; line-height: 1.6; }
   :root:lang(zh-Hans) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: .6cqw; }
 }
 @media (min-width: 701px) {
