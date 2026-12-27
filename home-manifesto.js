@@ -36,7 +36,8 @@ function renderHomeManifesto(lang) {
     title.append(span, document.createTextNode(' '));
   });
   paragraph.textContent = c.description;
-  let lastWidth = 0;
+  let lastSetting = '';
+  let retries = 0;
   let inView = false;
   let fontsReady = !document.fonts || document.fonts.status === 'loaded';
 
@@ -68,8 +69,10 @@ function renderHomeManifesto(lang) {
     if (EverDwellI18n.code === 'en') title.style.removeProperty('--title-fit');
     else fitTitle();
     const width = paragraph.getBoundingClientRect().width;
-    if (!width || Math.abs(width - lastWidth) < .5) return;
-    lastWidth = width;
+    // The letter size can change without the width changing, when a font or a language's layout arrives late.
+    const setting = `${Math.round(width * 2)} ${getComputedStyle(paragraph).fontSize}`;
+    if (!width || setting === lastSetting) return;
+    lastSetting = setting;
     // Measure natural wrapping (including the first-line indent) for animation only.
     // Each naturally wrapped line gets a mask. Re-measure after width/font changes;
     // the copy remains one paragraph, with no hard-coded breaks.
@@ -96,6 +99,18 @@ function renderHomeManifesto(lang) {
       span.dataset.manifestoLine = '';
       paragraph.append(span, document.createTextNode(' '));
     });
+    // Lines measured in a passing state would run into the title. Measure again, and if that does not
+    // help, leave the browser to wrap the text.
+    if ([...paragraph.children].every(line => line.offsetWidth <= paragraph.clientWidth + 2)) { retries = 0; return; }
+    const whole = document.createElement('span');
+    whole.textContent = c.description;
+    whole.dataset.manifestoLine = '';
+    whole.style.cssText = 'display: block; white-space: normal; text-indent: inherit';
+    paragraph.replaceChildren(whole);
+    if (retries++ < 3) {
+      lastSetting = '';
+      manifestoFrame = requestAnimationFrame(prepareLines);
+    }
   }
 
   function revealTogether() {
@@ -131,7 +146,7 @@ function renderHomeManifesto(lang) {
   if (!fontsReady) document.fonts.ready.then(() => {
     if (generation !== manifestoGeneration) return;
     fontsReady = true;
-    lastWidth = 0;
+    lastSetting = '';
     prepareLines();
     revealTogether();
   });
