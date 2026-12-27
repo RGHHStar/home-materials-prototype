@@ -63,3 +63,10 @@
   /* The description stays on the dark half of the picture. */
   :root:lang(uk) .home-assessment-feature p { max-width: 400px; }
 }
+
+/* Home: the opening text is large enough to fill the place beside the second line of the title. */
+@media (min-width: 1181px) {
+  :root:lang(uk) .home-intro.is-fitted .home-intro-description { font-size: 2.05cqw; line-height: 1.42; }
+}
+:root:lang(uk) body .home-article-row > strong { hyphens: manual; }
+@media (max-width: 700px) { :root:lang(uk) body .mobile-eyebrow { text-wrap: balance; } }

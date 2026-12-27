@@ -17,9 +17,14 @@
 :root:lang(fr-CA) .category-bar b { flex: none; }
 
 @media (min-width: 701px) {
-  /* Balancing would split "produisent-ils" at its hyphen. */
-  :root:lang(fr-CA) body #carbon-article-title { text-wrap: wrap; max-width: 13.2em; }
   :root:lang(fr-CA) .home-article-row > strong { font-size: 21px; line-height: 1.22; }
+}
+@media (min-width: 701px) {
+  :root:lang(fr-CA) .home-manifesto h2 > span:first-child { font-size: .88em; }
+}
+@media (min-width: 1181px) {
+  /* "Repensons" limits the size of the title, so the first line is larger to fill the width. */
+  :root:lang(fr-CA) .home-intro.is-fitted h2 > span:first-child { font-size: 1.22em; line-height: .95; }
 }
 @media (min-width: 931px) {
   :root:lang(fr-CA) .builder-live-heading > span { font-size: 22px; }
@@ -27,12 +32,9 @@
   :root:lang(fr-CA) .home-feedback .feedback-intro h2 { font-size: clamp(35px, 3.3vw, 46px); }
   :root:lang(fr-CA) .plan-section-heading > p { flex: 0 1 auto; max-width: 500px; }
 }
-/* Narrow cards: "produisent-ils" and "est-il" stay whole. */
+/* Narrow cards. */
 @media (min-width: 931px) and (max-width: 1180px) {
   :root:lang(fr-CA) .home-article-row > strong { font-size: 19px; }
-}
-@media (max-width: 385px), (min-width: 931px) and (max-width: 1180px) {
-  :root:lang(fr-CA) body .home-article-row:first-child > strong { text-wrap: wrap; max-width: 9.9em; }
 }
 @media (min-width: 701px) and (max-width: 1180px) {
   :root:lang(fr-CA) body p.home-intro-description { text-wrap: balance; }
@@ -61,7 +63,7 @@
   :root:lang(fr-CA) .mobile-tool > span { font-size: 16px; }
   :root:lang(fr-CA) .home-impact h1 { font-size: clamp(26px, 7.1vw, 38px); }
   :root:lang(fr-CA) .home-article-row { grid-template-columns: 80px minmax(0, 1fr) 18px; gap: 10px; }
-  /* Room for "produisent-ils autant de CO2 ?" on one line. */
+  /* Room for "génèrent-ils autant de CO2?" on one line. */
   :root:lang(fr-CA) .home-article-row > strong { font-size: 16px; line-height: 1.3; }
   /* No unit alone on the last line. */
   :root:lang(fr-CA) body .builder-material-card small { text-wrap: balance; }

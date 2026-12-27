@@ -2,7 +2,7 @@ import { materials } from "../shared/catalog.mjs";
 import { i18n, state, qs, t, m, installedCost } from "./session.mjs";
 const identifyLocations = [
   { id: "wall", en: "Inside a wall", fr: "Dans un mur" },
-  { id: "attic", en: "Attic / roof", fr: "Grenier / toiture" },
+  { id: "attic", en: "Attic / roof", fr: "Entretoit / toiture" },
   { id: "basement", en: "Basement", fr: "Sous-sol" },
   { id: "exterior", en: "Exterior wall", fr: "Mur extérieur" },
   { id: "underfloor", en: "Under the floor", fr: "Sous le plancher" },

@@ -50,7 +50,7 @@ function renderCredits() {
             "https://commons.wikimedia.org/wiki/File:Cellulose_insulation.jpg",
           ],
           [
-            "Images de référence du plan de construction — sources et licences complètes",
+            "Images de référence des composantes — sources et licences complètes",
             "assets/plan/system-credits.json",
           ],
         ],

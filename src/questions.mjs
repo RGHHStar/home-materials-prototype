@@ -1,7 +1,7 @@
 import { areaLabel, roundedArea } from "../shared/units.mjs";
 
 const assessmentCategories = {
-  profile: { en: { name: "Your home" }, fr: { name: "Votre logement" } },
+  profile: { en: { name: "Your home" }, fr: { name: "Votre habitation" } },
   energy: {
     en: {
       name: "Heating and energy",
@@ -11,7 +11,7 @@ const assessmentCategories = {
     fr: {
       name: "Chauffage et énergie",
       review:
-        "Examinez les réglages de chauffage et de climatisation, l’âge des appareils, l’éclairage et leur efficacité.",
+        "Vérifiez les commandes de chauffage et de climatisation, l’âge des systèmes, l’éclairage et l’efficacité des électroménagers.",
     },
   },
   envelope: {
@@ -23,7 +23,7 @@ const assessmentCategories = {
     fr: {
       name: "Isolation et enveloppe",
       review:
-        "L’étanchéité à l’air, des températures équilibrées, une bonne isolation et des fenêtres efficaces peuvent réduire les pertes d’énergie.",
+        "Une bonne étanchéité à l’air, une température uniforme d’une pièce à l’autre, un isolant efficace et des fenêtres performantes peuvent réduire les pertes d’énergie.",
     },
   },
   materials: {
@@ -35,7 +35,7 @@ const assessmentCategories = {
     fr: {
       name: "Matériaux de construction",
       review:
-        "En rénovation, privilégiez les produits durables et à faibles émissions, puis pensez au réemploi ou au recyclage en fin de vie.",
+        "Lors de rénovations, privilégiez les produits durables et à faibles émissions, et pensez à leur réemploi ou à leur recyclage en fin de vie.",
     },
   },
   indoor: {
@@ -47,7 +47,7 @@ const assessmentCategories = {
     fr: {
       name: "Environnement intérieur",
       review:
-        "La ventilation et une intervention rapide en cas d’humidité ou de moisissure protègent la maison et ses occupants.",
+        "Une bonne ventilation et une intervention rapide en cas d’humidité ou de moisissures contribuent à protéger l’habitation et ses occupants.",
     },
   },
   water: {
@@ -57,9 +57,9 @@ const assessmentCategories = {
         "Water-saving fixtures, prompt leak repairs, shorter showers, and full appliance loads can reduce water and energy use.",
     },
     fr: {
-      name: "Utilisation de l’eau",
+      name: "Consommation d’eau",
       review:
-        "Les appareils économes, la réparation rapide des fuites, les douches plus courtes et les charges pleines réduisent l’eau et l’énergie utilisées.",
+        "Des appareils à faible débit, la réparation rapide des fuites, des douches plus courtes et des brassées complètes peuvent réduire la consommation d’eau et d’énergie.",
     },
   },
   circularity: {
@@ -71,7 +71,7 @@ const assessmentCategories = {
     fr: {
       name: "Déchets et énergie renouvelable",
       review:
-        "Le recyclage, le compostage, l’énergie renouvelable et le réemploi réduisent les déchets et la demande en ressources.",
+        "Le recyclage régulier, le compostage, l’énergie renouvelable et le réemploi peuvent réduire les déchets du ménage et la demande en ressources.",
     },
   },
   motivation: {
@@ -92,11 +92,11 @@ const frequencyOptions = (direction) => {
   ].map((option, index) => [...option, scores[index]]);
 };
 const interestOptions = [
-  ["Not at all interested", "Pas du tout intéressé", null],
-  ["Slightly interested", "Peu intéressé", null],
-  ["Moderately interested", "Moyennement intéressé", null],
-  ["Very interested", "Très intéressé", null],
-  ["Extremely interested", "Extrêmement intéressé", null],
+  ["Not at all interested", "Pas du tout", null],
+  ["Slightly interested", "Un peu", null],
+  ["Moderately interested", "Moyennement", null],
+  ["Very interested", "Beaucoup", null],
+  ["Extremely interested", "Énormément", null],
 ];
 const assessmentQuestions = [
   {
@@ -104,7 +104,7 @@ const assessmentQuestions = [
     category: "profile",
     type: "choice",
     en: "What type of home do you live in?",
-    fr: "Dans quel type de logement vivez-vous ?",
+    fr: "Dans quel type d’habitation vivez-vous?",
     options: [
       ["Detached house", "Maison individuelle", null],
       ["Townhouse / Semi-detached", "Maison en rangée / jumelée", null],
@@ -117,12 +117,12 @@ const assessmentQuestions = [
     category: "profile",
     type: "choice",
     en: "Approximately when was your home built?",
-    fr: "Environ quand votre logement a-t-il été construit ?",
+    fr: "Vers quelle année votre habitation a-t-elle été construite?",
     options: [
       ["Before 1980", "Avant 1980", null],
       ["1980–1999", "1980–1999", null],
       ["2000–2019", "2000–2019", null],
-      ["2020 or later", "2020 ou après", null],
+      ["2020 or later", "2020 ou plus tard", null],
       ["I’m not sure", "Je ne sais pas", null],
     ],
   },
@@ -131,26 +131,26 @@ const assessmentQuestions = [
     category: "profile",
     type: "choice",
     en: "How large is your home?",
-    fr: "Quelle est la superficie de votre logement ?",
+    fr: "Quelle est la superficie de votre habitation?",
     options: [
       [
         `Under 1,000 sq. ft. (< ${areaLabel(1000)})`,
-        `Moins de 1 000 pi² (< ${areaLabel(1000)})`,
+        `Moins de 1 000 pi² (< ${areaLabel(1000)})`,
         null,
       ],
       [
         `1,000–2,000 sq. ft. (≈ ${roundedArea(1000)}–${areaLabel(2000)})`,
-        `1 000 à 2 000 pi² (≈ ${roundedArea(1000)}–${areaLabel(2000)})`,
+        `1 000 à 2 000 pi² (≈ ${roundedArea(1000)}–${areaLabel(2000)})`,
         null,
       ],
       [
         `2,000–3,000 sq. ft. (≈ ${roundedArea(2000)}–${areaLabel(3000)})`,
-        `2 000 à 3 000 pi² (≈ ${roundedArea(2000)}–${areaLabel(3000)})`,
+        `2 000 à 3 000 pi² (≈ ${roundedArea(2000)}–${areaLabel(3000)})`,
         null,
       ],
       [
         `Over 3,000 sq. ft. (> ${areaLabel(3000)})`,
-        `Plus de 3 000 pi² (> ${areaLabel(3000)})`,
+        `Plus de 3 000 pi² (> ${areaLabel(3000)})`,
         null,
       ],
       ["I’m not sure", "Je ne sais pas", null],
@@ -161,7 +161,7 @@ const assessmentQuestions = [
     category: "profile",
     type: "choice",
     en: "How many people live in your home?",
-    fr: "Combien de personnes vivent dans votre logement ?",
+    fr: "Combien de personnes vivent chez vous?",
     options: [
       ["1–2", "1 à 2", null],
       ["3–4", "3 à 4", null],
@@ -173,7 +173,7 @@ const assessmentQuestions = [
     category: "energy",
     type: "choice",
     en: "What is your main heating system?",
-    fr: "Quel est votre principal système de chauffage ?",
+    fr: "Quel est votre principal mode de chauffage?",
     options: [
       ["Natural gas", "Gaz naturel", 2],
       ["Electric heating", "Chauffage électrique", 1],
@@ -187,12 +187,12 @@ const assessmentQuestions = [
     category: "energy",
     type: "choice",
     en: "What is your main cooling system?",
-    fr: "Quel est votre principal système de climatisation ?",
+    fr: "Comment climatisez-vous principalement votre habitation?",
     options: [
       ["Central air conditioning", "Climatisation centrale", 2],
       ["Heat pump", "Thermopompe", 1],
       ["Portable / Window AC", "Climatiseur portatif / de fenêtre", 2],
-      ["No cooling system", "Aucun système de climatisation", 0],
+      ["No cooling system", "Aucune climatisation", 0],
       ["I’m not sure", "Je ne sais pas", 1],
     ],
   },
@@ -201,7 +201,7 @@ const assessmentQuestions = [
     category: "energy",
     type: "choice",
     en: "How old is your main heating system?",
-    fr: "Quel âge a votre principal système de chauffage ?",
+    fr: "Quel âge a votre système de chauffage principal?",
     options: [
       ["Under 10 years", "Moins de 10 ans", 0],
       ["10–20 years", "10 à 20 ans", 1],
@@ -214,7 +214,7 @@ const assessmentQuestions = [
     category: "energy",
     type: "choice",
     en: "Do you use a smart or programmable thermostat?",
-    fr: "Utilisez-vous un thermostat intelligent ou programmable ?",
+    fr: "Avez-vous un thermostat intelligent ou programmable?",
     options: [
       ["Yes", "Oui", 0],
       ["No", "Non", 2],
@@ -226,7 +226,7 @@ const assessmentQuestions = [
     category: "energy",
     type: "scale",
     en: "Do you reduce heating or cooling when nobody is home?",
-    fr: "Réduisez-vous le chauffage ou la climatisation lorsque personne n’est à la maison ?",
+    fr: "Baissez-vous le chauffage ou la climatisation quand il n’y a personne à la maison?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -234,11 +234,11 @@ const assessmentQuestions = [
     category: "energy",
     type: "choice",
     en: "What type of lighting is mainly used in your home?",
-    fr: "Quel type d’éclairage utilisez-vous principalement ?",
+    fr: "Quel type d’ampoules utilisez-vous surtout?",
     options: [
       ["LED", "DEL", 0],
-      ["Older bulbs", "Ampoules anciennes", 2],
-      ["Mixed", "Mélange", 1],
+      ["Older bulbs", "Ampoules d’ancienne génération", 2],
+      ["Mixed", "Un peu des deux", 1],
       ["I’m not sure", "Je ne sais pas", 1],
     ],
   },
@@ -247,7 +247,7 @@ const assessmentQuestions = [
     category: "energy",
     type: "scale",
     en: "Do you consider energy efficiency when buying appliances?",
-    fr: "Tenez-vous compte de l’efficacité énergétique lors de l’achat d’appareils ?",
+    fr: "Tenez-vous compte de l’efficacité énergétique à l’achat d’un électroménager?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -255,7 +255,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "Do you know what insulation is used in your walls?",
-    fr: "Savez-vous quel isolant est utilisé dans vos murs ?",
+    fr: "Savez-vous quel isolant se trouve dans vos murs?",
     options: [
       ["Fibreglass", "Fibre de verre", 1],
       ["Foam", "Mousse", 1],
@@ -268,7 +268,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "Do you know what insulation is used in your attic or roof?",
-    fr: "Savez-vous quel isolant est utilisé dans votre grenier ou votre toiture ?",
+    fr: "Savez-vous quel isolant se trouve dans votre entretoit ou votre toiture?",
     options: [
       ["Fibreglass", "Fibre de verre", 1],
       ["Foam / Cellulose", "Mousse / cellulose", 1],
@@ -281,7 +281,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "Has your insulation ever been upgraded?",
-    fr: "Votre isolation a-t-elle déjà été améliorée ?",
+    fr: "L’isolation de votre habitation a-t-elle déjà été améliorée?",
     options: [
       ["Yes", "Oui", 0],
       ["No", "Non", 2],
@@ -293,7 +293,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "scale",
     en: "Do some rooms feel much colder or hotter than others?",
-    fr: "Certaines pièces sont-elles beaucoup plus froides ou plus chaudes que les autres ?",
+    fr: "Certaines pièces sont-elles nettement plus froides ou plus chaudes que d’autres?",
     options: frequencyOptions("lower-is-better"),
   },
   {
@@ -301,7 +301,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "scale",
     en: "Can you feel drafts around windows or doors?",
-    fr: "Sentez-vous des courants d’air autour des fenêtres ou des portes ?",
+    fr: "Sentez-vous des courants d’air autour des fenêtres ou des portes?",
     options: frequencyOptions("lower-is-better"),
   },
   {
@@ -309,10 +309,10 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "Are there visible gaps around windows or doors?",
-    fr: "Y a-t-il des espaces visibles autour des fenêtres ou des portes ?",
+    fr: "Voyez-vous des fentes autour des fenêtres ou des portes?",
     options: [
       ["Yes", "Oui", 2],
-      ["A few", "Quelques-uns", 1],
+      ["A few", "Quelques-unes", 1],
       ["No", "Non", 0],
       ["I’m not sure", "Je ne sais pas", 1],
     ],
@@ -322,7 +322,7 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "What type of windows does your home mainly have?",
-    fr: "Quel type de fenêtres votre logement possède-t-il principalement ?",
+    fr: "Quel type de vitrage la plupart de vos fenêtres ont-elles?",
     options: [
       ["Single-pane", "Simple vitrage", 2],
       ["Double-pane", "Double vitrage", 1],
@@ -335,10 +335,10 @@ const assessmentQuestions = [
     category: "envelope",
     type: "choice",
     en: "Do your exterior doors seal tightly?",
-    fr: "Vos portes extérieures sont-elles bien étanches ?",
+    fr: "Vos portes extérieures ferment-elles de façon étanche?",
     options: [
       ["Yes", "Oui", 0],
-      ["Mostly", "En grande partie", 1],
+      ["Mostly", "La plupart", 1],
       ["No", "Non", 2],
       ["I’m not sure", "Je ne sais pas", 1],
     ],
@@ -348,10 +348,10 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "What is your main exterior wall material?",
-    fr: "Quel est le principal matériau de vos murs extérieurs ?",
+    fr: "De quoi vos murs extérieurs sont-ils principalement recouverts?",
     options: [
       ["Brick / Concrete", "Brique / béton", null],
-      ["Wood / Siding", "Bois / revêtement", null],
+      ["Wood / Siding", "Bois / revêtement extérieur léger", null],
       ["Other", "Autre", null],
       ["I’m not sure", "Je ne sais pas", null],
     ],
@@ -361,9 +361,9 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "What is your main interior wall material?",
-    fr: "Quel est le principal matériau de vos murs intérieurs ?",
+    fr: "De quoi vos murs intérieurs sont-ils principalement faits?",
     options: [
-      ["Drywall", "Plaques de plâtre", null],
+      ["Drywall", "Plaques de plâtre (gypse)", null],
       ["Wood / Plaster", "Bois / plâtre", null],
       ["Other", "Autre", null],
       ["I’m not sure", "Je ne sais pas", null],
@@ -374,13 +374,13 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "What type of flooring is most common in your home?",
-    fr: "Quel type de revêtement de sol est le plus courant chez vous ?",
+    fr: "Quel revêtement de sol est le plus répandu chez vous?",
     options: [
       ["Wood", "Bois", null],
-      ["Carpet", "Tapis", null],
+      ["Carpet", "Moquette / tapis", null],
       ["Vinyl / Laminate", "Vinyle / stratifié", null],
-      ["Tile / Concrete", "Carrelage / béton", null],
-      ["Mixed", "Mélange", null],
+      ["Tile / Concrete", "Carreaux / béton", null],
+      ["Mixed", "Plusieurs types", null],
     ],
   },
   {
@@ -388,12 +388,12 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "When renovating, do you check whether materials are environmentally friendly?",
-    fr: "Lors de rénovations, vérifiez-vous si les matériaux sont écologiques ?",
+    fr: "Quand vous rénovez, vérifiez-vous si les matériaux sont écologiques?",
     options: [
       ["Usually", "Habituellement", 0],
       ["Sometimes", "Parfois", 1],
       ["Rarely / Never", "Rarement / jamais", 2],
-      ["I have never renovated", "Je n’ai jamais rénové", null],
+      ["I have never renovated", "Je n’ai jamais fait de rénovations", null],
     ],
   },
   {
@@ -401,7 +401,7 @@ const assessmentQuestions = [
     category: "materials",
     type: "scale",
     en: "Do you consider whether building materials can be recycled?",
-    fr: "Tenez-vous compte de la recyclabilité des matériaux de construction ?",
+    fr: "Vérifiez-vous si les matériaux de construction sont recyclables?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -409,7 +409,7 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "Have you ever chosen a material because it was more sustainable?",
-    fr: "Avez-vous déjà choisi un matériau parce qu’il était plus durable ?",
+    fr: "Avez-vous déjà choisi un matériau parce qu’il était plus écologique?",
     options: [
       ["Yes", "Oui", 0],
       ["Maybe / Not sure", "Peut-être / je ne sais pas", 1],
@@ -421,7 +421,7 @@ const assessmentQuestions = [
     category: "materials",
     type: "choice",
     en: "Do you know whether your paint is low-VOC?",
-    fr: "Savez-vous si votre peinture est à faible teneur en COV ?",
+    fr: "Savez-vous si votre peinture est à faible teneur en COV?",
     options: [
       ["Yes", "Oui", 0],
       ["No", "Non", 2],
@@ -433,7 +433,7 @@ const assessmentQuestions = [
     category: "indoor",
     type: "scale",
     en: "How often do you ventilate your home?",
-    fr: "À quelle fréquence aérez-vous votre logement ?",
+    fr: "Aérez-vous votre habitation?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -441,7 +441,7 @@ const assessmentQuestions = [
     category: "indoor",
     type: "choice",
     en: "Does your home have a mechanical ventilation system?",
-    fr: "Votre logement possède-t-il un système de ventilation mécanique ?",
+    fr: "Votre habitation est-elle dotée d’un système de ventilation mécanique?",
     options: [
       ["Yes", "Oui", 0],
       ["No", "Non", 2],
@@ -453,7 +453,7 @@ const assessmentQuestions = [
     category: "indoor",
     type: "scale",
     en: "Have you noticed damp or humid areas in your home?",
-    fr: "Avez-vous remarqué des zones humides dans votre logement ?",
+    fr: "Avez-vous remarqué des endroits humides dans votre habitation?",
     options: frequencyOptions("lower-is-better"),
   },
   {
@@ -461,7 +461,7 @@ const assessmentQuestions = [
     category: "indoor",
     type: "choice",
     en: "Have you noticed mould or mildew?",
-    fr: "Avez-vous remarqué de la moisissure ?",
+    fr: "Avez-vous remarqué des moisissures?",
     options: [
       ["Yes", "Oui", 2],
       ["Maybe", "Peut-être", 1],
@@ -473,7 +473,7 @@ const assessmentQuestions = [
     category: "water",
     type: "choice",
     en: "Do you have water-saving showerheads?",
-    fr: "Avez-vous des pommes de douche économes en eau ?",
+    fr: "Vos pommes de douche sont-elles à faible débit?",
     options: [
       ["Yes", "Oui", 0],
       ["Some", "Quelques-unes", 1],
@@ -486,7 +486,7 @@ const assessmentQuestions = [
     category: "water",
     type: "choice",
     en: "Do you have water-saving toilets?",
-    fr: "Avez-vous des toilettes économes en eau ?",
+    fr: "Vos toilettes sont-elles à faible débit?",
     options: [
       ["Yes", "Oui", 0],
       ["Some", "Certaines", 1],
@@ -499,7 +499,7 @@ const assessmentQuestions = [
     category: "water",
     type: "choice",
     en: "Do you currently have any leaking faucets?",
-    fr: "Avez-vous actuellement des robinets qui fuient ?",
+    fr: "Avez-vous des robinets qui fuient en ce moment?",
     options: [
       ["Yes", "Oui", 2],
       ["No", "Non", 0],
@@ -511,7 +511,7 @@ const assessmentQuestions = [
     category: "water",
     type: "choice",
     en: "How long is a typical shower in your household?",
-    fr: "Quelle est la durée habituelle d’une douche dans votre foyer ?",
+    fr: "Combien de temps dure habituellement une douche chez vous?",
     options: [
       ["Under 5 minutes", "Moins de 5 minutes", 0],
       ["5–10 minutes", "5 à 10 minutes", 1],
@@ -524,7 +524,7 @@ const assessmentQuestions = [
     category: "water",
     type: "scale",
     en: "Do you only run the dishwasher or washing machine when it is full?",
-    fr: "Utilisez-vous le lave-vaisselle ou la laveuse seulement lorsqu’ils sont pleins ?",
+    fr: "Attendez-vous que le lave-vaisselle ou la laveuse soient pleins avant de les faire fonctionner?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -532,7 +532,7 @@ const assessmentQuestions = [
     category: "circularity",
     type: "scale",
     en: "Does your household regularly recycle?",
-    fr: "Votre foyer recycle-t-il régulièrement ?",
+    fr: "Faites-vous régulièrement du recyclage?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -540,7 +540,7 @@ const assessmentQuestions = [
     category: "circularity",
     type: "choice",
     en: "Does your household compost food waste?",
-    fr: "Votre foyer composte-t-il les déchets alimentaires ?",
+    fr: "Compostez-vous vos résidus alimentaires?",
     options: [
       ["Usually", "Habituellement", 0],
       ["Sometimes", "Parfois", 1],
@@ -552,7 +552,7 @@ const assessmentQuestions = [
     category: "circularity",
     type: "choice",
     en: "Does your home use renewable energy?",
-    fr: "Votre logement utilise-t-il de l’énergie renouvelable ?",
+    fr: "Utilisez-vous de l’énergie renouvelable chez vous?",
     options: [
       ["Yes", "Oui", 0],
       ["Partly", "En partie", 1],
@@ -565,7 +565,7 @@ const assessmentQuestions = [
     category: "circularity",
     type: "scale",
     en: "When replacing furniture or materials, do you reuse, donate, or recycle old items?",
-    fr: "Lorsque vous remplacez des meubles ou des matériaux, réutilisez-vous, donnez-vous ou recyclez-vous les anciens ?",
+    fr: "Quand vous remplacez des meubles ou des matériaux, réutilisez-vous, donnez-vous ou recyclez-vous les anciens?",
     options: frequencyOptions("higher-is-better"),
   },
   {
@@ -573,7 +573,7 @@ const assessmentQuestions = [
     category: "motivation",
     type: "scale",
     en: "How interested are you in improving your home’s sustainability?",
-    fr: "Dans quelle mesure souhaitez-vous améliorer la durabilité de votre logement ?",
+    fr: "Dans quelle mesure aimeriez-vous rendre votre habitation plus écologique?",
     options: interestOptions,
   },
 ];

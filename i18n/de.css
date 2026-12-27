@@ -75,3 +75,11 @@
 @media (max-width: 359px) {
   :root:lang(de) body .builder-material-card b { hyphens: auto; }
 }
+
+/* Home title: "Wer nachhaltiger / leben will, / fängt zu Hause an." Lines 1 and 3 nearly fill the width;
+   the introduction takes the smaller place beside line 2. */
+@media (min-width: 1181px) {
+  :root:lang(de) .home-intro.is-fitted .home-intro-layout { column-gap: 2.4cqw; }
+  :root:lang(de) .home-intro.is-fitted h2 { font-size: calc(var(--title-fit, 8.5) * 1.09cqw); }
+  :root:lang(de) .home-intro.is-fitted h2 > span:nth-child(3) { margin-left: 5cqw; }
+}

@@ -17,8 +17,9 @@
 :root:lang(pt-BR) .slider-labels button { display: block; align-self: flex-start; }
 
 @media (min-width: 1181px) {
-  /* The description has four lines; the last title line keeps clear of it, as in English. */
-  :root:lang(pt-BR) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 4.5cqw; }
+  /* The description fills the place beside "comece"; the last title line follows closely. */
+  :root:lang(pt-BR) .home-intro.is-fitted .home-intro-description { max-width: none; font-size: 2.12cqw; line-height: 1.42; text-wrap: balance; }
+  :root:lang(pt-BR) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 3cqw; }
 }
 
 @media (min-width: 701px) {
@@ -53,7 +54,7 @@
 
 @media (max-width: 700px) {
   /* The two slogans keep one line each, as in English. */
-  :root:lang(pt-BR) .mobile-home-copy h2 { font-size: clamp(28px, 9vw, 46px); line-height: 1.1; }
+  :root:lang(pt-BR) .mobile-home-copy h2 { font-size: clamp(32px, 10.6vw, 54px); line-height: 1.1; }
   :root:lang(pt-BR) .mobile-home-copy > .mobile-eyebrow { max-width: none; }
   /* One- and two-line descriptions stand side by side: line the cards up from the top. */
   :root:lang(pt-BR) .mobile-tool { display: flex; flex-direction: column; align-items: flex-start; }

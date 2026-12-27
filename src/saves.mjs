@@ -7,7 +7,7 @@ import { scoreAssessment } from "./assessment-score.mjs";
 
 const labels = {
   design: ["My design", "Mon projet"],
-  assessment: ["My assessments", "Mes évaluations"],
+  assessment: ["My assessments", "Mes bilans"],
   guest: [
     "Sign in to save or open your work on another device.",
     "Connectez-vous pour enregistrer ou retrouver votre travail sur un autre appareil.",
@@ -15,19 +15,19 @@ const labels = {
   sign: ["Sign in", "Connexion"],
   save: ["Save design", "Enregistrer"],
   report: ["Save results", "Enregistrer les résultats"],
-  open: ["Open saved design", "Projet enregistré"],
+  open: ["Open saved design", "Ouvrir le projet"],
   history: ["View history", "Historique"],
   ready: [
     "Choose materials, then save to your account.",
-    "Choisissez vos matériaux puis enregistrez votre projet.",
+    "Choisissez vos matériaux, puis enregistrez le projet dans votre compte.",
   ],
   finish: [
     "Complete the assessment to save your results.",
-    "Terminez l’évaluation pour enregistrer vos résultats.",
+    "Terminez le bilan pour enregistrer vos résultats.",
   ],
   complete: [
     "Save your results and answers to your account.",
-    "Enregistrez vos résultats et réponses dans votre compte.",
+    "Enregistrez vos résultats et vos réponses dans votre compte.",
   ],
   changed: [
     "Unsaved changes on this device.",
@@ -35,26 +35,26 @@ const labels = {
   ],
   saved: ["Saved to your account", "Enregistré dans votre compte"],
   loaded: ["Opened on this device", "Ouvert sur cet appareil"],
-  empty: ["Nothing saved yet.", "Aucun enregistrement."],
+  empty: ["Nothing saved yet.", "Rien d’enregistré pour l’instant."],
   working: ["Connecting…", "Connexion en cours…"],
   unavailable: [
     "Could not confirm. Check your connection and try again.",
-    "Impossible de confirmer. Vérifiez votre connexion et réessayez.",
+    "Impossible de confirmer l’opération. Vérifiez votre connexion et réessayez.",
   ],
   conflict: [
     "A different design is saved. Your edits are still here. Open the saved design to review it.",
-    "Un autre projet est enregistré. Vos modifications sont intactes. Consultez le projet enregistré.",
+    "Un autre projet est déjà enregistré. Vos modifications sont toujours ici. Ouvrez le projet enregistré pour le consulter.",
   ],
   incompatible: [
     "This version cannot read that save. Please update the site.",
     "Cette version ne peut pas lire ces données. Veuillez actualiser le site.",
   ],
   restore: ["Open", "Ouvrir"],
-  replace: ["Replace current work?", "Remplacer le travail actuel ?"],
+  replace: ["Replace current work?", "Remplacer le travail en cours?"],
   cancel: ["Cancel", "Annuler"],
   close: ["Close", "Fermer"],
   more: ["Older results", "Résultats précédents"],
-  systems: ["systems", "systèmes"],
+  systems: ["systems", "composantes"],
   impact: ["Impact", "Impact"],
   again: ["Please sign in again.", "Veuillez vous reconnecter."],
 };

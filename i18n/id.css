@@ -41,11 +41,6 @@
   :root:lang(id) .home-assessment-feature p { max-width: 420px; }
 }
 
-/* Three-line titles: balance and pretty both leave "Apa yang" alone on the first line. */
-@media (max-width: 700px), (min-width: 931px) and (max-width: 1180px) {
-  :root:lang(id) .home-article-row > strong { text-wrap: wrap; }
-}
-
 @media (max-width: 700px) {
   /* Each half of the slogan stays on its own line. */
   :root:lang(id) .mobile-home-copy h2 { font-size: clamp(30px, 9.2vw, 46px); line-height: 1.12; }
@@ -57,4 +52,17 @@
   /* Points stay in one piece beside a category name of two lines. */
   :root:lang(id) .category-bar > div > :last-child { flex: none; white-space: nowrap; }
   :root:lang(id) .learning-article-view .learning-prose h2 { font-size: 27px; }
+}
+
+/* ---------- Home: headings fill their width, little empty space ---------- */
+@media (min-width: 1181px) {
+  :root:lang(id) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; margin-top: 2.4cqw; font-size: 2.15cqw; line-height: 1.5; }
+  :root:lang(id) .home-intro.is-fitted h2 > span:nth-child(3) { margin: 4.6cqw 0 0 26cqw; }
+}
+@media (min-width: 701px) {
+  :root:lang(id) .home-manifesto h2 { max-width: none; }
+  :root:lang(id) .home-section-heading h2 { max-width: none; }
+  /* The learning title takes two lines beside its text. */
+  :root:lang(id) .home-learning-intro { grid-template-columns: auto minmax(0, 1fr); column-gap: 6%; }
+  :root:lang(id) .home-learning-intro h2 { max-width: 15.5em; font-size: clamp(32px, 3.9vw, 58px); text-wrap: balance; }
 }

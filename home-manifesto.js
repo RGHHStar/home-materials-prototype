@@ -5,8 +5,8 @@ const manifestoContent = {
     description: 'EverDwell is a sustainability platform dedicated to reimagining the future of housing, empowering people to make more informed, responsible, and environmentally conscious choices for a better home.'
   },
   fr: {
-    lines: ['Repenser notre', 'façon', 'de vivre'],
-    description: 'EverDwell est une plateforme consacrée au développement durable qui repense l’avenir de l’habitat et permet à chacun de faire des choix plus éclairés, responsables et respectueux de l’environnement pour un meilleur chez-soi.'
+    lines: ['Pour mieux vivre,', 'repensons', 'nos maisons.'],
+    description: 'EverDwell est une plateforme consacrée à l’habitation durable. Nous explorons de nouvelles façons de concevoir l’habitation de demain et vous offrons de l’information pour vous aider à faire des choix éclairés et respectueux de l’environnement pour votre chez-soi.'
   }
 };
 

@@ -42,7 +42,7 @@ const planRatingCategories = {
     ],
     fr: [
       "Impact environnemental",
-      "Santé du matériau",
+      "Innocuité du matériau",
       "Performance structurelle",
       "Durabilité",
     ],
@@ -84,7 +84,7 @@ const planRatingCategories = {
     ],
     fr: [
       "Impact environnemental",
-      "Santé du matériau",
+      "Innocuité du matériau",
       "Protection contre les intempéries",
       "Durabilité",
     ],
@@ -141,7 +141,7 @@ const planRatingCategories = {
     fr: [
       "Impact environnemental",
       "Santé et air intérieur",
-      "Performance d’adhérence",
+      "Adhérence",
       "Durabilité",
     ],
   },
@@ -155,7 +155,7 @@ const planRatingCategories = {
     fr: [
       "Impact environnemental",
       "Santé et air intérieur",
-      "Flexibilité et étanchéité",
+      "Souplesse et étanchéité",
       "Durabilité",
     ],
   },

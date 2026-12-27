@@ -44,44 +44,44 @@ const carbonArticleCopy = {
     ]
   },
   "fr": {
-    "title": "Pourquoi les bâtiments et la construction produisent-ils autant de CO₂ ?",
-    "introduction": "Un bâtiment commence à influencer le climat bien avant que l’on allume ses lumières. La pierre, le sable, le bois, les métaux et les minéraux doivent être extraits, transformés, transportés, assemblés, entretenus puis, à terme, démontés. Une fois occupé, le bâtiment peut consommer quotidiennement de l’énergie pour le chauffage, la climatisation, l’éclairage, l’eau chaude et les équipements. Le dernier [rapport mondial du Programme des Nations Unies pour l’environnement](https://www.unep.org/resources/report/global-status-report-buildings-and-construction-2025-2026), fondé sur les données de 2024, estime que les bâtiments et la construction représentent environ 37 % des émissions mondiales de dioxyde de carbone. Les machines visibles sur un chantier ne constituent qu’une partie d’un système beaucoup plus vaste, qui s’étend sur plusieurs décennies.",
+    "title": "Pourquoi les bâtiments génèrent-\u2060ils autant de CO₂?",
+    "introduction": "Un bâtiment a un effet sur le climat bien avant que l’on y allume la lumière. La pierre, le sable, le bois, les métaux et les minéraux doivent être extraits, transformés, transportés, assemblés, entretenus puis, à terme, démontés. Une fois occupé, le bâtiment peut consommer quotidiennement de l’énergie pour le chauffage, la climatisation, l’éclairage, l’eau chaude et les équipements. Le dernier [rapport mondial du Programme des Nations Unies pour l’environnement](https://www.unep.org/resources/report/global-status-report-buildings-and-construction-2025-2026), fondé sur les données de 2024, estime que les bâtiments et la construction sont à l’origine d’environ 37 % des émissions mondiales de dioxyde de carbone. Les machines que l’on voit sur un chantier ne sont qu’une partie d’un système beaucoup plus vaste, qui s’étend sur plusieurs décennies.",
     "sections": [
       {
-        "title": "Deux dimensions du carbone dans un même bâtiment",
+        "title": "Deux sources d’émissions dans un même bâtiment",
         "paragraphs": [
-          "Les chercheurs distinguent les émissions liées à l’exploitation et les émissions incorporées. Les premières proviennent de l’énergie consommée pendant l’occupation du bâtiment : combustibles brûlés sur place, mais aussi émissions associées à l’électricité ou à la chaleur qui lui sont fournies. Les [émissions incorporées](https://www.energy.gov/sites/default/files/2024-02/bto-abc-embodied-carbon-022624.pdf) résultent de la fabrication et du transport des matériaux, de la construction, de l’entretien, des remplacements, de la démolition et du traitement des déchets. L’exploitation domine encore le total mondial : le PNUE estime qu’elle a produit 9,9 milliards de tonnes de CO₂ en 2024. Toutefois, [l’évaluation du GIEC portant sur plus de 650 études de cycle de vie de bâtiments](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/) montre que la part des émissions incorporées augmente à mesure que les bâtiments consomment moins d’énergie et que l’électricité devient moins carbonée. Un bâtiment très efficace peut donc déplacer l’enjeu climatique de la chaufferie vers les matériaux choisis dès la conception."
+          "Les chercheurs distinguent les émissions liées à l’exploitation et les émissions intrinsèques. Les premières proviennent de l’énergie consommée pendant l’occupation du bâtiment : combustibles brûlés sur place, mais aussi émissions associées à l’électricité ou à la chaleur qui lui sont fournies. Les [émissions intrinsèques](https://www.energy.gov/sites/default/files/2024-02/bto-abc-embodied-carbon-022624.pdf) résultent de la fabrication et du transport des matériaux, de la construction, de l’entretien, des remplacements, de la démolition et du traitement des déchets. L’exploitation domine encore le total mondial : le PNUE estime qu’elle a produit 9,9 milliards de tonnes de CO₂ en 2024. Toutefois, [l’évaluation du GIEC portant sur plus de 650 études de cycle de vie de bâtiments](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/) montre que la part des émissions intrinsèques augmente à mesure que les bâtiments consomment moins d’énergie et que l’électricité devient moins carbonée. Dans un bâtiment très efficace, l’enjeu climatique peut donc passer de la chaufferie aux matériaux choisis dès la conception."
         ]
       },
       {
-        "title": "Pourquoi les matériaux courants de construction émettent autant de carbone",
+        "title": "Béton, acier, verre : d’où viennent leurs émissions",
         "paragraphs": [
-          "Le béton est utilisé en quantités considérables, et son principal liant, le ciment, présente un défi chimique. La fabrication du clinker, un produit intermédiaire dur ensuite broyé pour produire le ciment, nécessite de chauffer du calcaire dans un four. La réaction chimique elle-même libère du CO₂, tandis que le four utilise généralement de la chaleur issue de combustibles fossiles. [L’Agence internationale de l’énergie](https://www.iea.org/articles/the-challenge-of-reaching-zero-emissions-in-heavy-industry) estime que cette réaction représente environ les deux tiers des émissions directes du secteur du ciment. La production primaire conventionnelle d’acier utilise du coke dérivé du charbon à la fois comme combustible et comme agent réducteur pour transformer le minerai de fer en fer. Le verre exige également une fusion à haute température. Ces procédés expliquent la contribution importante de quelques familles de matériaux, sans pour autant signifier que tous les bétons, poutres d’acier ou vitrages possèdent la même empreinte."
+          "Le béton est utilisé en quantités considérables, et son principal liant, le ciment, pose un problème chimique. La fabrication du clinker, un produit intermédiaire dur ensuite broyé pour produire le ciment, nécessite de chauffer du calcaire dans un four. La réaction chimique elle-même libère du CO₂, tandis que le four utilise généralement de la chaleur issue de combustibles fossiles. [L’Agence internationale de l’énergie](https://www.iea.org/articles/the-challenge-of-reaching-zero-emissions-in-heavy-industry) estime que cette réaction représente environ les deux tiers des émissions directes du secteur du ciment. La production primaire conventionnelle d’acier utilise du coke dérivé du charbon à la fois comme combustible et comme agent réducteur pour transformer le minerai de fer en fer. Le verre exige également une fusion à haute température. Ces procédés expliquent la contribution importante de quelques familles de matériaux, sans pour autant signifier que tous les bétons, poutres d’acier ou vitrages possèdent la même empreinte."
         ]
       },
       {
-        "title": "Comment le choix des matériaux peut réduire l’impact",
+        "title": "Des matériaux qui réduisent les émissions",
         "paragraphs": [
           "Il est possible d’améliorer le béton en réduisant la proportion de clinker dans le ciment, en utilisant des matériaux complémentaires appropriés et en formulant un mélange qui atteint la résistance et la durabilité requises avec moins de liant. Une importante [revue technique sur les ciments éco-efficaces](https://doi.org/10.1016/j.cemconres.2018.03.015) identifie ces pistes comme des solutions pratiques à court terme, tout en soulignant l’importance de l’approvisionnement local et des codes du bâtiment. [L’acier produit principalement à partir de ferraille dans un four électrique à arc](https://www.iea.org/reports/iron-and-steel-technology-roadmap) nécessite généralement beaucoup moins d’énergie que l’acier issu de minerai dans un haut-fourneau. Son avantage dépend néanmoins de la source d’électricité, de la qualité de la ferraille et de la quantité de fer neuf ajoutée. Réutiliser une poutre existante peut éviter encore davantage de transformation que la refondre pour la recycler.",
-          "Le bois peut remplacer certains matériaux de structure à fortes émissions et conserver du carbone absorbé pendant la croissance de l’arbre. Cet avantage reste conditionnel. Le [GIEC](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-8/) conclut que la construction en bois constitue une stratégie climatique uniquement lorsque les forêts sont gérées et récoltées de manière durable. Les variations du carbone forestier, la biodiversité, le transport, les colles, la protection contre l’incendie, la durée de service et le devenir du bois après la démolition peuvent tous modifier le résultat. Conserver une structure existante ou réutiliser des composants constitue souvent un point de départ plus prudent, car cela évite une demande de nouvelle production. Une [revue systématique du NIST publiée en 2024](https://doi.org/10.6028/NIST.SP.1324) présente la rénovation structurelle, le choix de l’ossature et la spécification des matériaux comme des stratégies complémentaires, plutôt que comme des slogans concurrents."
+          "Le bois peut remplacer certains matériaux de structure à fortes émissions et conserver du carbone absorbé pendant la croissance de l’arbre. Cet avantage reste conditionnel. Le [GIEC](https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-8/) conclut que la construction en bois constitue une stratégie climatique uniquement lorsque les forêts sont gérées et récoltées de manière durable. Les variations du carbone forestier, la biodiversité, le transport, les colles, la protection contre l’incendie, la durée de vie utile et le devenir du bois après la démolition peuvent tous modifier le résultat. Conserver une structure existante ou réutiliser des composants constitue souvent un point de départ plus prudent, car cela évite une demande de nouvelle production. Une [revue systématique du NIST publiée en 2024](https://doi.org/10.6028/NIST.SP.1324) présente la rénovation structurelle, le choix de l’ossature et la spécification des matériaux comme des stratégies complémentaires, et non comme des slogans concurrents."
         ]
       },
       {
-        "title": "Quand davantage de matériaux peut réduire les émissions",
+        "title": "Quand ajouter des matériaux réduit les émissions",
         "paragraphs": [
-          "L’isolation et les fenêtres performantes montrent pourquoi il faut étudier conjointement les émissions incorporées et celles de l’exploitation. Leur fabrication crée une empreinte initiale, mais des produits adaptés peuvent réduire les besoins de chauffage et de climatisation pendant des décennies. Une [revue critique des données sur les isolants](https://doi.org/10.1016/j.cesys.2021.100032) a constaté de fortes variations entre produits et montré qu’une comparaison équitable exige la même résistance thermique et la même durée de service. Des recherches sur [les vitrages de bâtiments dans différents climats](https://doi.org/10.1016/j.apenergy.2024.123281) ont également montré que le classement des solutions varie selon le climat, l’approvisionnement énergétique et la période étudiée. Une isolation supplémentaire ou un vitrage plus complexe n’est bénéfique que si les économies d’énergie à l’usage compensent les impacts supplémentaires de fabrication, de remplacement et de traitement en fin de vie dans les conditions réelles du bâtiment."
+          "L’isolation et les fenêtres performantes montrent pourquoi il faut étudier conjointement les émissions intrinsèques et celles de l’exploitation. Leur fabrication a d’abord un coût en carbone, mais des produits adaptés peuvent réduire les besoins de chauffage et de climatisation pendant des décennies. Une [revue critique des données sur les isolants](https://doi.org/10.1016/j.cesys.2021.100032) a constaté de fortes variations entre produits et montré qu’une comparaison équitable exige la même résistance thermique et la même durée de vie utile. Des recherches sur [les vitrages de bâtiments dans différents climats](https://doi.org/10.1016/j.apenergy.2024.123281) ont également montré que le classement des solutions varie selon le climat, l’approvisionnement énergétique et la période étudiée. Une isolation supplémentaire ou un vitrage plus complexe n’est bénéfique que si les économies d’énergie à l’usage compensent les impacts supplémentaires de fabrication, de remplacement et de traitement en fin de vie dans les conditions réelles du bâtiment."
         ]
       },
       {
-        "title": "Comment comparer les matériaux dits « écologiques »",
+        "title": "Bien comparer les matériaux dits « écologiques »",
         "paragraphs": [
-          "Il faut d’abord se demander si les deux solutions remplissent la même fonction pendant la même durée. On ne peut pas comparer directement un kilogramme de bois à un kilogramme d’acier si le bâtiment exige des quantités différentes de chacun. Les isolants doivent être comparés à performance thermique égale ; les bétons doivent satisfaire aux mêmes exigences structurelles et d’exposition. Les déclarations environnementales de produits, ou DEP, peuvent fournir des données vérifiées, mais ce sont des documents d’information et non des récompenses écologiques. Les [recommandations de comparaison de Building Transparency](https://docs.buildingtransparency.org/methodology/epd-comparability) préconisent d’aligner l’unité fonctionnelle, les règles relatives aux produits, les étapes du cycle de vie et les hypothèses de fin de vie. Le transport, l’entretien, les remplacements et le bouquet énergétique local doivent être pris en compte lorsqu’ils diffèrent. Il convient aussi d’examiner les résultats carbone en parallèle avec [les impacts sur la santé, l’eau, les ressources et les écosystèmes](https://www.epa.gov/greenerproducts/what-makes-product-greener)."
+          "Il faut d’abord se demander si les deux solutions remplissent la même fonction pendant la même durée. On ne peut pas comparer directement un kilogramme de bois à un kilogramme d’acier si le bâtiment exige des quantités différentes de chacun. Les isolants doivent être comparés à performance thermique égale; les bétons doivent satisfaire aux mêmes exigences structurelles et d’exposition. Les déclarations environnementales de produits, ou DEP, peuvent fournir des données vérifiées, mais ce sont des documents d’information et non des distinctions écologiques. Les [recommandations de comparaison de Building Transparency](https://docs.buildingtransparency.org/methodology/epd-comparability) préconisent d’aligner l’unité fonctionnelle, les règles relatives aux produits, les étapes du cycle de vie et les hypothèses de fin de vie. Le transport, l’entretien, les remplacements et le bouquet énergétique local doivent être pris en compte lorsqu’ils diffèrent. Il convient aussi d’examiner les résultats carbone en parallèle avec [les impacts sur la santé, l’eau, les ressources et les écosystèmes](https://www.epa.gov/greenerproducts/what-makes-product-greener)."
         ]
       },
       {
-        "title": "Ce que les données établissent et ce que nous en déduisons",
+        "title": "Ce que l’on sait et ce que l’on peut en conclure",
         "paragraphs": [
-          "Les sources appuient directement trois conclusions : les bâtiments génèrent des émissions liées à l’exploitation et des émissions incorporées ; l’impact de la production des matériaux peut être réduit par l’efficacité, la substitution, le réemploi et une énergie moins carbonée ; les résultats varient selon les exigences de performance et les hypothèses de cycle de vie. La combinaison de ces constats conduit à une conclusion plus générale : le meilleur choix environnemental ne se résume pas au nom d’un matériau. Il s’agit de la solution qui fournit le service requis avec le moins de matériaux neufs et le plus faible impact vérifié sur l’ensemble du cycle de vie, dans les conditions locales. Cette conclusion est une synthèse fondée sur les données, et non un classement universel. La recherche manque encore de données et de périmètres entièrement cohérents entre produits, en particulier pour la foresterie, les futurs réseaux électriques, la durée de service et les scénarios de fin de vie. Des choix de matériaux rigoureux rendent ces incertitudes visibles, au lieu de les dissimuler derrière une étiquette « verte »."
+          "Les sources appuient directement trois conclusions : les bâtiments génèrent des émissions liées à l’exploitation et des émissions intrinsèques; l’impact de la production des matériaux peut être réduit par l’efficacité, la substitution, le réemploi et une énergie moins carbonée; les résultats varient selon les exigences de performance et les hypothèses de cycle de vie. La combinaison de ces constats conduit à une conclusion plus générale : le meilleur choix pour l’environnement ne tient pas au nom d’un matériau. Il s’agit de la solution qui fournit le service requis avec le moins de matériaux neufs et le plus faible impact vérifié sur l’ensemble du cycle de vie, dans les conditions locales. Cette conclusion est une synthèse fondée sur les données, et non un classement universel. La recherche manque encore de données et de limites de système entièrement cohérentes entre produits, en particulier pour la foresterie, les futurs réseaux électriques, la durée de vie utile et les scénarios de fin de vie. Choisir avec rigueur, c’est montrer ces incertitudes au lieu de les cacher derrière une étiquette « verte »."
         ]
       }
     ]
@@ -97,12 +97,12 @@ const carbonArticleSources = [
   {
     "url": "https://www.energy.gov/sites/default/files/2024-02/bto-abc-embodied-carbon-022624.pdf",
     "en": "U.S. Department of Energy (2024). Embodied Carbon Reduction in New Construction: Reference Guide.",
-    "fr": "Département de l’Énergie des États-Unis (2024). Réduire le carbone incorporé dans les constructions neuves : guide de référence."
+    "fr": "Département de l’Énergie des États-Unis (2024). Réduire le carbone intrinsèque dans les constructions neuves : guide de référence."
   },
   {
     "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-9/",
     "en": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change, Chapter 9: Buildings.",
-    "fr": "GIEC (2022). Changement climatique : atténuation, chapitre 9 — Bâtiments."
+    "fr": "GIEC (2022). Changement climatique : atténuation, chapitre 9 — Bâtiments."
   },
   {
     "url": "https://www.iea.org/articles/the-challenge-of-reaching-zero-emissions-in-heavy-industry",
@@ -112,7 +112,7 @@ const carbonArticleSources = [
   {
     "url": "https://doi.org/10.1016/j.cemconres.2018.03.015",
     "en": "Scrivener, K. L., John, V. M., and Gartner, E. M. (2018). Eco-efficient cements: Potential economically viable solutions for a low-CO₂ cement-based materials industry. Cement and Concrete Research, 114, 2–26.",
-    "fr": "Scrivener, K. L., John, V. M. et Gartner, E. M. (2018). Ciments éco-efficaces : solutions potentiellement viables sur le plan économique pour une industrie cimentière à faibles émissions de CO₂. Cement and Concrete Research, 114, 2–26."
+    "fr": "Scrivener, K. L., John, V. M. et Gartner, E. M. (2018). Ciments éco-efficaces : solutions potentiellement viables sur le plan économique pour une industrie cimentière à faibles émissions de CO₂. Cement and Concrete Research, 114, 2–26."
   },
   {
     "url": "https://www.iea.org/reports/iron-and-steel-technology-roadmap",
@@ -122,22 +122,22 @@ const carbonArticleSources = [
   {
     "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-8/",
     "en": "IPCC (2022). Climate Change 2022: Mitigation of Climate Change, Chapter 8: Urban Systems and Other Settlements.",
-    "fr": "GIEC (2022). Changement climatique : atténuation, chapitre 8 — Systèmes urbains et autres établissements humains."
+    "fr": "GIEC (2022). Changement climatique : atténuation, chapitre 8 — Systèmes urbains et autres établissements humains."
   },
   {
     "url": "https://doi.org/10.6028/NIST.SP.1324",
     "en": "Zhang, Y. et al. (2024). Systematic Review of Embodied Carbon Assessment and Reduction in Building Life Cycles. NIST Special Publication 1324.",
-    "fr": "Zhang, Y. et al. (2024). Revue systématique de l’évaluation et de la réduction du carbone incorporé dans le cycle de vie des bâtiments. Publication spéciale du NIST 1324."
+    "fr": "Zhang, Y. et al. (2024). Revue systématique de l’évaluation et de la réduction du carbone intrinsèque dans le cycle de vie des bâtiments. Publication spéciale du NIST 1324."
   },
   {
     "url": "https://doi.org/10.1016/j.cesys.2021.100032",
     "en": "Grazieschi, G. et al. (2021). Embodied energy and carbon of building insulating materials: A critical review. Cleaner Environmental Systems, 2, 100032.",
-    "fr": "Grazieschi, G. et al. (2021). Énergie et carbone incorporés des isolants du bâtiment : revue critique. Cleaner Environmental Systems, 2, 100032."
+    "fr": "Grazieschi, G. et al. (2021). Énergie et carbone intrinsèques des isolants du bâtiment : revue critique. Cleaner Environmental Systems, 2, 100032."
   },
   {
     "url": "https://doi.org/10.1016/j.apenergy.2024.123281",
     "en": "Gutai, M. et al. (2024). Global carbon viability of glass technologies: Life-cycle assessment of standard, advanced and water-filled glass building envelopes. Applied Energy, 367, 123281.",
-    "fr": "Gutai, M. et al. (2024). Viabilité carbone mondiale des technologies de vitrage : analyse du cycle de vie des enveloppes vitrées standards, avancées et remplies d’eau. Applied Energy, 367, 123281."
+    "fr": "Gutai, M. et al. (2024). Viabilité carbone mondiale des technologies de vitrage : analyse du cycle de vie des enveloppes vitrées standards, avancées et remplies d’eau. Applied Energy, 367, 123281."
   },
   {
     "url": "https://docs.buildingtransparency.org/methodology/epd-comparability",
@@ -147,7 +147,7 @@ const carbonArticleSources = [
   {
     "url": "https://www.epa.gov/greenerproducts/what-makes-product-greener",
     "en": "U.S. Environmental Protection Agency. What Makes a Product “Greener?”",
-    "fr": "Agence de protection de l’environnement des États-Unis. Qu’est-ce qui rend un produit plus écologique ?"
+    "fr": "Agence de protection de l’environnement des États-Unis. Qu’est-ce qui rend un produit plus écologique?"
   }
 ];
 
@@ -174,25 +174,25 @@ const carbonArticleUI = {
     methods: 'The article distinguishes published findings from its own synthesis. The chart is redrawn from the linked report, and the life-cycle diagram is explanatory rather than a quantitative model. Source links lead to the original publications.'
   },
   fr: {
-    eyebrow: 'Comprendre / Habitat et émissions',
-    deck: 'De la production des matériaux à la consommation quotidienne d’énergie : comprendre l’empreinte carbone d’un bâtiment sur l’ensemble de son cycle de vie.',
+    eyebrow: 'Articles / Habitation et émissions',
+    deck: 'De la fabrication des matériaux à l’énergie consommée chaque jour : l’empreinte carbone d’un bâtiment, du début à la fin de sa vie.',
     meta: 'EverDwell · Lecture de 7 minutes',
     photoAlt: 'Des personnes circulent dans une rue de Lahore sous un épais smog',
-    photoCaption: 'Une vue aérienne montre des personnes circulant dans une rue de Lahore sous un épais smog.— AFP/archives',
-    chartTitle: 'La place des bâtiments et de la construction dans les émissions mondiales',
+    photoCaption: 'Une vue aérienne montre des personnes circulant dans une rue de Lahore sous un épais smog. — AFP/archives',
+    chartTitle: 'La part des bâtiments dans les émissions mondiales',
     chartSubtitle: 'Part des émissions mondiales de CO₂ · Rapport PNUE / GlobalABC 2025–2026',
-    chartAlt: 'Bâtiments et construction : environ 37 % des émissions mondiales de CO₂. Autres secteurs : environ 63 %.',
+    chartAlt: 'Bâtiments et construction : environ 37 % des émissions mondiales de CO₂. Autres secteurs : environ 63 %.',
     sector: 'Bâtiments et construction', other: 'Autres secteurs',
     sectorNote: 'L’ensemble du secteur, et non le logement seul', otherNote: 'Reste du total mondial',
-    chartCaption: 'Figure 1. Graphique réalisé à partir de la part d’environ 37 % publiée par le PNUE et GlobalABC. Les 63 % restants correspondent à 100 % − 37 % ; les deux parts sont approximatives.',
-    lifeTitle: 'Des émissions tout au long de la vie d’un bâtiment',
-    lifeSubtitle: 'Deux catégories liées, et non deux bâtiments distincts',
-    embodied: 'Émissions incorporées', operations: 'Émissions liées à l’exploitation',
+    chartCaption: 'Figure 1. Graphique réalisé à partir de la part d’environ 37 % publiée par le PNUE et GlobalABC. Les 63 % restants correspondent à 100 % − 37 %; les deux parts sont approximatives.',
+    lifeTitle: 'Un bâtiment émet du carbone toute sa vie',
+    lifeSubtitle: 'Deux catégories d’émissions pour un même bâtiment',
+    embodied: 'Émissions intrinsèques', operations: 'Émissions liées à l’exploitation',
     stages: [['Matériaux', 'Extraction et fabrication'], ['Construction', 'Transport et assemblage'], ['Entretien', 'Réparation et remplacement'], ['Fin de vie', 'Démolition et traitement des déchets']],
-    operationText: 'Pendant l’occupation : chauffage, climatisation, éclairage, eau chaude et équipements, y compris l’électricité et la chaleur fournies au bâtiment.',
-    lifeCaption: 'Figure 2. Schéma explicatif fondé sur les définitions du cycle de vie du Département de l’Énergie des États-Unis. Les étapes représentent des procédés, et non leurs émissions relatives ; l’entretien intervient pendant l’utilisation du bâtiment.',
+    operationText: 'Pendant l’occupation : chauffage, climatisation, éclairage, eau chaude et équipements, y compris l’électricité et la chaleur fournies au bâtiment.',
+    lifeCaption: 'Figure 2. Schéma explicatif fondé sur les définitions du cycle de vie du Département de l’Énergie des États-Unis. Les étapes représentent des procédés, et non leurs émissions relatives; l’entretien intervient pendant l’utilisation du bâtiment.',
     source: 'Source', sourcesTitle: 'Sources et lectures complémentaires', back: 'Retour à l’accueil',
-    methods: 'L’article distingue les résultats publiés de sa propre synthèse. Le graphique est réalisé à partir du rapport cité et le schéma de cycle de vie est explicatif, sans constituer un modèle quantitatif. Les liens renvoient aux publications originales ; les intitulés des sources sont traduits pour faciliter la lecture.'
+    methods: 'L’article distingue les résultats publiés de sa propre synthèse. Le graphique est réalisé à partir du rapport cité et le schéma de cycle de vie est explicatif, sans constituer un modèle quantitatif. Les liens renvoient aux publications originales; les intitulés des sources sont traduits pour faciliter la lecture.'
   }
 };
 

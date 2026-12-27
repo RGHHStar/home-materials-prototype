@@ -36,3 +36,11 @@
   /* The four footer links fill the row and split the name into "Eve/rDw/ell": put the name above them. */
   :root:lang(tr) :is(footer, footer:has(#credits-open)) { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
+
+/* Home title: two long lines with a short word between them. The text beside "işe" is large enough to reach it. */
+@media (min-width: 1181px) {
+  :root:lang(tr) .home-intro.is-fitted .home-intro-description { max-width: 80cqw; margin-top: 3cqw; font-size: 2.5cqw; line-height: 1.45; }
+  :root:lang(tr) .home-intro.is-fitted h2 > span:nth-child(2) { margin-top: 3cqw; }
+  :root:lang(tr) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 4cqw; }
+  :root:lang(tr) .home-feedback p { max-width: 34em; }
+}

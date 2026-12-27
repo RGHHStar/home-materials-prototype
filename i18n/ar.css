@@ -112,4 +112,12 @@
 :root:lang(ar) .rf-temp b { direction: /*rtl:ignore*/ ltr; unicode-bidi: isolate; }
 /* The reveal effect clips each title line close to its box and would cut the dots under the letters. */
 :root:lang(ar) .home-intro.is-reveal-ready.is-visible h2 > [data-manifesto-line] { clip-path: inset(-.4em -.12em); }
-:root:lang(ar) .home-article-row > i svg { position: relative; top: 4px; }
+:root:lang(ar) .home-article-row > i svg { position: relative; top: 7px; }
+
+/* Headings that take one line where English takes two: larger, so that they fill their place. */
+@media (min-width: 701px) {
+  :root:lang(ar) .home-assessment-feature h2 { font-size: clamp(46px, 6.1vw, 88px); }
+  :root:lang(ar) .home-learning-intro h2 { font-size: clamp(40px, 5vw, 74px); }
+  :root:lang(ar) .page-heading h1 { font-size: clamp(44px, 4.8vw, 68px); }
+}
+:root:lang(ar) body :is(.learning-deck, .home-assessment-feature p) { text-wrap: balance; }

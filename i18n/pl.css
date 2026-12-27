@@ -58,3 +58,11 @@
   :root:lang(pl) .results-hero h2 { font-size: clamp(26px, 8vw, 34px); }
   :root:lang(pl) .category-bar > div { gap: 8px; }
 }
+
+/* ---------- Home title ---------- */
+/* The first text is long, so it takes two rows ("Żeby żyć bardziej / ekologicznie,"): its words are tied
+   by non-breaking spaces except at that break. The title then stays nearly as large as the English one. */
+:root:lang(pl) .home-intro.is-fitted h2 > span:nth-child(1) { width: min-content; white-space: normal; }
+@media (min-width: 1181px) {
+  :root:lang(pl) .home-intro.is-fitted .home-intro-description { max-width: 52cqw; font-size: 2.05cqw; }
+}

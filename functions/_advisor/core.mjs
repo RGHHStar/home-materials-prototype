@@ -81,7 +81,7 @@ export function referenceAnswer(question, rawContext={}) {
   }
   if(recognized.intent==='design'||['my design','my home','my selections','current design','selected','ma conception','mes choix','ma maison'].some(k=>q.includes(k))) {
     const selection=ctx.selections.filter(s=>!recognized.systems.length||recognized.systems.includes(s.system_id));
-    if(!selection.length) return fr?'Sélectionnez des matériaux dans « Construire une maison », puis demandez-moi comment améliorer votre conception.':'Choose materials in Build a home, then ask me how to improve your design.';
+    if(!selection.length) return fr?'Sélectionnez des matériaux dans « Concevoir une maison », puis demandez-moi comment améliorer votre conception.':'Choose materials in Build a home, then ask me how to improve your design.';
     const suggestions=[];
     for(const s of selection) {
       const current=entries.find(e=>e.kind==='plan'&&e.system_id===s.system_id&&e.name_en===s.material);

@@ -4,8 +4,14 @@
 :root:lang(es) body :is(h1, h2, h3, h4, legend, .home-article-row > strong, .plan-system-card b, .builder-system-card b, .builder-material-card b) { text-wrap: balance; }
 :root:lang(es) body :is(p, li, figcaption, .mobile-tool small, .builder-material-card small, .carbon-life-stages span, .indoor-air-pathway strong) { text-wrap: pretty; }
 
-/* The three title lines are short words (8, 4 and 7 letters): larger, so they fill the width as in English. */
-:root:lang(es) .home-intro h2 { --title-max: 14.5; }
+/* The first title line is long and fills the width at a smaller size than in English. The two short lines
+   below it are set larger, so that the title keeps its weight and leaves no empty space. */
+@media (min-width: 701px) {
+  :root:lang(es) .home-intro.is-fitted h2 > span:nth-child(n + 2) { font-size: 1.42em; }
+  :root:lang(es) .home-intro.is-fitted h2 > span:nth-child(3) { margin-left: 26cqw; margin-top: 3.2cqw; }
+  :root:lang(es) .home-intro.is-fitted .home-intro-description { font-size: 1.95cqw; }
+  :root:lang(es) .page-heading > p { text-wrap: balance; }
+}
 :root:lang(es) .home-cinematic .home-section-label { font-size: 13px; }
 
 :root:lang(es) #builder-material-count { flex: none; white-space: nowrap; }

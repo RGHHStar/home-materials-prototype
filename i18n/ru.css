@@ -81,3 +81,14 @@
   /* Three builder columns would split "Теплоизоляция" and "Водопроводные". */
   :root:lang(ru) .design-builder-shell .builder-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Hero: the first line is a little shorter than the third, so it is set slightly larger and both fill the width. */
+@media (min-width: 1181px) {
+  :root:lang(ru) .home-intro.is-fitted h2 > span:nth-child(1) { font-size: 1.13em; line-height: 1.08; }
+  :root:lang(ru) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 4.5cqw; }
+  :root:lang(ru) .home-intro.is-fitted .home-intro-description { font-size: 1.95cqw; line-height: 1.45; }
+}
+@media (max-width: 700px) {
+  /* The slogan stays on two lines. */
+  :root:lang(ru) .mobile-home-copy h2 { font-size: clamp(25px, 7.7vw, 38px); letter-spacing: -.035em; }
+}

@@ -53,3 +53,10 @@
   /* The description stays on the dark half of the picture, clear of the white wall. */
   :root:lang(nl) .home-assessment-feature p { max-width: 400px; }
 }
+
+/* Home title: the long first line sets the size, so the rows and the intro get more height to fill the same place as in English. */
+@media (min-width: 1181px) {
+  :root:lang(nl) .home-intro.is-fitted h2 > span:nth-child(2) { margin-top: 2.4cqw; }
+  :root:lang(nl) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 4cqw; }
+  :root:lang(nl) .home-intro.is-fitted .home-intro-description { max-width: 59cqw; margin-top: 2.6cqw; font-size: 2.25cqw; }
+}

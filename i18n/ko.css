@@ -48,8 +48,8 @@
 /* ---------- Home ---------- */
 :root:lang(ko) .home-intro h2 { line-height: 1.12; }
 @media (min-width: 1181px) {
-  :root:lang(ko) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; margin-left: 1.4%; font-size: 1.95cqw; line-height: 1.62; }
-  :root:lang(ko) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 3cqw; }
+  :root:lang(ko) .home-intro.is-fitted .home-intro-description { max-width: 68cqw; margin-left: 1.4%; font-size: 2.35cqw; line-height: 1.6; }
+  :root:lang(ko) .home-intro.is-fitted h2 > span:nth-child(3) { margin: 2cqw 0 0 14cqw; }
 }
 @media (min-width: 701px) {
   :root:lang(ko) .home-impact h1 { max-width: 15em; margin: 20px 0 28px; font-size: clamp(38px, 4.6vw, 66px); }

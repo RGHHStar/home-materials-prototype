@@ -56,7 +56,7 @@
 /* ---------- Home ---------- */
 :root:lang(fa) .home-intro h2 { --title-max: 14; line-height: 1.3; }
 @media (min-width: 1181px) {
-  :root:lang(fa) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; font-size: 2.05cqw; line-height: 1.7; }
+  :root:lang(fa) .home-intro.is-fitted .home-intro-description { max-width: 64cqw; font-size: 2.2cqw; line-height: 1.85; }
   :root:lang(fa) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: .5cqw; }
 }
 @media (min-width: 701px) {

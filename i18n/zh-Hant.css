@@ -16,13 +16,13 @@
 }
 @media (min-width: 1000px) { :root:lang(zh-Hant) { --note: 15px; --small: 16px; --body: 17.5px; --lead: 19px; } }
 
-:root:lang(zh-Hant) body :is(h1, h2, h3, legend, .home-article-row > strong) { text-wrap: balance; }
+:root:lang(zh-Hant) body :is(h1, h2, h3, legend) { text-wrap: balance; }
 :root:lang(zh-Hant) body :is(p, small, figcaption, li) { text-wrap: pretty; }
-/* Two-line leads and notes: even lines, or two letters are left on the second one. */
-:root:lang(zh-Hant) body :is(.page-heading > p, .plan-section-heading > p, .home-tool-grid p, .home-learning-intro p, .home-assessment-feature p, .feedback-intro > p,
-  .builder-live-heading > small, .builder-material-card small, .learning-deck, .learning-figure header p) { text-wrap: balance; }
+/* Short texts of two or three lines: even lines, so that no two letters are left on the last one. */
+:root:lang(zh-Hant) body :is(.home-article-row > strong, .builder-system-card b, .page-heading > p, .plan-section-heading > p, .results-heading > p, .results-hero p, .home-tool-grid p,
+  .home-feedback p, .home-learning-intro p, .save-panel span, .builder-material-card small, .builder-live-heading > small, .builder-estimate-card > small, .help-card :is(p, li), .learning-deck, .impact-gauge small) { text-wrap: balance; }
 /* The serif has no 500 weight either, and these are headings too. */
-:root:lang(zh-Hant) :is(.assessment-question.single-question legend, .builder-live-heading > span) { font-weight: 600; }
+:root:lang(zh-Hant) :is(.assessment-question.single-question legend, .builder-live-heading > span, .builder-score-hero strong, .builder-estimate-card > strong, .score-ring strong, .impact-gauge strong) { font-weight: 600; }
 
 /* 13px in English */
 :root:lang(zh-Hant) :is(.plan-item-card small, .builder-system-visual-copy > span, .builder-system-card small, .builder-material-card small,
@@ -49,13 +49,12 @@
 :root:lang(zh-Hant) :is(.page-heading > p, .help-card li, .plan-short-description, .review-item p, .builder-summary-intro) { line-height: 1.75; }
 
 /* ---------- Home ---------- */
-/* Seven letters fill the first line, as "Rethinking the" does. */
-:root:lang(zh-Hant) .home-intro h2 { --title-max: 15; line-height: 1.14; }
-/* Indent and even lines only here: on narrower screens the script's line masks would cut off a letter. */
+/* Five letters and a comma fill the first line, as "Rethinking the" does. */
+:root:lang(zh-Hant) .home-intro h2 { --title-max: 16.6; line-height: 1.12; }
+@media (min-width: 1181px) { :root:lang(zh-Hant) .home-intro-description { text-indent: 2em; } }
 @media (min-width: 1181px) {
-  :root:lang(zh-Hant) .home-intro-description { text-indent: 2em; }
-  :root:lang(zh-Hant) .home-intro.is-fitted .home-intro-description { max-width: 56cqw; margin-left: 1.4%; font-size: 2.1cqw; line-height: 1.62; }
-  :root:lang(zh-Hant) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 3cqw; }
+  :root:lang(zh-Hant) .home-intro.is-fitted .home-intro-description { max-width: 72cqw; margin-left: 1.4%; font-size: 2.6cqw; line-height: 1.6; }
+  :root:lang(zh-Hant) .home-intro.is-fitted h2 > span:nth-child(3) { margin: 1.6cqw 0 0 22cqw; }
 }
 @media (min-width: 701px) {
   :root:lang(zh-Hant) .home-impact h1 { margin: 20px 0 30px; font-size: clamp(42px, 5.1vw, 74px); }
@@ -66,15 +65,16 @@
   :root:lang(zh-Hant) .home-manifesto h2 span:last-child { margin-top: 20px; font-size: .56em; line-height: 1.4; }
   :root:lang(zh-Hant) .home-section-heading h2 { font-size: clamp(38px, 4.2vw, 60px); }
   :root:lang(zh-Hant) .home-tool-grid :is(.path-card, .builder-promo) h2 { margin: 116px 0 16px; font-size: clamp(31px, 3vw, 44px); }
-  :root:lang(zh-Hant) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 28em; font-size: var(--body); line-height: 1.75; }
-  :root:lang(zh-Hant) .home-learning-intro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
-  :root:lang(zh-Hant) .home-learning-intro h2 { font-size: clamp(38px, 4.8vw, 70px); line-height: 1.24; }
-  :root:lang(zh-Hant) .home-learning-intro p { max-width: 25em; padding-bottom: 10px; font-size: var(--lead); line-height: 1.75; }
+  :root:lang(zh-Hant) .home-tool-grid :is(.path-card, .builder-promo) p { max-width: 24em; font-size: var(--lead); line-height: 1.75; text-wrap: pretty; }
+  :root:lang(zh-Hant) .home-learning-intro { grid-template-columns: auto minmax(0, 1fr); column-gap: 5%; }
+  :root:lang(zh-Hant) .home-learning-intro h2 { max-width: none; font-size: clamp(34px, 4.9vw, 72px); line-height: 1.24; white-space: nowrap; }
+  :root:lang(zh-Hant) .home-learning-intro p { max-width: 25em; padding-bottom: 6px; font-size: var(--lead); line-height: 1.75; }
   /* Titles of 11 to 13 letters: set for two even lines, like the English ones. */
   :root:lang(zh-Hant) .home-article-row > strong { max-width: 9.2em; font-size: 25px; line-height: 1.34; }
   :root:lang(zh-Hant) .home-article-row > i { font-size: var(--body); }
   :root:lang(zh-Hant) .home-feedback .feedback-intro h2 { margin: 18px 0 22px; font-size: clamp(38px, 3.9vw, 56px); }
   :root:lang(zh-Hant) .feedback-intro > p { font-size: var(--lead); line-height: 1.75; }
+  :root:lang(zh-Hant) .home-feedback p { max-width: 24em; text-wrap: pretty; }
 }
 
 /* ---------- Footer ---------- */
@@ -102,12 +102,13 @@
 @media (min-width: 1000px) {
   :root:lang(zh-Hant) .builder-system-card b { font-size: 18px; }
   :root:lang(zh-Hant) .builder-material-card b { font-size: 19px; }
-  /* Score and two prices: two lines, not three. */
-  :root:lang(zh-Hant) #builder-options .builder-material-card small { font-size: 14px; }
   :root:lang(zh-Hant) .builder-live-heading > span { font-size: 29px; }
   :root:lang(zh-Hant) .builder-system-visual-copy strong { font-size: 36px; }
   :root:lang(zh-Hant) .builder-material-heading h2 { font-size: 34px; }
 }
+
+/* Score and two prices: two lines, not three. */
+@media (min-width: 1000px) { :root:lang(zh-Hant) #builder-options .builder-material-card small { font-size: 14px; } }
 
 /* Assessment */
 @media (min-width: 701px) {

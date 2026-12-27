@@ -6,8 +6,8 @@
 :root:lang(fil) body .learning-story-header .learning-deck { text-wrap: balance; }
 :root:lang(fil) .home-cinematic .home-section-label { font-size: 13px; letter-spacing: .12em; }
 
-/* Two-word names (Materyales sa Istruktura) in the narrow cards. */
-:root:lang(fil) .plan-system-card b { font-size: 18px; }
+/* Longest name: Solar Energy at Storage. */
+:root:lang(fil) .plan-system-card b { font-size: 20px; }
 :root:lang(fil) #builder-material-count { flex: none; white-space: nowrap; }
 
 @media (min-width: 701px) {
@@ -21,8 +21,8 @@
 
 @media (min-width: 1000px) {
   /* The title stays on one line, as in English. */
-  :root:lang(fil) .view[data-view="house"] .page-heading { max-width: 900px; }
-  :root:lang(fil) .view[data-view="house"] .page-heading h1 { font-size: 52px; }
+  :root:lang(fil) .view[data-view="house"] .page-heading { max-width: 1080px; }
+  :root:lang(fil) .view[data-view="house"] .page-heading h1 { font-size: 52px; white-space: nowrap; }
   :root:lang(fil) .page-heading { max-width: 820px; }
 }
 
@@ -60,3 +60,18 @@
   :root:lang(fil) .learning-prose > section > h2 { font-size: 27px; }
   :root:lang(fil) .learning-figure h3 { font-size: 21px; }
 }
+
+/* ---------- Home: the title in three rows, with the introduction beside the second ---------- */
+@media (min-width: 1181px) {
+  :root:lang(fil) .home-intro.is-fitted .home-intro-description { max-width: 60cqw; font-size: 2.05cqw; line-height: 1.45; }
+  :root:lang(fil) .home-intro.is-fitted h2 > span:nth-child(3) { margin-left: 22cqw; }
+}
+@media (min-width: 701px) {
+  :root:lang(fil) .home-learning-intro h2 { max-width: 13.5em; }
+}
+@media (min-width: 1181px) {
+  /* The title is lower than the English one, so its rows stand a little further apart. */
+  :root:lang(fil) .home-intro.is-fitted .home-intro-layout { row-gap: 1.6cqw; }
+}
+:root:lang(fil) .mobile-eyebrow { text-wrap: balance; }
+@media (min-width: 1000px) { :root:lang(fil) .home-feedback .feedback-intro h2 { font-size: 46px; } }

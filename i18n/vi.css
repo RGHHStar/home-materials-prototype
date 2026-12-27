@@ -14,9 +14,10 @@
 :root:lang(vi) .home-section-heading h2 { margin-top: 10px; }
 
 /* Home title: the capitals carry accents both above and below. */
-:root:lang(vi) .home-intro h2 { letter-spacing: -.04em; line-height: 1.2; }
+:root:lang(vi) .home-intro h2 { --title-max: 13; letter-spacing: -.04em; line-height: 1.2; }
 
 /* Sizes that give these headings the same number of lines as in English. */
+@media (min-width: 1181px) { :root:lang(vi) .home-intro.is-fitted .home-intro-description { font-size: 1.95cqw; } }
 @media (min-width: 701px) {
   :root:lang(vi) .home-manifesto h2 { font-size: clamp(36px, 4.1vw, 56px); }
   :root:lang(vi) .home-learning-intro h2 { line-height: 1.16; font-size: clamp(36px, 4vw, 60px); }
