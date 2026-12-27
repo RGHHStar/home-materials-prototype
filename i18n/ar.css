@@ -116,7 +116,7 @@
 
 /* Headings that take one line where English takes two: larger, so that they fill their place. */
 @media (min-width: 701px) {
-  :root:lang(ar) .home-assessment-feature h2 { font-size: clamp(46px, 6.1vw, 88px); }
+  :root:lang(ar) .home-assessment-feature h2 { font-size: clamp(42px, 5.2vw, 74px); }
   :root:lang(ar) .home-learning-intro h2 { font-size: clamp(40px, 5vw, 74px); }
   :root:lang(ar) .page-heading h1 { font-size: clamp(44px, 4.8vw, 68px); }
 }

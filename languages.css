@@ -110,3 +110,7 @@ html.language-pending body { visibility: hidden; }
 :root[dir="rtl"] svg:has(> use[href="#icon-right"]), :root[dir="rtl"] .back-link::before { transform: scaleX(-1); }
 :root[dir="rtl"] .indoor-air-pathway li:not(:last-child)::after { transform: scaleX(-1); }
 @media (max-width: 650px) { :root[dir="rtl"] .indoor-air-pathway li:not(:last-child)::after { transform: /*rtl:ignore*/ rotate(90deg); } }
+
+/* The picture banner keeps its proportions, but grows when a translation needs more lines, so that its button is never cut off.
+   "hidden" would fix the height to the proportions; "clip" cuts the picture the same way and lets the height follow the text. */
+@media (min-width: 701px) { :root:not(:lang(en)) .home-assessment-feature { overflow: clip; } }
