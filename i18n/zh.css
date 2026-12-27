@@ -49,12 +49,14 @@
 :root:lang(zh-Hans) :is(.page-heading > p, .help-card li, .plan-short-description, .review-item p, .builder-summary-intro) { line-height: 1.75; }
 
 /* ---------- Home ---------- */
-/* Eight letters fill the first line, as "Rethinking the" does. */
-:root:lang(zh-Hans) .home-intro h2 { --title-max: 15; line-height: 1.14; }
-@media (min-width: 1181px) { :root:lang(zh-Hans) .home-intro-description { text-indent: 2em; } }
+/* Two rows of five letters: the first starts left, the second ends right. "选" and "更好的家" share the
+   second row, and the description goes below, so the title can be larger and leaves no gaps. */
+:root:lang(zh-Hans) .home-intro.is-fitted .home-intro-layout { display: block; }
+:root:lang(zh-Hans) .home-intro.is-fitted h2 { --title-max: 16.6; display: flex; flex-wrap: wrap; justify-content: flex-end; line-height: 1.12; letter-spacing: -.03em; }
+:root:lang(zh-Hans) .home-intro.is-fitted h2 > span { margin: 0; }
+:root:lang(zh-Hans) .home-intro.is-fitted h2 > span:nth-child(1) { width: 100%; }
 @media (min-width: 1181px) {
-  :root:lang(zh-Hans) .home-intro.is-fitted .home-intro-description { max-width: 63cqw; margin-left: 1.4%; font-size: 2.35cqw; line-height: 1.6; }
-  :root:lang(zh-Hans) .home-intro.is-fitted h2 > span:nth-child(3) { margin-top: 3cqw; }
+  :root:lang(zh-Hans) .home-intro.is-fitted .home-intro-description { width: auto; max-width: none; margin: 2.4cqw 0 0 1%; font-size: 2.1cqw; line-height: 1.6; text-indent: 0; }
 }
 @media (min-width: 701px) {
   :root:lang(zh-Hans) .home-impact h1 { margin: 20px 0 30px; font-size: clamp(42px, 5.1vw, 74px); }
